@@ -1,0 +1,49 @@
+{
+  "recorded_at": "2026-12-29T23:46:22Z",
+  "loop_id": "evolve_1798586838_000",
+  "started_at": "2026-12-29T23:27:18Z",
+  "finished_at": "2026-12-29T23:42:22Z",
+  "wall_seconds": 904.2,
+  "result": "no_candidate_no_gate",
+  "candidates": 2,
+  "generations_run": 1,
+  "candidate": {
+    "id": "g01p0",
+    "parent_id": "base",
+    "accepted": false,
+    "gate_submitted": false,
+    "gate_paired": null,
+    "gate_reason": "withdrawn: no edits",
+    "edits": [],
+    "overlay_digest": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "harness_digest": "6e7c78d72e7f382277d17f38af45bdde825ea378a741816cd974082eac25be14",
+    "harness_proposals": [],
+    "srb_short": null
+  },
+  "session": {
+    "mode": "task_improve",
+    "passes": 2,
+    "code_runs": 7,
+    "turns": 14,
+    "wall_seconds": 894.6,
+    "pair_tests": [],
+    "malformed_block_turns": 9,
+    "note": "The child never called save_edit. After its two passes it emitted XML-style <tool_call> text instead of fenced python/json blocks for its last 7 turns and received 'No valid fenced block found' each time."
+  },
+  "baseline_diagnosis": {
+    "n": 12,
+    "passed": 2,
+    "cut": 7,
+    "finished": 5,
+    "accuracy": 0.1667,
+    "finished_accuracy": 0.4
+  },
+  "best": {
+    "id": "base",
+    "accepted": false,
+    "srb_short": 100.0
+  },
+  "life_current": null,
+  "reserved_97_128": "untouched",
+  "notes": "No weight edit was saved, no harness change was proposed, and no gate was opened. Cycle 20b therefore produced no candidate and no verdict beyond withdrawal. The base model remains current."
+}

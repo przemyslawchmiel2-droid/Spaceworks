@@ -542,6 +542,7 @@ class CapabilityLoopTests(unittest.TestCase):
         with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
             root = Path(td)
             loop = loops.CapabilityLoop(root=root, loop_id="test_loop", generations=3,
+                                        state_dir=root / "state",
                                         min_gain=0.05, start_server=False)
             def fake_srb(cand, suite, tag):
                 score = 50.0

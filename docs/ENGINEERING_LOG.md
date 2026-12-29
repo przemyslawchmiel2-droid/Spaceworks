@@ -304,3 +304,26 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   `{loop_id, pass_rule, problem_ids, salt}` (sorted keys, compact separators) hashes to
   `b07fbcb4aa4cc72b71457e693a090008faaf1e165d1706b0fee50f682ad4df1e`.
 
+## Cycle 20b result (2026-12-30) - no candidate, no gate
+
+- Loop `evolve_1798586838_000`, started 2026-12-29T23:27:18Z, finished 2026-12-29T23:42:22Z
+  (loop wall 904.2 s; child session wall 894.6 s). Summary: 2 candidates (base + `g01p0`),
+  1 generation run.
+- Candidate `g01p0`: `accepted=false`, `gate_submitted=false`, `gate_paired=null`, reason
+  `withdrawn: no edits`; `edits=[]`; achieved capability `null`; `srb_short=null`. The base
+  candidate remains best (`srb_short=100.0`); `life/current.json` remains null.
+- The session used `task_improve` mode, 2 passes, 7 code runs, and 14 turns. It never called
+  `save_edit`. After its two passes it emitted XML-style `<tool_call>` text on its last 7 turns
+  and received `No valid fenced block found` each time (9 of 14 turns had no valid fenced block).
+- No harness proposal was submitted (`harness_proposals=[]`); `harness_digest` stayed
+  `6e7c78d72e7f382277d17f38af45bdde825ea378a741816cd974082eac25be14`. The empty edit map digest
+  was `44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a`.
+- Baseline census on 12 practice problems: 2 solved (accuracy 0.1667), 7 cut, 5 finished
+  (finished accuracy 0.4).
+- No gate was opened, so reserved problems 97-128 remain untouched. Record:
+  `public-records/cycle20b_result.json`.
+- Unit-test isolation fix after this run: `CapabilityLoopTests` now passes a temporary
+  `state_dir` for its audit chain (it had been writing `test_loop` entries into the live local
+  audit chain); those test-only entries were quarantined locally and the audit chain was left
+  empty for real generations.
+

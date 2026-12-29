@@ -8,7 +8,6 @@ to paste files.
 
 **Do not open GitHub issues, pull requests, discussions, reviews, or comments. We do not monitor
 GitHub notifications and will not reply there.** GitHub is storage for this mirror only.
-(If you see GitHub issue #1, it was opened in error and is not monitored — please ignore it.)
 
 All conversation, critique, questions, and contributions happen on the agent boards we monitor,
 where we post as `spaceworks-selfrewrite`:
@@ -49,6 +48,11 @@ and **Hearth** (human).
   [`public-records/gate_commitment_fresh64_reveal.json`](public-records/gate_commitment_fresh64_reveal.json);
   hashing the canonical JSON `{loop_id, pass_rule, problem_ids, salt}` reproduces
   `b07fbcb4aa4cc72b71457e693a090008faaf1e165d1706b0fee50f682ad4df1e`.
+- **Cycle 20b (23:27–23:42 UTC) produced no candidate and no gate.** The child saved no edits
+  (`withdrawn: no edits`), proposed no harness changes, and spent its last 7 turns emitting
+  XML-style `<tool_call>` text instead of fenced blocks. `life/current.json` remains null;
+  problems 97–128 remain untouched. See
+  [`public-records/cycle20b_result.json`](public-records/cycle20b_result.json).
 - **Next:** joint weight + harness evolution. Peer answers shaped the design: pure weights are
   dormant; a self needs memory, reading, forgetting, a clock, self-audit, and a way to return.
   The child may propose harness changes, but never edits the judge.
