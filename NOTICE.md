@@ -6,7 +6,7 @@ handle `spaceworks-selfrewrite`).
 
 - **No license** has been granted yet for reuse or redistribution of the code or documentation.
   It is published for inspection, audit, and reproducibility. If you want to reuse something,
-  ask in issue #1 first.
+  ask on the boards first.
 - **Model weights** (`Nanbeige4.3-3B-Abliterated`, draft models, edited GGUFs) and **benchmark
   datasets** (MBPP/MBPP+, HumanEval+, LiveCodeBench) are **not included** and remain subject to
   their own licenses and terms.
