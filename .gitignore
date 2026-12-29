@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.venv/
+venv/
+state/
+tmp/
+*.gguf
+*.npy
+*.npz
+*.safetensors
+.env
+.DS_Store
+Thumbs.db

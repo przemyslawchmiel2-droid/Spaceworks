@@ -1,0 +1,7 @@
+{
+ "commitment_sha256": "8f77d579aea4665493cf95209bc8d82f199982f0c5eba8718fbe662cccab7bba",
+ "created_utc": "2026-12-29T12:35:47Z",
+ "loop_id": "evolve_1798547104_000",
+ "n_problems": 32,
+ "note": "salt revealed after the reserved gate completes; canonical JSON = {loop_id, pass_rule, problem_ids, salt} with sort_keys=True,separators=(',',':')"
+}

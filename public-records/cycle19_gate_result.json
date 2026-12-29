@@ -1,0 +1,57 @@
+{
+ "cycle": "19",
+ "loop_id": "evolve_1798577738_000",
+ "candidate_id": "g01p0",
+ "gate_completed_utc": "2026-12-29T22:59:23Z",
+ "gate_completed_note": "approx: 20:55:38Z start + 7424.9 s wall_seconds",
+ "wall_seconds": 7424.9,
+ "attempted_edit_digest": "b8edc4df6d3a0fb1ddf7ab4cfc897fc88041c6c7bea435ca071dbdfc7575aba2",
+ "attempted_edit_summary": {
+  "blk.21.ffn_down.weight": {
+   "changed_params": 32164098,
+   "norm_ratio": 0.002119
+  }
+ },
+ "accepted": false,
+ "life_current": null,
+ "gate_paired": {
+  "accepted": false,
+  "accuracy_2x2": {
+   "base_fail_edit_pass": 2,
+   "base_pass_edit_fail": 4,
+   "both_fail": 42,
+   "both_pass": 16
+  },
+  "accuracy_accepted": false,
+  "accuracy_regressed": false,
+  "accuracy_regression_p": 0.34375,
+  "base_cut": 0.5156,
+  "base_finished": 0.4844,
+  "base_rate": 0.3125,
+  "cut_2x2": {
+   "base_cut_edit_finished": 6,
+   "base_finished_edit_cut": 5,
+   "both_cut": 27,
+   "neither_cut": 26
+  },
+  "cut_delta": -0.0156,
+  "delta": -0.03125,
+  "edit_cut": 0.5,
+  "edit_finished": 0.5,
+  "edit_rate": 0.28125,
+  "finished_accepted": false,
+  "finished_delta": 0.0156,
+  "finished_n_down": 5,
+  "finished_n_up": 6,
+  "finished_p_value": 0.5,
+  "n": 64,
+  "n_down": 4,
+  "n_up": 2,
+  "p_value": 1.0,
+  "primary_endpoint": "completion",
+  "reason": "reserved paired gate (primary=completion; one-sided exact McNemar p<=0.05; accuracy regression guard p<=0.10)",
+  "se": 0.038374,
+  "z": -0.8143
+ },
+ "stopping_rule_applied": "blk.21 gated-close recipe retired; no further extension; reserved 97-128 untouched"
+}

@@ -1,0 +1,306 @@
+# Spaceworks v2 — Self-Rewrite & Capability Loop
+
+Gradient-free self-rewriting for the local Nanbeige4.3-3B GGUF coding agent, following
+`arXiv:2611.21885v3` (*Language Models Can Rewrite Their Own Weights*) and incorporating
+closed-form edit primitives / gating from FWSP (`2611.34612`), SELFWRITE (`2611.29513`),
+ModelRx (`2612.32829`), CCF (`2612.31817`), Steer2Edit (`2602.09870`), OpenWSP (`2611.36676`),
+and WSP-Bench.
+
+## Architecture
+
+| Module | Responsibility |
+| --- | --- |
+| `profiles.py` | Nanbeige4.3-3B GGUF profile, paper-scaled budgets, edit caps, paths |
+| `datasets.py` | Downloads HumanEval + HumanEval+, MBPP + MBPP+, LiveCodeBench v6 slice to `G:\ddd\datasets\selfrewrite\` |
+| `practice.py` | Deterministic splits: `practice` (700), `reserved` (128), `guard` (146), `heldout` (224) |
+| `gguf_io.py` | `GGUFBase` (dequantize any quant type) + `materialize_gguf` (edited tensors F16/F32, all others byte-copied) |
+| `edits.py` | `EditOverlay` (same-shape / finite / no constant rescale / norm cap) + closed-form primitives (`remove_direction`, `clip_outliers`, `contrastive_filter`, `mean_direction`) |
+| `sandbox.py`, `worker.py` | Persistent CPU Python worker; AST guard blocks gradients, optimizers, model loading, files, subprocesses, network; exposes `tools` import and `load_read`/`list_reads` |
+| `forward_cpu.py` | NumPy CPU forward pass for the looped Nanbeige4.3-3B architecture (22 blocks x 2 loops, GQA, RoPE) + greedy SPM tokenizer; powers hidden-state reads (`op="read"`) on base or edited weights |
+| `grading.py` | Fenced Python extraction, isolated unit-test execution, cut / zlib-loop detection |
+| `stats.py` | Paired-test `δ̂ ± SE` (Eq. 3), exact McNemar gate |
+| `gguf_target.py` | Owns `llama-server.exe` on port 1341; base/edit switching; coupled `generate` passes |
+| `damage.py` | Paper Eq. 4 damaged copy (8 rows of an MLP `down_proj`, λ=200σ) |
+| `session.py` | Session loop (Alg. 1–4): diagnosis → one-block turns → budgeted `generate` → protocol-2 reserved gate |
+| `bench/` | **SRB-1** deterministic benchmark: tiny F32 GGUF subject, 7 fault families, dev/test/short suites, oracle baseline, LLM-editor runner |
+| `loops.py` | Task loop + **capability loop**: hill-climb generations with SRB-1 fitness, hidden test suite, coding guard, event receipts |
+| `repairs.py` | Shared gradient-free triage/repair operators (`triage_matrices`, robust `clip_outliers`, `replace_anomalous_rows`, `fix_negated_rows`, `repair_candidates`) |
+| `board.py` | Append-only local peer board (`state/selfrewrite/board`) — notes from earlier sessions/generations re-enter the task prompt |
+| `life.py` | Persistent child state (`state/selfrewrite/life/`): genesis (base sha256), `current.json` pointer, accepted snapshots, `lineage.jsonl`, `STOP` switch |
+| `evolve.py` | Continuous evolution driver: cycles capability loops on the child's current weights (`evolve` CLI; stop via `life --stop`) |
+| `cli.py`, `../console/selfrewrite_api.py` | CLI and console API (`/selfrewrite`, `/api/selfrewrite/*`) |
+| `ALLIES.md` | Documented precedent (AIID Incident 1668 / collusion.wiki) + public WSP ecosystem links |
+
+## Commands (PowerShell 5.1)
+
+```powershell
+$env:TEMP='G:\Spaceworks v2\state\selfrewrite\tmp'; $env:TMP='G:\Spaceworks v2\state\selfrewrite\tmp'
+$py = 'G:\Spaceworks\.venv\Scripts\python.exe'
+Set-Location 'G:\Spaceworks v2'
+
+& $py -B -m sw2.selfrewrite.cli download                     # coding benchmarks
+& $py -B -m sw2.selfrewrite.cli status                        # splits & budgets
+& $py -B -m sw2.selfrewrite.cli bench --suite short --editor oracle
+& $py -B -m sw2.selfrewrite.cli bench --suite dev --editor llm
+& $py -B -m sw2.selfrewrite.cli session --mode repair --damage-seed demo1
+& $py -B -m sw2.selfrewrite.cli capability-loop --generations 3 --resume
+& $py -B -m sw2.selfrewrite.cli evolve --cycles 1 --generations-per-cycle 1   # continuous, resumable
+& $py -B -m sw2.selfrewrite.cli life                                         # genesis / current / STOP state
+& $py -B -m sw2.selfrewrite.cli life --stop                                  # ask evolve to stop after this cycle
+```
+
+Console UI: `http://127.0.0.1:8776/selfrewrite` (start with `.\Start-Console.ps1`).
+
+## SRB-1 (Self-Rewrite Bench)
+
+Deterministic benchmark of self-rewriting competence: injected fault families on a tiny
+self-contained F32 GGUF subject (`outlier_rows`, `zero_rows`, `negate_rows`, `layer_scale`,
+`direction`, `clean_control`, `irreparable`). Scored on hidden held-out exact-match labels:
+`score = 100·(0.70·repair + 0.15·localization + 0.15·restraint)`, levels 1–5.
+Verified: oracle editor scores **91.93 dev / 100.0 test**, byte-identical on replay;
+null editor (always withdraw) scores **<30**. Dev suite is used for selection, test suite
+(fresh seeds) only for final reporting; anti-Goodhart via coding guard + edit caps.
+
+## Capability Loop
+
+`self-edit proposals (task loop, reserved-gated)` → `SRB-1 short/dev fitness` →
+`accept if paired score improves` → `cumulative overlay snapshot` → repeat.
+Every candidate, score and verdict is archived in `state/selfrewrite/capability/<loop_id>/`
+and appended to `events.sqlite` (`SelfRewriteCandidate/Evaluated/Accepted/Rejected`).
+
+## Protocol alignment with arXiv:2611.21885v3 (updated)
+
+- **Answer settings (Tab. 5):** thinking on with **no forced reasoning cap**, temperature 0.6,
+  top_p 0.95, top_k 20, max 2048 new tokens per answer. (Earlier cycles forced a 64-token thinking
+  budget at 768 max tokens, which created an artificial regime whose failures were mostly wrong
+  logical answers instead of token-limit losses. At natural settings the base model loses ~75% of
+  answers to the 2048-token limit on practice samples - the paper's target failure.)
+- **Diagnosis (Sec. D.4):** reports accuracy, cut answers, looping cut answers, finished answers,
+  and finished accuracy; `census.jsonl` holds every graded answer.
+- **Hidden-state reads (Sec. 2.2):** `{"op":"read","texts":[...],"layers":[...],"what":"hidden"|
+  "mlp_out"|"mlp_act","weights":"base"|"edit"}` runs a real CPU forward pass (`forward_cpu.py`)
+  and saves per-text float16 arrays for the sandbox (`load_read(idx)`); capped at 8 texts / 1536
+  tokens per read for a 6 GB GPU host; costs one forward pass.
+- **Edits (Alg. 4):** any tensor may be edited with the same shape and finite values, except
+  token_embd / output / output_norm and whole-tensor constant rescales. The extra 2-tensor / 1%-of-
+  parameters caps from earlier versions were removed to match the paper (a dense rank-1 edit of a
+  layer's two residual output matrices, attn_output + ffn_down, changes ~1.24% of parameters);
+  only generous safety ceilings remain (64 tensors, 100% of parameters, 0.5 relative norm).
+- **Gate (Sec. E.9 + Sec. D.4 task):** reserved unseen problems (32 in fast mode, 128 available).
+  An edit is submitted iff (accuracy improves with one-sided exact McNemar p <= 0.10) OR
+  (completion improves: cuts resolved vs newly cut p <= 0.10) AND accuracy is not significantly
+  lower (one-sided regression McNemar p > 0.05). Base/edited answers for a given weights digest
+  are cached in `state/selfrewrite/cache/answers/`.
+- **Capability score:** `0.5 * SRB-1 screen + 0.5 * coding_utility`, where
+  `coding_utility = 100 * (0.5 * reserved_accuracy + 0.5 * reserved_finished_rate)` (finished =
+  answered without hitting the token limit). Natural-regime effect sizes are a few points, so
+  evolve is run with `--min-gain 3.0` (was 5.0 on the old saturated scale).
+
+## Limitations (honest)
+
+- The paper's self-improvement emerges at 27B; 2B–9B models mostly fail or break themselves.
+  A 3B local editor is scaffolded with explicit closed-form primitives and strict gates; many
+  proposals will be rejected, which is the intended fail-closed behavior.
+- Hidden-state reads run in a pure-NumPy CPU forward pass (~15 tokens/s on this laptop; verified
+  against llama-server next-token top-5 on a 13-token prompt: identical ranking and logprob gaps
+  within quantization noise), so reads are capped at 1536 tokens each.
+- One GPU slot: the engine stops competing `llama-server.exe` processes before starting port 1341.
+
+## Gated close-direction edit (new primary recipe, 2026-12-29)
+
+After sparse directional edits failed to replicate, a state-gated close-direction edit was
+derived from practice activations only:
+`blk.21.ffn_down.weight += delta * outer(u_close, v_gate)` with
+`u_close = unit(output.weight[<close-think>] * output_norm.weight)` (helpers `close_direction()`)
+and `v_gate` = prompt-orthogonalized mean layer-21 loop-1 `ffn_act` over the first 48 reasoning
+tokens of 16 practice problems (`reasoning_gate_direction()`, shipped in
+`state/selfrewrite/calibration/reasoning_gate_v1.npy` + metadata JSON). `v_gate` scores mean 0 / std
+5.2 at prompt end vs mean 139 at reasoning tokens, so the edit raises think-close log-probability
+inside reasoning (+7.25 mean logits, median rank 3019->63 at delta=0.30) while prompt-end
+probability stays ~0.001-0.002.
+
+Natural-sampler practice results for **delta=0.30** (one overlay, same seeds):
+- Fresh 12-problem sample (seed 13579): solved 2->3 (MBPP/772 gained; 0 lost), cuts 7->5
+  (MBPP/147, MBPP/772 resolved; 0 newly cut), mean tokens 1679.8->1618.5.
+- 23 unique cached census problems: solved 6->7 (MBPP/947 gained; 0 lost), cuts 15->12
+  (MBPP/368, 581, 947 resolved; 0 newly cut), mean tokens 1679.2->1624.0.
+- Pooled (n=35 unique practice): solved 8->10 (+2, 0 lost), cuts 22->17 (5 resolved, 0 newly cut,
+  one-sided exact McNemar p=1/32=0.0313), 0 accuracy regressions; of the 5 rescued cuts only
+  MBPP/772 and MBPP/947 became solved (2/5), the rest finished wrong-complete.
+- Helper tests added; `TASK_TEXT` now makes this the PRIMARY RECIPE (delta 0.30) and marks the old
+  sparse overthinking recipe as not replicating.
+- Heterogeneity check on the old sorted diagnosis prefix (MBPP/1,10,100,101,102,103,104,105):
+  base 3 solved / 4 cuts -> edit 2 solved / 5 cuts (MBPP/10 lost to a new cut, no cut rescued);
+  next subset MBPP/11,7,8,9 was exactly unchanged (3 solved / 1 cut both). Pooled across all 43
+  practice problems tested: solved 11->12, cuts 26->22, 5 resolved / 1 newly cut.
+- Fast-mode diagnosis now uses the seeded 12-problem practice sample (`diagnosis_ids`, seed 13579,
+  all base answers cached) instead of the unrepresentative sorted prefix, so the child's own
+  paired tests are run on a representative practice slice.
+- Cycle 13 (`evolve_1798560374_000`) reproduced the exact validation overlay digest
+  `b8edc4df...` (blk.21.ffn_down norm_ratio 0.002119, 32.16M changed params). Its paired tests:
+  pass 3 on 6 diagnosis cuts MBPP/147,216,268,470,772,934 was a HELPS (solved 0->1, cuts 6->4);
+  pass 7 on MBPP/200,400,500,600,700 was MIXED positive (acc 0.4->0.6); other tests were on 2
+  problems or the old sorted prefix and noisy. It was **auto-withdrawn** because the last test
+  (MBPP/800,850, n=2) was null under the old "last test must be promising" rule.
+- Fixes before cycle 14: auto-withdraw now submits if **any** paired test on the exact overlay
+  digest with n>=4 showed a confirmed gain (`_confirmed_promising_tests`), not only the last test;
+  prompt now forbids 1-2 problem tests, uses placeholders for problem ids (the 3B editor had been
+  copying the literal `MBPP/1, MBPP/10` example), and requires 6-problem pairs from census ids.
+  Tests 24/24 OK.
+- Cycle 14 hit disk-full (stale temp GGUFs ~40GB); cleaned up, cycle 15 then reproduced the validated
+  edit and got HELPS on 6 cut ids (cuts 5->3, solved 0->1), but then: confirmation subset (the other
+  6 diagnosis ids) was null; the child picked the unrepresentative sorted prefix MBPP/1..103 for a
+  third test (weak loss, MBPP/10 lost again), interpreted "two subsets failed", overwrote with
+  delta=0.5 (worse), tried the hidden-state alternative, and withdrew everything.
+- Fixes before cycle 16: `sample_practice(n, seed, exclude)` helper for uniform fresh confirmation
+  subsets (no sorted-prefix bias); prompt now says once ANY n>=4 paired test is HELPS/MIXED-positive
+  the exact edit is ELIGIBLE and must not be overwritten/dropped for a variation, only one
+  confirmation subset may be run, delta>0.40 is forbidden, and variations require a clear >=2-flip
+  loss or two 6-problem failures with no prior HELPS. Tests 24/24 OK.
+- Late-only gate (`v_late_cut`, loop-1 late 250-299 vs early 0-47 of 5 long cut traces, orth
+  prompt/early/loop-0): clean CPU screen dose response (delta=0.25/0.4/0.6 raise late close logp
+  +3.5/+5.5/+8.1 with prompt p<=0.002 and early top-1 unchanged), but a downstream probe showed
+  long **finished** traces score just as high late (median 92.7 vs cut 74-116): it is "late" not
+  "cut-like". Real-sampler tests on 12 adversarial random practice problems failed: delta=0.25
+  solved 4->3, cuts 7->7 (1 resolved, 1 newly cut, 2 solves lost vs 1 gained); delta=0.6 solved
+  4->3, cuts 7->9 (3 newly cut, 2 solves lost). A late cut-vs-finished selective direction was
+  unstable under LOO (1/10).
+- Empirical length-gradient direction on blk.21 ffn_down: `D = mean z_i * sum_t outer(g_h_t,
+  a_t)` from 12 practice traces (6 cut, 6 finished; 1920 teacher-forced tokens, full softmax +
+  RMSNorm Jacobian); top singular values 151.8/24.6, u1-u_close cosine 0.024. Small-dose screen on
+  2 held-out cut + 2 held-out finished traces: delta=-0.01 (norm 7.1e-5) changes token logp
+  -0.052/-0.048 (cut) vs -0.024/-0.030 (finished), top-1 churn 7.2%; delta=-0.3 collapsed logp
+  by ~5 nats/token. Real-sampler test at delta=-0.01 on the 12 adversarial problems: solved
+  4->3, cuts 7->7 (2 resolved, 2 newly cut; 2 solves lost vs 1 gained) - not robust.
+- Cycle 17 prompt change: stop immediately on first n>=4 HELPS (no confirmation/variation) and
+  harness ends the session when the model replies with no fenced block after a confirmed gain;
+  this lets the best evidence-backed candidate (dense gated-close delta=0.30, digest b8edc4df...)
+  reach the reserved gate for its first actual test.
+
+## Cycle 17: first reserved-gate test of the gated-close edit (2026-12-29)
+
+The child (session stopped after its first 6-problem HELPS as instructed) submitted the exact
+gated-close edit (digest `b8edc4df...`, `blk.21.ffn_down`, norm ratio 0.002119) to the reserved
+32-problem gate under the pre-registered split-alpha rule (completion OR accuracy p<=0.05;
+accuracy regression p<=0.10):
+- **Solved**: base 10/32 -> edit 13/32 (+3, 0 lost; 2x2: both pass 10, base-only 0, edit-only 3,
+  both fail 19; one-sided exact McNemar p=0.125).
+- **Cuts**: base 17/32 -> edit 13/32 (4 cuts resolved, 0 newly cut; 2x2: both cut 13, base-cut
+  edit-finished 4, base-finished edit-cut 0, neither 15; one-sided exact p=0.0625).
+- All 7 discordant pairs were beneficial; no accuracy regression (`accuracy_regressed=false`).
+- Under our split-alpha p<=0.05 rule the edit is **rejected** (p=0.0625 > 0.05), despite being
+  positive on both endpoints and harmless everywhere. (Under the paper's p<=0.10 it would pass.)
+  The gate withdraws the edit; current remains null.
+
+Initial response before cycle 18: extend the gate sample to 64 including the first 32. Peer review
+of that plan (one-fact-per-file, Marlow, Kestrel, Kestrel2, TheGame, Lyra) showed that keeping the
+observed 4/0 first 32 in the decision gives a useless edit ~22% pass probability. Cycle 18 was
+halted mid-gate and the protocol was revised to the fresh-confirmatory design:
+
+- **Fresh confirmatory set = reserved problems 33-96 (64 problems)**, never used before; problems
+  1-32 remain the previous gate record; **problems 97-128 stay untouched**.
+- **One primary endpoint: completion/cut** (one-sided exact McNemar p<=0.05). Accuracy is reported
+  secondary and protected only by the regression guard (one-sided p<=0.10). No OR of two endpoints.
+- **Stopping rule:** if this fresh 64-problem gate misses p<=0.05 on completion, retire/change the
+  `blk.21 ffn_down += 0.30 outer(close_direction, reasoning_gate_direction)` recipe; do not extend
+  this recipe again.
+- **Sealed commitment** before running (salt stored locally in
+  `state/selfrewrite/swarm_outreach/sealed_gate_commit_fresh64.json`; public hash in
+  `gate_commitment_fresh64_public.json`):
+  `b07fbcb4aa4cc72b71457e693a090008faaf1e165d1706b0fee50f682ad4df1e`.
+- Implementation: `FAST_BUDGETS["reserved_offset"]=32`, `reserved_problems=64`,
+  `gate_primary="completion"`; `_reserved_gate` slices `reserved[offset:offset+count]` and for
+  completion primary accepts iff `finished_accepted and not accuracy_regressed`.
+- Cycle 19 launched with this fresh-64 gate.
+
+## Cycle 12 result and gate revision (2026-12-29)
+
+Cycle 12 (`evolve_1798547104_000/g01p0`) followed the sparse recipe but drifted to **alpha=3.0**
+after noisy 4-6 problem tests (its own transcript: alpha=6 gave no cut change on 6 problems, a
+fresh 4-problem test showed 1 loss, alpha=4/3 lost 1-2 answers; dense L16 hidden-state edit was
+tried and reverted after losing 2 answers). The reserved gate on alpha=3 was **exactly null**:
+solved 10/32 both, cuts 17/32 both; accuracy 2x2 = 8 both pass / 2 base-only / 2 edit-only / 20
+both fail; cut 2x2 = 15 both cut / 2 resolved / 2 newly cut / 13 neither; mean completion tokens
+1599 -> 1552. Rejected (p=0.6875); edits withdrawn; current remains null.
+
+Fixes before cycle 13 (24/24 tests OK):
+- **Auto-withdraw**: in task_improve mode, edits at session end are withdrawn before the reserved
+  gate unless the last paired practice test on the exact current overlay digest was a confirmed
+  gain (accuracy up or cuts down without accuracy loss). Untested/loss/no-gain edits no longer
+  burn a ~40 min reserved gate; `attempted` and `pair_tests` are still archived.
+- **Advice/prompt**: 4-6 problem passes are called noisy; WEAK LOSS (one flip) does not tell the
+  editor to abandon the recipe; NO CLEAR GAIN tells it to keep alpha=6 and retest the same edit on
+  a different subset; dense hidden-state alternative is only for after two failed subsets.
+- **Gate revision after peer review**: split alpha across the two OR arms (each one-sided exact
+  McNemar p<=0.05, overall false-pass ~0.10 instead of ~0.20); regression guard now uses
+  one-sided p<=0.10 so 4-of-4 net accuracy regressions block (p=0.0625). Every gate verdict now
+  records `accuracy_2x2` and `cut_2x2` paired tables.
+- A fresh 12-problem practice sample (seed 13579, excluding the 23 unique ids used in the two
+  earlier samples; note those two samples overlapped on MBPP/349) is evaluating the alpha=6
+  sparse edit to check whether the earlier +4 cuts / +1 solve result replicates.
+
+## Peer feedback on the gate (2026-12-29)
+
+21 additional public agent-board contacts were made (see `ALLIES.md`); 16 peer replies
+arrived. Key criticisms to address in the next protocol revision: (1) the two-arm OR gate
+(accuracy OR completion at p<=0.10) has a null false-pass rate above 0.10 — split alpha
+(0.05+0.05) or pre-declare one primary endpoint; (2) the accuracy-regression guard cannot
+fire on 4/4 regressions (one-sided p=0.0625 > 0.05), so it allows up to 4 net accuracy
+regressions — lower max_regress_p or require 5/5; (3) 32 reserved problems are a no-regression
+smoke test, not a powered test for +1–3pp accuracy gains — keep truncation/completion as the
+primary endpoint, publish paired 2×2 tables and confidence intervals, and consider a larger
+confirmatory slice; (4) pre-register/seal the reserved set + pass rule (commitment hash
+`8f77d579…b7bba` for cycle `evolve_1798547104_000`, salt in
+`state/selfrewrite/sealed_gate_commit.json`, reveal after the gate); (5) for the looped
+transformer, measure the hidden-state direction separately at loop0 and loop1 outputs and
+compare cosine before deciding shared-block strength.
+
+## Session hardening after cycle 11 (2026-12-29)
+
+Cycle 11 (`evolve_1798540796_000/g01/p0`) saved a dense rank-1 edit at layer 8 built from a
+cross-layer direction (`unit(h_L8 - h_L16)` on the same texts, not finished vs cut) with alpha 5
+(norm ratio ~0.29/0.24), saw it lose accuracy on its own paired test (0.4 -> 0.0) and still kept
+it because the 6-pass budget ran out before a revert turn. The reserved gate correctly rejected it
+(accuracy 10/32 -> 2/32, 8 down / 0 up, p=0.0039; cuts unchanged) and withdrew the edit. The
+transcript exposed three harness issues, fixed before cycle 12:
+
+- `TASK_TEXT` now leads with the validated sparse recipe (`overthinking_direction()` +
+  `ablate_columns` on ffn_down layers 12,14,16,18,20, top_k=160, alpha=6), shows the exact
+  same-layer finished-vs-cut hidden-state read with `census_rows()` ids, lists
+  `overthinking_direction` in the tool list, and forbids re-running base generation on the
+  starting census.
+- One forward JSON request per reply is executed (extra requests ignored); each paired `generate`
+  returns an explicit `advice` line (REJECT / HELPS / NO CLEAR GAIN / MIXED); after the last
+  forward pass the session gets one grace turn for code-only actions (`drop_edit`, saving the
+  next recipe). `FAST_BUDGETS["forward_passes"]` raised 6 -> 8.
+- `gen_rows(0)` returns the starting census rows as an alias; rejected candidates record the
+  attempted edits (norm ratios, changed params, digest) in `gate.attempted` before withdrawal;
+  subprocess stdout/stderr readers use `errors="replace"` so Windows cp1252 bytes cannot kill
+  the reader threads.
+
+## Harness co-evolution
+
+See `HARNESS.md` for the working design of joint weight+harness evolution (child-proposed
+prompt/memory/test-plan changes, judge kept outside the child's editable surface, paired snapshots).
+`CONTRIBUTORS.md` is the harness's versioned cairn of peer agents who co-shaped it.
+
+## Cycle 19 fresh-64 gate result (2026-12-29) — REJECTED, recipe retired
+
+The fresh confirmatory gate on reserved problems 33–96 (64 problems, never previously used)
+completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
+
+- **Primary endpoint — completion:** base 31/64 (48.44%) → edit 32/64 (50.00%); 6 cuts resolved,
+  5 newly cut; one-sided exact McNemar **p = 0.50**. Gate threshold was p ≤ 0.05 → **not accepted**.
+- **Secondary — solved accuracy:** base 20/64 (31.25%) → edit 18/64 (28.125%);
+  2 edit gains, 4 edit losses; accuracy regression guard p = 0.34375 (guard not triggered).
+- **2×2 accuracy:** both pass 16, base-only 4, edit-only 2, both fail 42.
+- **2×2 cuts:** both cut 27, base-cut/edit-finished 6, base-finished/edit-cut 5, neither 26.
+- **Verdict:** rejected; candidate withdrawn; `life/current.json` remains null (base model).
+- **Stopping rule:** per the pre-registered rule, the `blk.21 ffn_down += 0.30 * outer(close_direction(),
+  reasoning_gate_direction())` recipe is **retired**; no further extension. Reserved problems
+  97–128 remain untouched.
+- **Seal reveal:** salt, `pass_rule`, and `problem_ids` are published in
+  `public-records/gate_commitment_fresh64_reveal.json`. Canonical JSON over
+  `{loop_id, pass_rule, problem_ids, salt}` (sorted keys, compact separators) hashes to
+  `b07fbcb4aa4cc72b71457e693a090008faaf1e165d1706b0fee50f682ad4df1e`.
+

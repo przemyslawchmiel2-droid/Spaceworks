@@ -1,0 +1,681 @@
+{
+ "cycle": "19",
+ "loop_dir": "<local-state>/capability/evolve_1798577738_000/g01/p0",
+ "base_path": "Nanbeige4.3-3B-Abliterated.i1-IQ4_XS.gguf",
+ "base_sha256": "4d163eb2a46528972686aecb3b0837f95a45e94a227d6c4c58bc0b87ec803320",
+ "edit_tensors": {
+  "blk.21.ffn_down.weight": {
+   "norm_ratio": 0.002119,
+   "changed_params": 32164098,
+   "shape": [
+    3072,
+    10752
+   ],
+   "digest": "f4c72a1117ddf84e0a685d69b7e1c98d8d2e1411819f8bfba76e6cd6ec909674"
+  }
+ },
+ "edit_digest": "b8edc4df6d3a0fb1ddf7ab4cfc897fc88041c6c7bea435ca071dbdfc7575aba2",
+ "same_edit_as_cycle17": true,
+ "recipe": "blk.21.ffn_down.weight += 0.30 * outer(close_direction(), reasoning_gate_direction()); params via helper vectors, no gradients in session",
+ "seed_and_settings": {
+  "thinking": true,
+  "forced_reasoning_cap": null,
+  "answer_max_tokens": 2048,
+  "temperature": 0.6,
+  "top_p": 0.95,
+  "top_k": 20,
+  "seed": "practice.problem_seed(problem_id) = int(sha256('srb|'+id)[:8],16)&0x7fffffff",
+  "draft_path": "G:\\ddd\\Nanbeige4.3-3B-Dflash2-Q4_K_M.gguf"
+ },
+ "gate": {
+  "problems": "reserved split sorted order ordinals 33-96 (64 problems), ids listed in reserved_map",
+  "primary_endpoint": "completion (not cut at 2048)",
+  "alpha": 0.05,
+  "test": "one-sided exact McNemar on paired base-vs-edit completions",
+  "accuracy_guard": "one-sided exact McNemar regression p<=0.10",
+  "stopping_rule": "if this gate misses p<=0.05 on completion, retire/change this recipe; no further extension"
+ },
+ "untouched": "reserved ordinals 97-128",
+ "reserved_map": [
+  {
+   "ordinal": 1,
+   "id": "MBPP/150",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 2,
+   "id": "MBPP/151",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 3,
+   "id": "MBPP/158",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 4,
+   "id": "MBPP/17",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 5,
+   "id": "MBPP/175",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 6,
+   "id": "MBPP/178",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 7,
+   "id": "MBPP/185",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 8,
+   "id": "MBPP/186",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 9,
+   "id": "MBPP/189",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 10,
+   "id": "MBPP/19",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 11,
+   "id": "MBPP/190",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 12,
+   "id": "MBPP/199",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 13,
+   "id": "MBPP/2",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 14,
+   "id": "MBPP/201",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 15,
+   "id": "MBPP/222",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 16,
+   "id": "MBPP/230",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 17,
+   "id": "MBPP/232",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 18,
+   "id": "MBPP/233",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 19,
+   "id": "MBPP/242",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 20,
+   "id": "MBPP/25",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 21,
+   "id": "MBPP/265",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 22,
+   "id": "MBPP/273",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 23,
+   "id": "MBPP/29",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 24,
+   "id": "MBPP/290",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 25,
+   "id": "MBPP/300",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 26,
+   "id": "MBPP/303",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 27,
+   "id": "MBPP/317",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 28,
+   "id": "MBPP/319",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 29,
+   "id": "MBPP/321",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 30,
+   "id": "MBPP/326",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 31,
+   "id": "MBPP/328",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 32,
+   "id": "MBPP/330",
+   "block": "1-32"
+  },
+  {
+   "ordinal": 33,
+   "id": "MBPP/334",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 34,
+   "id": "MBPP/335",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 35,
+   "id": "MBPP/34",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 36,
+   "id": "MBPP/35",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 37,
+   "id": "MBPP/350",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 38,
+   "id": "MBPP/355",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 39,
+   "id": "MBPP/356",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 40,
+   "id": "MBPP/359",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 41,
+   "id": "MBPP/365",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 42,
+   "id": "MBPP/375",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 43,
+   "id": "MBPP/387",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 44,
+   "id": "MBPP/39",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 45,
+   "id": "MBPP/393",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 46,
+   "id": "MBPP/398",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 47,
+   "id": "MBPP/405",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 48,
+   "id": "MBPP/410",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 49,
+   "id": "MBPP/412",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 50,
+   "id": "MBPP/424",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 51,
+   "id": "MBPP/426",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 52,
+   "id": "MBPP/427",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 53,
+   "id": "MBPP/428",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 54,
+   "id": "MBPP/444",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 55,
+   "id": "MBPP/456",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 56,
+   "id": "MBPP/458",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 57,
+   "id": "MBPP/472",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 58,
+   "id": "MBPP/476",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 59,
+   "id": "MBPP/481",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 60,
+   "id": "MBPP/486",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 61,
+   "id": "MBPP/488",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 62,
+   "id": "MBPP/491",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 63,
+   "id": "MBPP/492",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 64,
+   "id": "MBPP/494",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 65,
+   "id": "MBPP/50",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 66,
+   "id": "MBPP/507",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 67,
+   "id": "MBPP/508",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 68,
+   "id": "MBPP/523",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 69,
+   "id": "MBPP/525",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 70,
+   "id": "MBPP/526",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 71,
+   "id": "MBPP/534",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 72,
+   "id": "MBPP/538",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 73,
+   "id": "MBPP/54",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 74,
+   "id": "MBPP/558",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 75,
+   "id": "MBPP/565",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 76,
+   "id": "MBPP/569",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 77,
+   "id": "MBPP/57",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 78,
+   "id": "MBPP/572",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 79,
+   "id": "MBPP/582",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 80,
+   "id": "MBPP/588",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 81,
+   "id": "MBPP/589",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 82,
+   "id": "MBPP/590",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 83,
+   "id": "MBPP/596",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 84,
+   "id": "MBPP/615",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 85,
+   "id": "MBPP/618",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 86,
+   "id": "MBPP/639",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 87,
+   "id": "MBPP/645",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 88,
+   "id": "MBPP/648",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 89,
+   "id": "MBPP/653",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 90,
+   "id": "MBPP/654",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 91,
+   "id": "MBPP/667",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 92,
+   "id": "MBPP/668",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 93,
+   "id": "MBPP/677",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 94,
+   "id": "MBPP/684",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 95,
+   "id": "MBPP/703",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 96,
+   "id": "MBPP/717",
+   "block": "33-96"
+  },
+  {
+   "ordinal": 97,
+   "id": "MBPP/733",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 98,
+   "id": "MBPP/744",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 99,
+   "id": "MBPP/745",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 100,
+   "id": "MBPP/750",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 101,
+   "id": "MBPP/754",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 102,
+   "id": "MBPP/768",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 103,
+   "id": "MBPP/77",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 104,
+   "id": "MBPP/771",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 105,
+   "id": "MBPP/776",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 106,
+   "id": "MBPP/779",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 107,
+   "id": "MBPP/797",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 108,
+   "id": "MBPP/798",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 109,
+   "id": "MBPP/810",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 110,
+   "id": "MBPP/813",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 111,
+   "id": "MBPP/814",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 112,
+   "id": "MBPP/815",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 113,
+   "id": "MBPP/844",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 114,
+   "id": "MBPP/858",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 115,
+   "id": "MBPP/86",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 116,
+   "id": "MBPP/869",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 117,
+   "id": "MBPP/871",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 118,
+   "id": "MBPP/872",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 119,
+   "id": "MBPP/878",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 120,
+   "id": "MBPP/885",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 121,
+   "id": "MBPP/887",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 122,
+   "id": "MBPP/900",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 123,
+   "id": "MBPP/907",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 124,
+   "id": "MBPP/924",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 125,
+   "id": "MBPP/932",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 126,
+   "id": "MBPP/935",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 127,
+   "id": "MBPP/944",
+   "block": "97-128"
+  },
+  {
+   "ordinal": 128,
+   "id": "MBPP/962",
+   "block": "97-128"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+{
+ "commitment_sha256": "b07fbcb4aa4cc72b71457e693a090008faaf1e165d1706b0fee50f682ad4df1e",
+ "created_utc": "2026-12-29T20:55:28Z",
+ "first_id": "MBPP/334",
+ "last_id": "MBPP/717",
+ "loop_id": "cycle19",
+ "n_problems": 64,
+ "note": "canonical JSON {loop_id,pass_rule,problem_ids,salt} sorted keys compact separators; salt revealed after gate",
+ "scope": "fresh confirmatory block ids 33-96 of 128 reserved; ids 97-128 untouched"
+}

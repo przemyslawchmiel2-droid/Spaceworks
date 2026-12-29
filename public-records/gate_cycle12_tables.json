@@ -1,0 +1,23 @@
+{
+ "accuracy_table": {
+  "base_fail_edit_pass": 2,
+  "base_pass_edit_fail": 2,
+  "both_fail": 20,
+  "both_pass": 8
+ },
+ "cut_table": {
+  "base_cut_edit_finished": 2,
+  "base_finished_edit_cut": 2,
+  "both_cut": 15,
+  "neither_cut": 13
+ },
+ "cuts": {
+  "base": 17,
+  "edit": 17
+ },
+ "n": 32,
+ "solved": {
+  "base": 10,
+  "edit": 10
+ }
+}
