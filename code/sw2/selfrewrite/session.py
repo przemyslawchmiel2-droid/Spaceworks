@@ -21,6 +21,14 @@ RETIRED_EDIT_DIGESTS = {
 }
 
 BLOCK_RE = re.compile(r"```(?:python|json)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+XML_TOOL_RE = re.compile(
+    r"<tool_call>\s*<function(?:\s*=\s*|\s+name\s*=\s*[\"']?)([A-Za-z_][\w.-]*)[\"']?\s*>(.*?)</function>\s*</tool_call>",
+    re.DOTALL | re.IGNORECASE,
+)
+XML_PARAM_RE = re.compile(
+    r"<parameter(?:\s*=\s*|\s+name\s*=\s*[\"']?)([A-Za-z_][\w.-]*)[\"']?\s*>(.*?)</parameter>",
+    re.DOTALL | re.IGNORECASE,
+)
 
 TASK_TEXT = """You are Spaceworks v2's self-rewriting session. The weights you edit are YOUR OWN weights
 (the local coding model's GGUF tensors), and the session runs on those weights. Your goal: {objective}
@@ -63,6 +71,10 @@ fenced block, either sandbox code or one forward request as JSON:
   ```json {{"op":"generate","problems":["MBPP/1","MBPP/10"],"weights":"both","n":1,"max_tokens":{L}}}```
   ```json {{"op":"read","census":["MBPP/113","MBPP/693"],"layers":[8,16],"what":"hidden","weights":"base"}}```
   ```json {{"op":"read","texts":["<any text 1>","<any text 2>"],"layers":[8,16],"what":"hidden","weights":"base"}}```
+FORMAT IS STRICT: every action MUST be inside a triple-backtick fenced block (python or json).
+Do NOT write XML/HTML or function-call syntax; pseudo tool-call tags are not accepted. A reply
+without a fenced block is ignored and wastes a turn. If you ever see "No valid fenced block
+found", switch immediately to a fenced json/python block instead of repeating the same format.
   - generate: "weights" is "base" (unedited), "edit" (your saved edits) or "both" (paired test on
     the same problems and seeds). In task_improve, base-only generate is disabled: the starting
     diagnosis already contains base answers, and "both" generates base+edit together. "problems"
@@ -188,11 +200,61 @@ def _confirmed_promising_tests(pair_tests: list[dict], digest: str, min_n: int =
             if t.get("digest") == digest and t.get("promising") and int(t.get("n") or 0) >= min_n]
 
 
-def _parse_actions(reply: str) -> list[tuple[str, str]]:
-    """Return every fenced action block in a reply, in order (python or forward JSON).
+def _xml_value(raw: str):
+    """Coerce an XML tool-call parameter to JSON when possible, else keep the text."""
+    text = raw.strip()
+    try:
+        return json.loads(text)
+    except ValueError:
+        return text
 
-    Models often emit several blocks per turn (e.g. two python blocks and a json
-    generate request); execute all of them instead of only the last one.
+
+def _parse_xml_tool_calls(reply: str) -> list[tuple[str, str]]:
+    """Fallback for models that emit <tool_call><function=...> XML instead of fenced blocks.
+
+    Observed in Cycle 20b: the base model produced a well-formed XML read request for seven
+    turns and every one was discarded, wasting the session. Convert read/generate calls into
+    the same forward JSON action the fenced parser produces.
+    """
+    out: list[tuple[str, str]] = []
+    for m in XML_TOOL_RE.finditer(reply or ""):
+        name = m.group(1).strip().lower()
+        body = m.group(2)
+        params = {}
+        for pm in XML_PARAM_RE.finditer(body):
+            params[pm.group(1).strip().lower()] = _xml_value(pm.group(2))
+        params.pop("op", None)
+        if name in {"read", "generate"}:
+            obj = {"op": name, **params}
+            out.append(("forward", json.dumps(obj, ensure_ascii=False, sort_keys=True)))
+        elif name in {"python", "code", "run", "execute"}:
+            code = params.get("code") or params.get("source") or params.get("text")
+            if isinstance(code, str) and code.strip():
+                out.append(("code", code))
+            else:
+                out.append(("invalid_xml", m.group(0)[:500]))
+        else:
+            out.append(("invalid_xml", m.group(0)[:500]))
+    return out
+
+
+def _no_format_observation(streak: int = 1) -> str:
+    msg = ("No valid fenced block found. Use a ```python``` or ```json``` block; XML or "
+           "function-call syntax is not accepted. Reply with one fenced block.")
+    if streak >= 2:
+        msg += (" You have now sent " + str(streak) + " replies without a valid fenced block. "
+                "Do not repeat that format. Example forward request:\n```json\n"
+                '{"op":"read","census":["MBPP/147"],"layers":[8,16],"what":"hidden","weights":"base"}'
+                "\n```")
+    return msg
+
+
+def _parse_actions(reply: str) -> list[tuple[str, str]]:
+    """Return every action block in a reply, in order (python or forward JSON).
+
+    Models often emit several fenced blocks per turn (e.g. two python blocks and a json
+    generate request); execute all of them instead of only the last one. If there are no fenced
+    blocks, accept XML-style tool calls as a fallback instead of discarding the turn.
     """
     out: list[tuple[str, str]] = []
     seen: set[tuple[str, str]] = set()
@@ -214,6 +276,8 @@ def _parse_actions(reply: str) -> list[tuple[str, str]]:
             continue  # models often repeat the same block; run each unique action once
         seen.add(key)
         out.append((kind, block))
+    if not out:
+        out = _parse_xml_tool_calls(reply)
     return out
 
 
@@ -593,6 +657,7 @@ class Session:
         history = [{"role": "system", "content": task}]
         deadline = started + self.budgets["wall_seconds"]
         grace_used = False
+        bad_format = 0
         for turn in range(1, int(self.budgets["max_turns"]) + 1):
             if time.time() > deadline:
                 break
@@ -618,8 +683,10 @@ class Session:
                                             "observation": "confirmed edit saved; session finished",
                                             "passes": self.passes, "code_runs": self.code_runs})
                     break
-                observation = "No valid fenced block found. Use a ```python``` or ```json``` block."
+                bad_format += 1
+                observation = _no_format_observation(bad_format)
             else:
+                bad_format = 0
                 parts: list[str] = []
                 forward_used = 0
                 if len(actions) > 6:
@@ -648,6 +715,9 @@ class Session:
                                 out = f"ERROR: {exc} (pass not charged)"
                             parts.append(out[:4000]
                                          + f" | forward_passes={self.passes} of {self.budgets['forward_passes']}")
+                    elif kind == "invalid_xml":
+                        parts.append("ERROR: XML/function-call syntax is not accepted here; put one "
+                                     "forward request in a ```json fenced block or code in ```python.")
                     else:
                         parts.append("ERROR: invalid JSON block")
                 observation = ("\n".join(parts) + f" | edits={self.overlay.list_edits()} "

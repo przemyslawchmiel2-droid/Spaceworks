@@ -65,7 +65,7 @@ FAST_BUDGETS = {
                       "MBPP/470", "MBPP/696", "MBPP/772", "MBPP/832", "MBPP/934", "MBPP/97"],
     "forward_passes": 8,
     "code_runs": 24,
-    "max_turns": 14,
+    "max_turns": 20,
     "wall_seconds": 7200,
     "answer_max_tokens": 2048,
     "editor_max_tokens": 1024,

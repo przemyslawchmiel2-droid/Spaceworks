@@ -327,3 +327,17 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   audit chain); those test-only entries were quarantined locally and the audit chain was left
   empty for real generations.
 
+## Harness hardening after Cycle 20b (2026-12-30)
+
+- Cycle 20b exposed a format failure: the child sent XML-style function-call text for its last
+  7 turns and every turn was discarded with `No valid fenced block found`, leaving no edit saved.
+- `session.py`: TASK_TEXT now states that every action must be in a triple-backtick fenced block
+  and that XML/function-call syntax is not accepted. A fallback parser accepts well-formed XML
+  read/generate calls (and XML python/code) when no fenced block is present, converting them to
+  the same forward JSON action instead of wasting the turn. Repeated invalid-format observations
+  include an explicit fenced JSON example, and unsupported XML calls get a clear error message.
+- `profiles.py`: FAST_BUDGETS `max_turns` raised 14 -> 20 to leave room for saving and testing an
+  edit; gate rules, thresholds, scoring, and reserved splits are unchanged.
+- Tests: 32/32 OK; `SessionParsingTests` covers the XML fallback, unsupported XML, format
+  guidance, and prompt wording.
+

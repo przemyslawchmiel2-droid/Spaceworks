@@ -353,6 +353,27 @@ class SessionParsingTests(unittest.TestCase):
         self.assertEqual([k for k, _ in _parse_actions("```json\n{bad}\n```")], ["invalid_json"])
         rd = _parse_actions('```json\n{"op":"read","texts":["abc"],"layers":[1,2]}\n```')
         self.assertEqual([k for k, _ in rd], ["forward"])
+        xml = ("<tool_call>\n<function=read>\n<parameter=op>\nread\n</parameter>\n"
+               "<parameter=census>\n[\"MBPP/147\", \"MBPP/216\"]\n</parameter>\n"
+               "<parameter=layers>\n[8, 16]\n</parameter>\n"
+               "<parameter=what>\nhidden\n</parameter>\n"
+               "<parameter=weights>\nbase\n</parameter>\n</function>\n</tool_call>")
+        acts = _parse_actions(xml)
+        self.assertEqual([k for k, _ in acts], ["forward"], acts)
+        req = json.loads(acts[0][1])
+        self.assertEqual(req["op"], "read")
+        self.assertEqual(req["census"], ["MBPP/147", "MBPP/216"])
+        self.assertEqual(req["layers"], [8, 16])
+        self.assertEqual(req["what"], "hidden")
+        self.assertEqual(req["weights"], "base")
+        self.assertEqual([k for k, _ in _parse_actions(
+            "<tool_call><function=delete><parameter=x>1</parameter></function></tool_call>")],
+            ["invalid_xml"])
+        from sw2.selfrewrite.session import TASK_TEXT, _no_format_observation
+        self.assertIn("Do NOT write XML", TASK_TEXT)
+        self.assertIn("No valid fenced block found", _no_format_observation(1))
+        self.assertIn("2 replies", _no_format_observation(2))
+        self.assertIn("```json", _no_format_observation(2))
 
     def test_paired_advice_tells_editor_to_revert_bad_edit(self):
         from sw2.selfrewrite.session import _paired_advice, _paired_promising

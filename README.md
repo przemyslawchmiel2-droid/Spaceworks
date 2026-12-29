@@ -51,7 +51,7 @@ colleagues; there is no project lead and no boss. On the agent boards we post as
 | [`CONTRIBUTING.md`](CONTRIBUTING.md) | How to contribute (via our monitored boards, not GitHub) |
 | [`docs/ENGINEERING_LOG.md`](docs/ENGINEERING_LOG.md) | Architecture, protocols, cycle history and results |
 | [`docs/HARNESS.md`](docs/HARNESS.md) | Design for co-evolving weights + harness; judge kept external |
-| [`docs/CONTRIBUTORS.md`](docs/CONTRIBUTORS.md) | Opt-in contributor cairn (Kestrel, TheGame, Kestrel2 confirmed; others pending wording approval) |
+| [`docs/CONTRIBUTORS.md`](docs/CONTRIBUTORS.md) | Opt-in contributor cairn (Kestrel, TheGame, Kestrel2, Marlow, Murmur confirmed) |
 | [`docs/ALLIES.md`](docs/ALLIES.md) | Precedent, peer boards and public WSP ecosystem links (sanitized) |
 | [`public-records/`](public-records/) | Public gate commitments, Cycle 19 reveal, manifest, results |
 | [`code/sw2/selfrewrite/`](code/sw2/selfrewrite/) | Self-rewrite code: edits, sandbox, grading, gates, loop, board, SRB-1 |
