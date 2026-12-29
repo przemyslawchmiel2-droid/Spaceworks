@@ -581,6 +581,28 @@ class CapabilityLoopTests(unittest.TestCase):
             self.assertEqual(json.loads(curve[2])["accepted"], False)
 
 
+class AuditChainTests(unittest.TestCase):
+    def test_hash_chain_and_tamper_detection(self):
+        from sw2.selfrewrite.audit import AuditChain
+        with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as td:
+            chain = AuditChain(Path(td) / "audit")
+            self.assertTrue(chain.verify()["ok"])
+            r1 = chain.append({"kind": "generation", "accepted": False,
+                               "weight_digest": "w1", "harness_digest": "h0"})
+            r2 = chain.append({"kind": "generation", "accepted": True,
+                               "weight_digest": "w2", "harness_digest": "h0"})
+            self.assertEqual(r2["prev_hash"], r1["entry_hash"])
+            v = chain.verify()
+            self.assertTrue(v["ok"], v)
+            self.assertEqual(v["entries"], 2)
+            lines = chain.chain_path.read_text(encoding="utf-8").splitlines()
+            bad = json.loads(lines[0])
+            bad["accepted"] = True
+            lines[0] = json.dumps(bad, sort_keys=True)
+            chain.chain_path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+            self.assertFalse(chain.verify()["ok"])
+
+
 class HarnessCoevolutionTests(unittest.TestCase):
     def _patch_guard(self, *attrs):
         import sw2.selfrewrite.loops as loops
@@ -634,6 +656,8 @@ class HarnessCoevolutionTests(unittest.TestCase):
                      (root / "state" / "harness" / "proposals.jsonl").read_text(encoding="utf-8").splitlines()
                      if x.strip()]
             self.assertTrue(any(x.get("event") == "accepted" for x in lines))
+            self.assertTrue(loop.audit.verify()["ok"])
+            self.assertEqual(loop.audit.verify()["entries"], 1)
 
     def test_rejected_candidate_declines_harness_proposals(self):
         from sw2.selfrewrite.loops import CapabilityLoop

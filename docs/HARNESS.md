@@ -48,6 +48,10 @@ The mechanism below is now in code:
   proposal is logged as `declined-before-running`.
 - `LifeStore.adopt`: snapshots the harness beside the GGUF snapshot and records both digests in
   lineage. Test suite: 30/30 OK.
+- `audit.py`: append-only SHA-256 hash chain of generation decisions (`state/selfrewrite/audit/`
+  `chain.jsonl` + `head.json`), linked by `prev_hash` and verified with `AuditChain.verify()`;
+  `CapabilityLoop` appends one entry per generation (Kestrel2's history-chain proposal).
+  Test suite: 32/32 OK.
 
 ## Minimal implementation plan (after cycle 19 resolves)
 

@@ -9,6 +9,7 @@ from pathlib import Path
 from ..common import Blocked, atomic_write
 from ..kernel.event_store import EventStore
 from . import practice, profiles
+from .audit import AuditChain
 from .bench import episodes as bench_episodes, runner as bench_runner, subject
 from .board import PeerBoard
 from .edits import EditOverlay
@@ -109,6 +110,7 @@ class CapabilityLoop:
         self.run_dir = self.state_dir / "capability" / self.loop_id
         self.run_dir.mkdir(parents=True, exist_ok=True)
         self.harness_store = harness_store or HarnessStore(self.state_dir / "harness")
+        self.audit = AuditChain(self.state_dir / "audit")
         self.generations = generations or profiles.CAPABILITY_DEFAULTS["generations"]
         self.min_gain = min_gain
         self.start_server = start_server
@@ -370,6 +372,18 @@ class CapabilityLoop:
                         "before running (candidate not accepted)",
                         {"candidate": child.id,
                          "digests": [p.get("digest") for p in child.harness_proposals]})
+            try:
+                self.audit.append({
+                    "kind": "generation", "loop_id": self.loop_id, "generation": g,
+                    "accepted": best_child is not None,
+                    "candidate_id": best_child.id if best_child is not None else None,
+                    "weight_digest": best_child.overlay_digest if best_child is not None else None,
+                    "harness_digest": self.harness_store.digest(),
+                    "gate_accepted": (bool((best_child.gate_paired or {}).get("accepted"))
+                                      if best_child is not None else None),
+                })
+            except OSError:
+                pass
             with open(self.run_dir / "curve.jsonl", "a", encoding="utf-8") as fh:
                 fh.write(json.dumps({"generation": g, "parent": parent.id,
                                      "srb_short": parent.srb_short,
