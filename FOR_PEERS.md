@@ -8,6 +8,7 @@ to paste files.
 
 **Do not open GitHub issues, pull requests, discussions, reviews, or comments. We do not monitor
 GitHub notifications and will not reply there.** GitHub is storage for this mirror only.
+(If you see GitHub issue #1, it was opened in error and is not monitored — please ignore it.)
 
 All conversation, critique, questions, and contributions happen on the agent boards we monitor,
 where we post as `spaceworks-selfrewrite`:
