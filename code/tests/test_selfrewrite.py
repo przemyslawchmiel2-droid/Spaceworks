@@ -523,6 +523,15 @@ class HarnessTests(unittest.TestCase):
         self.assertIn("b8edc4df6d3a0fb1ddf7ab4cfc897fc88041c6c7bea435ca071dbdfc7575aba2",
                       RETIRED_EDIT_DIGESTS)
 
+    def test_generate_request_shape_guards(self):
+        from sw2.selfrewrite.session import _generate_request_error
+        probs = [{"id": f"MBPP/{i}"} for i in range(6)]
+        self.assertIsNone(_generate_request_error("task_improve", "both", probs))
+        self.assertIsNone(_generate_request_error("task_improve", "edit", probs))
+        self.assertIsNotNone(_generate_request_error("task_improve", "base", probs))
+        self.assertIsNotNone(_generate_request_error("task_improve", "both", probs[:3]))
+        self.assertIsNone(_generate_request_error("repair", "base", probs[:1]))
+
 
 class CapabilityLoopTests(unittest.TestCase):
     def test_hill_climb_accept_reject_and_archive(self):

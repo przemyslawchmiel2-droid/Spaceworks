@@ -64,8 +64,11 @@ fenced block, either sandbox code or one forward request as JSON:
   ```json {{"op":"read","census":["MBPP/113","MBPP/693"],"layers":[8,16],"what":"hidden","weights":"base"}}```
   ```json {{"op":"read","texts":["<any text 1>","<any text 2>"],"layers":[8,16],"what":"hidden","weights":"base"}}```
   - generate: "weights" is "base" (unedited), "edit" (your saved edits) or "both" (paired test on
-    the same problems and seeds). "problems" is a list of practice ids or an integer count (at most
-    {P} per pass). "max_tokens" per answer (default and max {L}; you may ask for fewer to save time).
+    the same problems and seeds). In task_improve, base-only generate is disabled: the starting
+    diagnosis already contains base answers, and "both" generates base+edit together. "problems"
+    is a list of practice ids or an integer count (at most {P} per pass); paired "both" tests
+    need at least 4 problems (use 6); smaller requests are rejected without charging a pass.
+    "max_tokens" per answer (default and max {L}; you may ask for fewer to save time).
     "both" returns paired accuracy, cut and length changes between base and edit.
   - read: runs the weights on up to 6 answer rows chosen by problem id from the starting diagnosis
     ("census": ["MBPP/1", ...]) or on up to 8 raw "texts" (total at most 1536 tokens), and returns
@@ -226,6 +229,18 @@ def _select_problems(pool: list[dict], spec) -> list[dict]:
         wanted = {str(x) for x in spec}
         return [p for p in pool if p["id"] in wanted][:24]
     return pool[:8]
+
+
+def _generate_request_error(mode: str, weights: str, problems: list[dict]) -> str | None:
+    """Cheap request-shape guards so the editor cannot burn passes on uninformative tests."""
+    if mode != "task_improve":
+        return None
+    if weights == "base":
+        return ("base-only generate is disabled in task_improve: the starting diagnosis already "
+                "contains base answers and weights='both' generates base+edit together")
+    if weights == "both" and len(problems) < 4:
+        return (f"paired generate needs at least 4 problems (use 6); got {len(problems)}")
+    return None
 
 
 class Session:
@@ -395,6 +410,9 @@ class Session:
         n = max(1, min(2, int(req.get("n") or 1)))
         default_tokens = int(self.budgets["answer_max_tokens"])
         max_tokens = max(16, min(default_tokens, int(req.get("max_tokens") or default_tokens)))
+        guard_err = _generate_request_error(self.mode, weights, problems)
+        if guard_err:
+            return f"ERROR: {guard_err} (pass not charged)"
         results: dict[str, list[dict]] = {}
         base_tag = "base|" + str(self.manager.base_path)
         if weights in ("base", "both"):
