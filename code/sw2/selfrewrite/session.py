@@ -231,7 +231,8 @@ def _select_problems(pool: list[dict], spec) -> list[dict]:
     return pool[:8]
 
 
-def _generate_request_error(mode: str, weights: str, problems: list[dict]) -> str | None:
+def _generate_request_error(mode: str, weights: str, problems: list[dict],
+                            practice_ids: list[str] | None = None) -> str | None:
     """Cheap request-shape guards so the editor cannot burn passes on uninformative tests."""
     if mode != "task_improve":
         return None
@@ -240,6 +241,11 @@ def _generate_request_error(mode: str, weights: str, problems: list[dict]) -> st
                 "contains base answers and weights='both' generates base+edit together")
     if weights == "both" and len(problems) < 4:
         return (f"paired generate needs at least 4 problems (use 6); got {len(problems)}")
+    if weights == "both" and practice_ids:
+        ids = [str(p.get("id")) for p in problems]
+        if ids and ids == [str(x) for x in practice_ids[:len(ids)]]:
+            return ("paired generate cannot use the sorted practice prefix; use "
+                    "sample_practice(6, seed=...) or census cut ids")
     return None
 
 
@@ -410,7 +416,8 @@ class Session:
         n = max(1, min(2, int(req.get("n") or 1)))
         default_tokens = int(self.budgets["answer_max_tokens"])
         max_tokens = max(16, min(default_tokens, int(req.get("max_tokens") or default_tokens)))
-        guard_err = _generate_request_error(self.mode, weights, problems)
+        guard_err = _generate_request_error(self.mode, weights, problems,
+                                            [p["id"] for p in self.practice])
         if guard_err:
             return f"ERROR: {guard_err} (pass not charged)"
         results: dict[str, list[dict]] = {}

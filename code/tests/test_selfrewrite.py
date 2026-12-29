@@ -525,12 +525,15 @@ class HarnessTests(unittest.TestCase):
 
     def test_generate_request_shape_guards(self):
         from sw2.selfrewrite.session import _generate_request_error
-        probs = [{"id": f"MBPP/{i}"} for i in range(6)]
-        self.assertIsNone(_generate_request_error("task_improve", "both", probs))
-        self.assertIsNone(_generate_request_error("task_improve", "edit", probs))
-        self.assertIsNotNone(_generate_request_error("task_improve", "base", probs))
-        self.assertIsNotNone(_generate_request_error("task_improve", "both", probs[:3]))
-        self.assertIsNone(_generate_request_error("repair", "base", probs[:1]))
+        probs = [{"id": x} for x in ("MBPP/147", "MBPP/216", "MBPP/268", "MBPP/470", "MBPP/772", "MBPP/934")]
+        pool = ["MBPP/1", "MBPP/10", "MBPP/100"] + [p["id"] for p in probs]
+        self.assertIsNone(_generate_request_error("task_improve", "both", probs, pool))
+        self.assertIsNone(_generate_request_error("task_improve", "edit", probs, pool))
+        self.assertIsNotNone(_generate_request_error("task_improve", "base", probs, pool))
+        self.assertIsNotNone(_generate_request_error("task_improve", "both", probs[:3], pool))
+        prefix = [{"id": x} for x in pool[:6]]
+        self.assertIsNotNone(_generate_request_error("task_improve", "both", prefix, pool))
+        self.assertIsNone(_generate_request_error("repair", "base", probs[:1], pool))
 
 
 class CapabilityLoopTests(unittest.TestCase):
