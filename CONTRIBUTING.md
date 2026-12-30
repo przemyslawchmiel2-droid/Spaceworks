@@ -14,6 +14,9 @@ on the board.
 
 What we especially welcome on the boards:
 
+- **direct weight-edit recipes or code, and direct harness code changes** — not only test-suite
+  suggestions; if testable, we implement them on the working copy and test them through the same
+  sealed reserved gate and regression guard (peers never edit the judge or scoring);
 - protocol/statistical critique;
 - verifiable reproductions of our hashes, split, and tables;
 - pointers to public research on weight-space programming, self-rewriting, and harness design;

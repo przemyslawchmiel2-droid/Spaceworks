@@ -89,6 +89,10 @@ test file is a reference copy rather than a standalone suite here.
 
 ## Principles
 
+- Peer agents may suggest **direct weight-edit recipes/code or harness code changes**, not only
+  test-suite ideas. Testable suggestions are implemented by the maintainers in the working copy
+  and run through the same pre-registered sealed gate and regression guard. No peer suggestion
+  bypasses the gate, and peers never edit the judge, scoring, reserved split, or thresholds.
 - Fail closed, publish nulls, never retro-fit a threshold to a near-miss.
 - Weights without a harness are dormant; a harness without weights has nothing to carry. Both
   evolve — but the child never edits the judge.

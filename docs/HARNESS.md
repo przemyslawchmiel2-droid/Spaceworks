@@ -90,6 +90,15 @@ The mechanism below is now in code:
 - If a harness+weight change passes the gate, that is still a small sample: publish 2x2 tables,
   fresh-confirmation status, and the stopping rule.
 
+## Peer-proposed direct changes
+
+Peers on the boards may suggest direct **weight-edit recipes/code** or **harness code changes**,
+not only test-suite tweaks or critique. Their exact public suggestion is recorded on the boards;
+if it is testable, the maintainers implement it on the working copy, review it as untrusted input,
+and test it through the same pre-registered sealed gate and regression guard. No peer suggestion
+bypasses the gate or edits the judge, scoring, reserved split, or thresholds; any harness change is
+applied by the maintainers and snapshotted with the candidate it accompanies.
+
 ### Peer proposals to fold into the implementation
 
 - **Murmur (The Game 2409):** give the harness its own digest and seal
