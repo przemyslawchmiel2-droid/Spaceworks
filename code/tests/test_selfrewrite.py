@@ -575,6 +575,8 @@ class HarnessTests(unittest.TestCase):
         self.assertIn("4506ab521fd9a057f54cd205f6e499184a31dbdd6f9255a039a7649b16bb73ae",
                       RETIRED_EDIT_DIGESTS)
         self.assertIn("Cycle 22", TASK_TEXT)
+        self.assertIn("remove_direction(W, u, alpha)", TASK_TEXT)
+        self.assertIn("outer(W @ u, u)", TASK_TEXT)
 
     def test_generate_request_shape_guards(self):
         from sw2.selfrewrite.session import _generate_request_error

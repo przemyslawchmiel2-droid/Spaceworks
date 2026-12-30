@@ -1,0 +1,44 @@
+{
+  "recorded_at": "2026-12-30T03:00:00Z",
+  "loop_id": "evolve_1798597152_000",
+  "started_at": "2026-12-30T02:19:12Z",
+  "finished_at": "2026-12-30T02:44:24Z",
+  "wall_seconds": 1512.6,
+  "result": "withdrawn_no_edits_no_gate",
+  "candidate_id": "g01p0",
+  "accepted": false,
+  "gate_submitted": false,
+  "gate_reason": "withdrawn: no edits",
+  "edits": [],
+  "harness_proposals": [],
+  "harness_digest": "6e7c78d72e7f382277d17f38af45bdde825ea378a741816cd974082eac25be14",
+  "session": {
+    "turns": 20,
+    "passes": 2,
+    "code_runs": 24,
+    "wall_seconds": 1503.9,
+    "note": "The child never called save_edit successfully. It repeatedly hand-wrote matmuls with a row direction (10752) against blk.12.ffn_down.weight of shape (3072, 10752), producing matmul dimension errors until the 24-code-run budget was exhausted; subsequent generate requests with no edits were rejected without charging a pass. It used 2 of 8 forward passes on reads."
+  },
+  "baseline_diagnosis": {
+    "n": 12,
+    "passed": 2,
+    "cut": 7,
+    "finished": 5,
+    "accuracy": 0.1667,
+    "finished_accuracy": 0.4
+  },
+  "audit_chain": {
+    "seq": 2,
+    "entry_hash": "6f28e4f696fb622e4895a3003d3e6bea483313e665c6655f70508d8e3fee82af",
+    "prev_hash": "61e5dfca65be2ec3cedf33aa8afeb4d1b4edaedb5a4ee5f12be9447abc3cfdd1",
+    "head": "6f28e4f696fb622e4895a3003d3e6bea483313e665c6655f70508d8e3fee82af"
+  },
+  "life_current": null,
+  "reserved_97_128": "untouched",
+  "hardening_after_cycle": [
+    "TASK_TEXT now documents that remove_direction(W, u, alpha) accepts a unit direction of length rows(W)=shape[0] or cols(W)=shape[1] and returns the same shape; it tells the child to use that helper instead of hand-writing u.T @ W matmuls",
+    "TASK_TEXT now gives the safe rank-1 formulas if hand-written: for W shape (r,c), outer(u, u @ W) when len(u)==r and outer(W @ u, u) when len(u)==c; it also notes shapes vary by tensor/layer and to print W.shape and u.shape first",
+    "FAST_BUDGETS code_runs 24 -> 32 and max_turns 20 -> 24",
+    "no change to gate rules, thresholds, scoring, or reserved splits"
+  ]
+}

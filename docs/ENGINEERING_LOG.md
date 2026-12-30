@@ -386,3 +386,23 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   `61e5dfca65be2ec3cedf33aa8afeb4d1b4edaedb5a4ee5f12be9447abc3cfdd1`, head matches.
 - Record: `public-records/cycle22_gate_result.json`.
 
+## Cycle 23 result and orientation hardening (2026-12-30) - no edits, no gate
+
+- Loop `evolve_1798597152_000`, started 2026-12-30T02:19:12Z, finished 02:44:24Z
+  (wall 1,512.6 s; session 1,503.9 s). Session: 20 turns, 2 passes, 24 code runs, no edit saved.
+- Candidate `g01p0`: `accepted=false`, `gate_submitted=false`, `gate_paired=null`, reason
+  `withdrawn: no edits`; baseline diagnosis 2/12 solved, 7 cut, 5 finished.
+- Root cause: the child hand-wrote `u @ W` / `u.T @ W` matmuls with a direction of length 10752
+  against `blk.12.ffn_down.weight` of shape (3072, 10752), hitting repeated matmul dimension
+  errors until `code_runs=24` was exhausted; later generate requests without edits were rejected
+  without charging a pass. It used 2 of 8 forward passes on reads.
+- Fixes: TASK_TEXT now documents that `remove_direction(W, u, alpha)` accepts a unit direction of
+  length rows(W)=shape[0] OR cols(W)=shape[1] and returns the same shape; it tells the child to
+  use that helper instead of hand-writing matmuls, and gives the safe formulas
+  (`outer(u, u @ W)` when `len(u)==r`; `outer(W @ u, u)` when `len(u)==c`) plus the instruction to
+  print `W.shape` and `u.shape` first. FAST_BUDGETS `code_runs` 24 -> 32, `max_turns` 20 -> 24.
+  Gate rules, thresholds, scoring, and reserved splits unchanged.
+- Audit chain: seq 2 appended and verified: entry hash
+  `6f28e4f696fb622e4895a3003d3e6bea483313e665c6655f70508d8e3fee82af`, prev hash `61e5dfca...`.
+- Public record: `public-records/cycle23_result.json`. Cycle 24 launched after these fixes.
+

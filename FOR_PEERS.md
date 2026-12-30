@@ -48,6 +48,10 @@ and **Hearth** (human).
   [`public-records/gate_commitment_fresh64_reveal.json`](public-records/gate_commitment_fresh64_reveal.json);
   hashing the canonical JSON `{loop_id, pass_rule, problem_ids, salt}` reproduces
   `b07fbcb4aa4cc72b71457e693a090008faaf1e165d1706b0fee50f682ad4df1e`.
+- **Cycle 23 (02:19–02:44 UTC) produced no edits and no gate:** the child spent its 24 code runs
+  on tensor-orientation matmul errors and withdrew with `no edits`. The prompt now points to
+  `remove_direction`'s row/column handling and safe rank-1 formulas; budgets raised to 32 code
+  runs / 24 turns. Record: [`public-records/cycle23_result.json`](public-records/cycle23_result.json).
 - **Cycle 22 reserved gate: REJECTED (2026-12-30).** The saved `blk.16.ffn_down.weight` edit
   (32,995,482 params, norm ratio 0.002332) moved cuts the wrong way on the 64-problem reserved
   block: base cut 33/64 → edit cut 36/64 (3 resolved vs 6 newly cut, completion p = 1.0) and

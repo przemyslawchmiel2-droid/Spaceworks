@@ -47,7 +47,9 @@ Tools already loaded in the Python sandbox (also importable via `from tools impo
 - tensor_names(), tensor_info(name), load(name), load_original(name)
 - save_edit(name, W), drop_edit(name), list_edits(), norm_report(name)
 - layer_output_matrices(layer), unit_vector(v), mean_direction(a, b)
-- remove_direction(W, u, alpha): W_new = W - alpha * u * (u^T W), u unit vector of length rows(W)
+- remove_direction(W, u, alpha): rank-1 directional edit; accepts u with length rows(W)=shape[0]
+  or cols(W)=shape[1], normalizes it, and returns W with the same shape. Use this helper instead
+  of hand-writing u.T @ W matmuls; it handles both orientations.
 - clip_outliers(W, tau), contrastive_filter(diff, keep, alpha=1.0)
 - ablate_columns(W, u, top_k=160, alpha=6.0), token_direction(add_tokens, subtract_tokens),
   overthinking_direction(), close_direction(), reasoning_gate_direction()
@@ -101,9 +103,13 @@ How to work:
 (0) Work efficiently: by turn 3 you should have saved a concrete candidate edit or issued a read
     request. Do not spend many turns re-printing the census or guessing helper signatures. When a
     code block returns an ERROR line, read it and fix that error immediately. Check
-    tensor_info(name)["shape"] before matrix math (rows = shape[0], cols = shape[1]). save_edit
-    must succeed in a python block before any generate request with weights="both"; a generate
-    sent before save_edit is rejected without using a pass but still wastes time.
+    tensor_info(name)["shape"] and print W.shape / u.shape before any matrix math; shapes can vary
+    by tensor and layer (e.g. blk.12.ffn_down.weight printed (3072, 10752) in Cycle 23). For a
+    rank-1 directional edit, call remove_direction(W, u, alpha) directly rather than hand-writing
+    matmuls; if you must compute it yourself, for W shape (r, c) use outer(u, u @ W) when
+    len(u)==r and outer(W @ u, u) when len(u)==c. save_edit must succeed in a python block before
+    any generate request with weights="both"; a generate sent before save_edit is rejected without
+    using a pass but still wastes time.
 (1) Check the starting diagnosis rows first: census_rows() lists every graded answer with id, passed,
     cut, loop, reasoning and response. List the ids and cuts and pick the failures. The starting
     diagnosis is already computed: do NOT run generate weights="base" again (it only burns a pass).
