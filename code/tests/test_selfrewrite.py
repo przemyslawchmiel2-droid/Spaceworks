@@ -572,6 +572,9 @@ class HarnessTests(unittest.TestCase):
         self.assertNotIn("PRIMARY RECIPE", TASK_TEXT)
         self.assertIn("b8edc4df6d3a0fb1ddf7ab4cfc897fc88041c6c7bea435ca071dbdfc7575aba2",
                       RETIRED_EDIT_DIGESTS)
+        self.assertIn("4506ab521fd9a057f54cd205f6e499184a31dbdd6f9255a039a7649b16bb73ae",
+                      RETIRED_EDIT_DIGESTS)
+        self.assertIn("Cycle 22", TASK_TEXT)
 
     def test_generate_request_shape_guards(self):
         from sw2.selfrewrite.session import _generate_request_error

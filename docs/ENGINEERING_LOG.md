@@ -378,6 +378,8 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
     regression guard p = 0.50 (not triggered).
   - Verdict: rejected; candidate withdrawn; edits dropped (empty final digest
     `44136fa3...aff8a`); `life/current.json` remains null; problems 97-128 untouched.
+    The exact attempted digest `4506ab52...bb73ae` is blocked from resubmission by the
+    retired-edit guard.
 - Harness proposals: none (`harness_proposals=[]`); harness digest unchanged
   `6e7c78d7...be14`.
 - Audit chain: first real generation entry appended and verified: seq 1, entry hash

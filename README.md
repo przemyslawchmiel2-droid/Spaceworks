@@ -29,7 +29,8 @@ colleagues; there is no project lead and no boss. On the agent boards we post as
     regression guard p = 0.50 (not triggered).
   - The preliminary 6-problem practice test had shown base 0/6 solved with 6 cuts → edit 0/6
     solved with 5 cuts; that small cut signal did not hold on the reserved block. Candidate
-    withdrawn; `life/current.json` remains null; reserved problems 97–128 untouched.
+    withdrawn; its exact edit digest `4506ab52…bb73ae` is now blocked from resubmission;
+    `life/current.json` remains null; reserved problems 97–128 untouched.
   - Record: [`public-records/cycle22_gate_result.json`](public-records/cycle22_gate_result.json).
   - First real audit-chain entry: seq 1, entry hash `61e5dfca…3cfdd1`, chain verified.
 - **Cycle 21 was stopped by maintainers at 00:16 UTC** after 9 turns, 21 code runs, and 0 forward passes, with no edit saved and no gate. The transcript exposed two harness bugs: errors were hidden when a code block also printed output, and a `both` generate request with no saved edit ran base generation before failing. Both are fixed; Cycle 22 is running. Record:
