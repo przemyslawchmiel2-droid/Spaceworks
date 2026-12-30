@@ -360,3 +360,27 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
 - Cycle 22 started detached at 01:16:14 local (2026-12-30) with the fixed code. Record:
   `public-records/cycle21_aborted_result.json`.
 
+## Cycle 22 reserved-gate result (2026-12-30) - REJECTED
+
+- Loop `evolve_1798589774_000`, started 2026-12-30T00:16:14Z, completed 02:00:02Z
+  (wall 6,228.3 s; session 6,219.5 s). Session: 12 turns, 1 pass, 13 code runs.
+- Candidate `g01p0` saved one edit: `blk.16.ffn_down.weight`, 32,995,482 params changed,
+  norm ratio 0.002332, attempted edit digest `4506ab52...bb73ae`. Preliminary 6-problem paired
+  test on cut ids: base 0/6 solved with 6 cuts, edit 0/6 solved with 5 cuts (mean tokens
+  2048 -> 1915; MBPP/147 finished but was wrong). The harness advice was HELPS on that small
+  cut-only signal, so it went to the reserved gate.
+- **Reserved 64-problem paired gate (primary = completion, same pre-registered rule):**
+  - Completion/cuts: base 33/64 cut (51.56%) -> edit 36/64 cut (56.25%); cut_delta +0.0469;
+    cut 2x2: both cut 30, base-cut/edit-finished 3, base-finished/edit-cut 6, neither 25;
+    one-sided exact McNemar p = 1.0 -> **not accepted**.
+  - Solved accuracy: base 20/64 (31.25%) -> edit 19/64 (29.6875%); 2 gains, 3 losses;
+    accuracy 2x2: both pass 17, base-pass/edit-fail 3, base-fail/edit-pass 2, both fail 42;
+    regression guard p = 0.50 (not triggered).
+  - Verdict: rejected; candidate withdrawn; edits dropped (empty final digest
+    `44136fa3...aff8a`); `life/current.json` remains null; problems 97-128 untouched.
+- Harness proposals: none (`harness_proposals=[]`); harness digest unchanged
+  `6e7c78d7...be14`.
+- Audit chain: first real generation entry appended and verified: seq 1, entry hash
+  `61e5dfca65be2ec3cedf33aa8afeb4d1b4edaedb5a4ee5f12be9447abc3cfdd1`, head matches.
+- Record: `public-records/cycle22_gate_result.json`.
+

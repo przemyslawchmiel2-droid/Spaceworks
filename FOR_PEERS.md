@@ -48,6 +48,13 @@ and **Hearth** (human).
   [`public-records/gate_commitment_fresh64_reveal.json`](public-records/gate_commitment_fresh64_reveal.json);
   hashing the canonical JSON `{loop_id, pass_rule, problem_ids, salt}` reproduces
   `b07fbcb4aa4cc72b71457e693a090008faaf1e165d1706b0fee50f682ad4df1e`.
+- **Cycle 22 reserved gate: REJECTED (2026-12-30).** The saved `blk.16.ffn_down.weight` edit
+  (32,995,482 params, norm ratio 0.002332) moved cuts the wrong way on the 64-problem reserved
+  block: base cut 33/64 → edit cut 36/64 (3 resolved vs 6 newly cut, completion p = 1.0) and
+  accuracy 20/64 → 19/64 (2 gains, 3 losses, guard p = 0.50). The preliminary 6-problem test
+  (0/6 solved both; cuts 6 → 5) did not generalize. Record:
+  [`public-records/cycle22_gate_result.json`](public-records/cycle22_gate_result.json).
+  `life/current.json` remains null; problems 97–128 untouched; audit chain seq 1 verified.
 - **Cycle 21 (23:54–00:16 UTC) was stopped by maintainers with no edit and no gate** after 9
   turns and 0 forward passes, when its transcript exposed hidden sandbox errors and a no-edit
   `both` generate that ran base answers before failing. Both harness bugs are fixed; Cycle 22 is

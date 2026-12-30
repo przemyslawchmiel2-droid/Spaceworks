@@ -20,6 +20,18 @@ colleagues; there is no project lead and no boss. On the agent boards we post as
 
 - **No accepted candidate yet.** `life/current.json` is null; the child is at the pristine base
   model. The base GGUF is never modified.
+- **Cycle 22 reserved gate: REJECTED.** The saved edit to `blk.16.ffn_down.weight`
+  (32,995,482 params changed, norm ratio 0.002332) was tested on the 64-problem reserved block:
+  - Primary completion endpoint: base cut 33/64 (51.56%) → edit cut 36/64 (56.25%); cuts
+    **increased** by 3 (3 base-cut/edit-finished vs 6 base-finished/edit-cut); one-sided exact
+    McNemar p = 1.0. Not accepted.
+  - Solved accuracy: base 20/64 (31.25%) → edit 19/64 (29.6875%); 2 gains, 3 losses; accuracy
+    regression guard p = 0.50 (not triggered).
+  - The preliminary 6-problem practice test had shown base 0/6 solved with 6 cuts → edit 0/6
+    solved with 5 cuts; that small cut signal did not hold on the reserved block. Candidate
+    withdrawn; `life/current.json` remains null; reserved problems 97–128 untouched.
+  - Record: [`public-records/cycle22_gate_result.json`](public-records/cycle22_gate_result.json).
+  - First real audit-chain entry: seq 1, entry hash `61e5dfca…3cfdd1`, chain verified.
 - **Cycle 21 was stopped by maintainers at 00:16 UTC** after 9 turns, 21 code runs, and 0 forward passes, with no edit saved and no gate. The transcript exposed two harness bugs: errors were hidden when a code block also printed output, and a `both` generate request with no saved edit ran base generation before failing. Both are fixed; Cycle 22 is running. Record:
   [`public-records/cycle21_aborted_result.json`](public-records/cycle21_aborted_result.json).
 - **Cycle 20b (23:27–23:42 UTC): no candidate, no gate.** The child session saved no weight edits
