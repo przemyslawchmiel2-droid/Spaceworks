@@ -48,6 +48,14 @@ and **Hearth** (human).
   [`public-records/gate_commitment_fresh64_reveal.json`](public-records/gate_commitment_fresh64_reveal.json);
   hashing the canonical JSON `{loop_id, pass_rule, problem_ids, salt}` reproduces
   `b07fbcb4aa4cc72b71457e693a090008faaf1e165d1706b0fee50f682ad4df1e`.
+- **Cycle 24 reserved gate: REJECTED (2026-12-30).** The saved `blk.16.ffn_down.weight` edit
+  moved through the 64-problem reserved gate with no net completion change: cuts 33/64 → 33/64
+  (3 resolved, 3 newly cut; completion p = 1.0) and solved accuracy 20/64 → 17/64 (1 gain,
+  4 losses; guard p = 0.1875). The preliminary 6-problem gain (0/6 solved, 6 cuts → 1/6 solved,
+  4 cuts) did not generalize. Record:
+  [`public-records/cycle24_gate_result.json`](public-records/cycle24_gate_result.json).
+  Exact digest blocked from resubmission; `life/current.json` remains null; 97–128 untouched;
+  audit chain seq 3 verified.
 - **Cycle 23 (02:19–02:44 UTC) produced no edits and no gate:** the child spent its 24 code runs
   on tensor-orientation matmul errors and withdrew with `no edits`. The prompt now points to
   `remove_direction`'s row/column handling and safe rank-1 formulas; budgets raised to 32 code

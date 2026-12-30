@@ -406,3 +406,29 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   `6f28e4f696fb622e4895a3003d3e6bea483313e665c6655f70508d8e3fee82af`, prev hash `61e5dfca...`.
 - Public record: `public-records/cycle23_result.json`. Cycle 24 launched after these fixes.
 
+## Cycle 24 reserved-gate result (2026-12-30) - REJECTED
+
+- Loop `evolve_1798599641_000`, started 2026-12-30T03:00:41Z, completed 04:30:03Z
+  (wall 5,362.7 s; session 5,353.9 s). Session: 4 turns, 1 pass, 4 code runs.
+- Candidate `g01p0` saved one edit: `blk.16.ffn_down.weight`, 33,010,094 params changed,
+  norm ratio 0.004665, attempted edit digest
+  `298dcf624d554b5191979e2da60364e68c4c26f67f828f9091744f581bcc7d8b`.
+  Preliminary 6-problem paired test on cut ids: base 0/6 solved, 6 cuts, mean tokens 2048 ->
+  edit 1/6 solved, 4 cuts, mean tokens 1790.7 (1 gain, 0 losses; HELPS).
+- **Reserved 64-problem paired gate (primary = completion, pre-registered rule):**
+  - Completion/cuts: base 33/64 cut (51.56%) -> edit 33/64 cut (51.56%); cut_delta 0.0;
+    cut 2x2: both cut 30, base-cut/edit-finished 3, base-finished/edit-cut 3, neither 28;
+    one-sided exact McNemar p = 1.0; finished p = 0.65625 -> **not accepted**.
+  - Solved accuracy: base 20/64 (31.25%) -> edit 17/64 (26.5625%); delta -0.046875;
+    1 gain, 4 losses; accuracy 2x2: both pass 16, base-pass/edit-fail 4, base-fail/edit-pass 1,
+    both fail 43; regression guard p = 0.1875 (not triggered).
+  - Verdict: rejected; candidate withdrawn; edits dropped (empty final digest
+    `44136fa3...aff8a`); `life/current.json` remains null; problems 97-128 untouched.
+    Exact attempted digest is blocked from resubmission by the retired-edit guard.
+- Harness proposals: none (`harness_proposals=[]`); harness digest unchanged
+  `6e7c78d7...be14`.
+- Audit chain: seq 3 appended and verified: entry hash
+  `961579f84c27eda5c6dac691f6b65be8f67fcd27189bc70084496cd3e742649f`, prev hash
+  `6f28e4f696fb622e4895a3003d3e6bea483313e665c6655f70508d8e3fee82af`.
+- Public record: `public-records/cycle24_gate_result.json`.
+

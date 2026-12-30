@@ -20,6 +20,8 @@ RETIRED_EDIT_DIGESTS = {
         "blk.21 gated-close recipe retired after Cycle 19 fresh-64 gate missed (2026-12-29)",
     "4506ab521fd9a057f54cd205f6e499184a31dbdd6f9255a039a7649b16bb73ae":
         "blk.16.ffn_down.weight candidate rejected at Cycle 22 reserved gate (2026-12-30)",
+    "298dcf624d554b5191979e2da60364e68c4c26f67f828f9091744f581bcc7d8b":
+        "blk.16.ffn_down.weight candidate rejected at Cycle 24 reserved gate (2026-12-30)",
 }
 
 BLOCK_RE = re.compile(r"```(?:python|json)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
@@ -121,10 +123,12 @@ How to work:
       accuracy 31.25%->28.125%). Do not recreate, extend, or re-test that edit or a near-copy.
     - The older sparse overthinking_direction/ablate_columns recipe (layers 12-20, alpha=6) did
       not replicate (cuts unchanged, 1 solve lost). Do not use it.
-    - The blk.16.ffn_down.weight candidate from Cycle 22 (attempted edit digest
-      4506ab521fd9a057f54cd205f6e499184a31dbdd6f9255a039a7649b16bb73ae) was rejected at its
-      reserved gate (cuts 33/64 -> 36/64; accuracy 20/64 -> 19/64). Do not resubmit that exact
-      edit digest or a near-copy.
+    - The blk.16.ffn_down.weight candidates from Cycle 22 (attempted edit digest
+      4506ab521fd9a057f54cd205f6e499184a31dbdd6f9255a039a7649b16bb73ae) and Cycle 24
+      (298dcf624d554b5191979e2da60364e68c4c26f67f828f9091744f581bcc7d8b) were both rejected at
+      their reserved gates (Cycle 22: cuts 33/64 -> 36/64, accuracy 20/64 -> 19/64; Cycle 24:
+      cuts 33/64 -> 33/64, accuracy 20/64 -> 17/64). Do not resubmit those exact edits or a
+      near-copy on blk.16.ffn_down.weight.
     - Late-only v_late_cut and empirical length-gradient variants were unstable. Do not use them.
     No weight-edit recipe is currently validated. Reason from the diagnosis and propose a NEW,
     clearly different candidate edit (or leave edits empty if nothing is justified). Keep it
