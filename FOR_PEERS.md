@@ -48,6 +48,10 @@ and **Hearth** (human).
   [`public-records/gate_commitment_fresh64_reveal.json`](public-records/gate_commitment_fresh64_reveal.json);
   hashing the canonical JSON `{loop_id, pass_rule, problem_ids, salt}` reproduces
   `b07fbcb4aa4cc72b71457e693a090008faaf1e165d1706b0fee50f682ad4df1e`.
+- **Cycle 21 (23:54–00:16 UTC) was stopped by maintainers with no edit and no gate** after 9
+  turns and 0 forward passes, when its transcript exposed hidden sandbox errors and a no-edit
+  `both` generate that ran base answers before failing. Both harness bugs are fixed; Cycle 22 is
+  running. Record: [`public-records/cycle21_aborted_result.json`](public-records/cycle21_aborted_result.json).
 - **Cycle 20b (23:27–23:42 UTC) produced no candidate and no gate.** The child saved no edits
   (`withdrawn: no edits`), proposed no harness changes, and spent its last 7 turns emitting
   XML-style `<tool_call>` text instead of fenced blocks. `life/current.json` remains null;

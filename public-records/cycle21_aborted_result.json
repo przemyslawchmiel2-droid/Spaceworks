@@ -1,0 +1,24 @@
+{
+  "recorded_at": "2026-12-30T00:16:14Z",
+  "loop_id": "evolve_1798588457_000",
+  "started_at": "2026-12-29T23:54:17Z",
+  "stopped_at": "2026-12-30T00:16:14Z",
+  "result": "aborted_by_maintainer_no_edit_no_gate",
+  "turns": 9,
+  "code_runs": 21,
+  "forward_passes": 0,
+  "edits_saved": [],
+  "candidate_json": false,
+  "summary_json": false,
+  "gate_submitted": false,
+  "life_current": null,
+  "reserved_97_128": "untouched",
+  "reason": "Transcript exposed two harness bugs: worker errors were hidden whenever stdout was non-empty, and a generate request with weights='both' and no edits saved ran base generation before rejecting the request. The child retried broken save_edit code across turns and sent three no-edit paired requests, all rejected without charging a pass. Maintainer stopped the run early to avoid further wasted GPU time and relaunched Cycle 22 with fixes.",
+  "fixes": [
+    "session._format_sandbox_result always shows both stdout and ERROR lines (previous behavior printed stdout OR error)",
+    "session._forward now rejects edit/both generate requests before any base generation when no edit is saved",
+    "TASK_TEXT adds an efficiency rule: save or read by turn 3, fix ERROR lines immediately, check tensor shapes, print ids/flags/lengths rather than full census reasoning",
+    "no change to gate rules, thresholds, scoring, or reserved splits"
+  ],
+  "notes": "Cycle 21 produced no candidate and no gate verdict. All transcripts and diagnostics remain local under the run directory; this record is the public honest summary."
+}

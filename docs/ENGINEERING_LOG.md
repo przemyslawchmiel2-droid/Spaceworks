@@ -341,3 +341,22 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
 - Tests: 32/32 OK; `SessionParsingTests` covers the XML fallback, unsupported XML, format
   guidance, and prompt wording.
 
+## Cycle 21 aborted and observation hardening (2026-12-30) - no edit, no gate
+
+- Cycle 21 (loop `evolve_1798588457_000`) started 2026-12-29T23:54:17Z and was stopped by the
+  maintainer at 2026-12-30T00:16:14Z after 9 turns, 21 code runs, and 0 of 8 forward passes.
+  No edit was saved, no candidate/summary/gate was produced, and `life/current.json` remains null.
+- Root causes found in the transcript: (1) the sandbox observation printed stdout OR error, never
+  both, so `save_edit` failures after a print were hidden from the child; (2) a generate request
+  with `weights="both"` and no saved edits generated base answers on six problems before rejecting
+  the request, wasting GPU time on every retry. The child retried broken `save_edit` math across
+  turns and sent three no-edit paired requests, all rejected without charging a forward pass.
+- Fixes in `session.py`: new `_format_sandbox_result` always shows both stdout and `ERROR: ...`;
+  `_forward` rejects `edit`/`both` requests before any base generation when no edit is saved;
+  TASK_TEXT adds an efficiency rule (save or read by turn 3, fix ERROR lines immediately, check
+  tensor shapes, never print full census reasoning) and reminds that `save_edit` must succeed
+  before `weights="both"`. Gate rules, thresholds, scoring, and reserved splits are unchanged.
+- Tests: 33/33 OK; new test covers visible sandbox errors and the no-edit fast rejection.
+- Cycle 22 started detached at 01:16:14 local (2026-12-30) with the fixed code. Record:
+  `public-records/cycle21_aborted_result.json`.
+

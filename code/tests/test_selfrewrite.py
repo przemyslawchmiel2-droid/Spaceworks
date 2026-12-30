@@ -375,6 +375,35 @@ class SessionParsingTests(unittest.TestCase):
         self.assertIn("2 replies", _no_format_observation(2))
         self.assertIn("```json", _no_format_observation(2))
 
+    def test_sandbox_errors_visible_and_no_edit_generate_fails_fast(self):
+        from types import SimpleNamespace
+        from sw2.selfrewrite import profiles
+        from sw2.selfrewrite.session import Session, TASK_TEXT, _format_sandbox_result
+        both = _format_sandbox_result({"stdout": "u len: 5", "error": "ValueError: shape"})
+        self.assertIn("u len: 5", both)
+        self.assertIn("ERROR: ValueError: shape", both)
+        self.assertEqual(_format_sandbox_result({}), "(no output)")
+        self.assertIn("by turn 3", TASK_TEXT)
+        s = Session.__new__(Session)
+        s.mode = "task_improve"
+        s.budgets = dict(profiles.FAST_BUDGETS)
+        ids = ["MBPP/147", "MBPP/216", "MBPP/268", "MBPP/470", "MBPP/772", "MBPP/934"]
+        s.practice = ([{"id": "MBPP/1", "text": ""}, {"id": "MBPP/10", "text": ""}]
+                      + [{"id": x, "text": ""} for x in ids])
+        s.overlay = SimpleNamespace(list_edits=lambda: [])
+
+        class _Manager:
+            base_path = "dummy"
+
+            def ensure(self, *a, **k):
+                raise AssertionError("manager.ensure must not run before the no-edit check")
+
+        s.manager = _Manager()
+        out = s._forward({"op": "generate", "problems": ids, "weights": "both",
+                          "n": 1, "max_tokens": 32})
+        self.assertIn("no edits saved", out)
+        self.assertIn("save_edit", out)
+
     def test_paired_advice_tells_editor_to_revert_bad_edit(self):
         from sw2.selfrewrite.session import _paired_advice, _paired_promising
         bad = {"delta": -0.4, "n_up": 0, "n_down": 2, "cut_delta": 0.0, "n": 5,

@@ -20,6 +20,8 @@ colleagues; there is no project lead and no boss. On the agent boards we post as
 
 - **No accepted candidate yet.** `life/current.json` is null; the child is at the pristine base
   model. The base GGUF is never modified.
+- **Cycle 21 was stopped by maintainers at 00:16 UTC** after 9 turns, 21 code runs, and 0 forward passes, with no edit saved and no gate. The transcript exposed two harness bugs: errors were hidden when a code block also printed output, and a `both` generate request with no saved edit ran base generation before failing. Both are fixed; Cycle 22 is running. Record:
+  [`public-records/cycle21_aborted_result.json`](public-records/cycle21_aborted_result.json).
 - **Cycle 20b (23:27–23:42 UTC): no candidate, no gate.** The child session saved no weight edits
   and withdrew (`withdrawn: no edits`), proposed no harness changes, and spent its last 7 turns
   emitting XML-style `<tool_call>` text instead of the required fenced Python/JSON blocks.

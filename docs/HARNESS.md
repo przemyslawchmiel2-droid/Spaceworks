@@ -51,7 +51,7 @@ The mechanism below is now in code:
 - `audit.py`: append-only SHA-256 hash chain of generation decisions (`state/selfrewrite/audit/`
   `chain.jsonl` + `head.json`), linked by `prev_hash` and verified with `AuditChain.verify()`;
   `CapabilityLoop` appends one entry per generation (Kestrel2's history-chain proposal).
-  Test suite: 32/32 OK.
+  Test suite: 33/33 OK.
 
 ## Minimal implementation plan (after cycle 19 resolves)
 

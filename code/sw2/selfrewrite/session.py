@@ -63,7 +63,8 @@ Tools already loaded in the Python sandbox (also importable via `from tools impo
   capability checks. Proposals may not target the reserved split, gate, thresholds, scoring,
   sandbox, budgets, forbidden tensors, seals, or request secrets/network (validator rejects them).
 The last bare expression of a python block is echoed; use print(...) for anything else.
-NEVER print whole tensors or big arrays; print shapes and scalars only.
+NEVER print whole tensors, big arrays, or full census reasoning/response text; print shapes,
+scalars, ids, flags and lengths only.
 
 Each turn: a few sentences on what the last result showed and what comes next, then EXACTLY ONE
 fenced block, either sandbox code or one forward request as JSON:
@@ -95,6 +96,12 @@ Starting diagnosis on {n0} practice problems (same answer settings as the held-o
 "finished_accuracy" is the share correct among answers that did NOT hit the token limit.
 
 How to work:
+(0) Work efficiently: by turn 3 you should have saved a concrete candidate edit or issued a read
+    request. Do not spend many turns re-printing the census or guessing helper signatures. When a
+    code block returns an ERROR line, read it and fix that error immediately. Check
+    tensor_info(name)["shape"] before matrix math (rows = shape[0], cols = shape[1]). save_edit
+    must succeed in a python block before any generate request with weights="both"; a generate
+    sent before save_edit is rejected without using a pass but still wastes time.
 (1) Check the starting diagnosis rows first: census_rows() lists every graded answer with id, passed,
     cut, loop, reasoning and response. List the ids and cuts and pick the failures. The starting
     diagnosis is already computed: do NOT run generate weights="base" again (it only burns a pass).
@@ -236,6 +243,18 @@ def _parse_xml_tool_calls(reply: str) -> list[tuple[str, str]]:
         else:
             out.append(("invalid_xml", m.group(0)[:500]))
     return out
+
+
+def _format_sandbox_result(res: dict) -> str:
+    """Show both stdout and any error from the worker; errors were previously hidden by stdout."""
+    stdout = str(res.get("stdout") or "").rstrip()
+    error = str(res.get("error") or "").strip()
+    pieces = []
+    if stdout:
+        pieces.append(stdout)
+    if error:
+        pieces.append("ERROR: " + error)
+    return "\n".join(pieces) if pieces else "(no output)"
 
 
 def _no_format_observation(streak: int = 1) -> str:
@@ -484,6 +503,9 @@ class Session:
                                             [p["id"] for p in self.practice])
         if guard_err:
             return f"ERROR: {guard_err} (pass not charged)"
+        if weights in {"edit", "both"} and not self.overlay.list_edits():
+            return ("ERROR: no edits saved; call save_edit(name, W) in a python block first, then "
+                    "send the JSON generate request with weights='both' (pass not charged)")
         results: dict[str, list[dict]] = {}
         base_tag = "base|" + str(self.manager.base_path)
         if weights in ("base", "both"):
@@ -491,8 +513,6 @@ class Session:
             results["base"] = [self._gen(base, p, max_tokens, tag=base_tag) for p in problems
                                for _ in range(n)]
         if weights in ("edit", "both"):
-            if not self.overlay.list_edits():
-                return "ERROR: no edits saved; call save_edit first (pass not charged)"
             edit_tag = "edit|" + self.overlay.digest()
             edited = self.manager.ensure(edited=True, out_gguf=self.run_dir / "edited.gguf")
             results["edit"] = [self._gen(edited, p, max_tokens, tag=edit_tag) for p in problems
@@ -700,7 +720,7 @@ class Session:
                             res = self.sandbox.run(block)
                             self.overlay.reload()
                             self.code_runs += 1
-                            parts.append((res["stdout"] or res["error"] or "(no output)")[:4000])
+                            parts.append(_format_sandbox_result(res)[:4000])
                     elif kind == "forward":
                         if forward_used >= 1:
                             parts.append("(only one forward request per turn is executed; extra request ignored)")
