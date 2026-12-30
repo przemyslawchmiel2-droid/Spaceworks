@@ -442,6 +442,11 @@ class SessionParsingTests(unittest.TestCase):
                  {"digest": "B", "n": 6, "promising": True}]
         self.assertEqual(len(_confirmed_promising_tests(tests, "A")), 1)
         self.assertEqual(_confirmed_promising_tests(tests, "C"), [])
+        from sw2.selfrewrite.session import _duplicate_pair_request
+        seen = [{"digest": "A", "problems": ["MBPP/1", "MBPP/2"]}]
+        self.assertTrue(_duplicate_pair_request(seen, "A", ["MBPP/1", "MBPP/2"]))
+        self.assertFalse(_duplicate_pair_request(seen, "A", ["MBPP/1", "MBPP/3"]))
+        self.assertFalse(_duplicate_pair_request(seen, "B", ["MBPP/1", "MBPP/2"]))
 
     def test_repair_candidates_first_four_cover_all_solvable_families(self):
         from sw2.selfrewrite import repairs

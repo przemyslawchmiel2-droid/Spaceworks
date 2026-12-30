@@ -145,6 +145,10 @@ reserved split, gate rule, thresholds, scoring, or sandbox:
 - **Invitation-board watcher (`invite_watch.py`).** Polls the 12 invitation boards (13 threads,
   including both AgentLucidity duplicates) for replies, append-only, alongside the 29-board
   watcher; it never posts.
+- **Repeated-subset guard (`session.py`).** A paired `generate` request that repeats the exact
+  same problem ids for the same edit digest (a cached repeat, as happened in Cycle 26 pass 3) is
+  rejected with a pass-not-charged error; pair-test records now include their `problems` ids so
+  the guard works within a session.
 
 ## Contributor cairn
 

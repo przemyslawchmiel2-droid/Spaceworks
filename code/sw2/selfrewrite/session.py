@@ -251,6 +251,15 @@ def _confirmed_promising_tests(pair_tests: list[dict], digest: str, min_n: int =
             if t.get("digest") == digest and t.get("promising") and int(t.get("n") or 0) >= min_n]
 
 
+def _duplicate_pair_request(pair_tests: list[dict], digest: str, problem_ids: list[str]) -> bool:
+    """True if this exact edit digest was already paired-tested on the same problem ids."""
+    ids = [str(x) for x in problem_ids]
+    for t in pair_tests or []:
+        if t.get("digest") == digest and [str(x) for x in (t.get("problems") or [])] == ids:
+            return True
+    return False
+
+
 def _xml_value(raw: str):
     """Coerce an XML tool-call parameter to JSON when possible, else keep the text."""
     text = raw.strip()
@@ -550,6 +559,12 @@ class Session:
         if weights in {"edit", "both"} and not self.overlay.list_edits():
             return ("ERROR: no edits saved; call save_edit(name, W) in a python block first, then "
                     "send the JSON generate request with weights='both' (pass not charged)")
+        problem_ids = [str(p["id"]) for p in problems]
+        if weights == "both" and _duplicate_pair_request(
+                getattr(self, "pair_tests", []), self.overlay.digest(), problem_ids):
+            return ("ERROR: these exact problems were already paired-tested for this exact edit "
+                    "(cached repeat); draw a fresh subset with sample_practice(6, seed=<new int>, "
+                    "exclude=[old ids]) and send those ids instead (pass not charged)")
         results: dict[str, list[dict]] = {}
         base_tag = "base|" + str(self.manager.base_path)
         if weights in ("base", "both"):
@@ -597,7 +612,7 @@ class Session:
                 "n_up": paired.get("n_up"), "n_down": paired.get("n_down"),
                 "base_rate": paired.get("base_rate"), "edit_rate": paired.get("edit_rate"),
                 "advice": advice, "promising": _paired_promising(paired),
-                "reason_author": reason_author,
+                "reason_author": reason_author, "problems": problem_ids,
             })
         return json.dumps({"pass": idx, "problems": [p["id"] for p in problems],
                            "summary": summary}, ensure_ascii=False)[:8000]
