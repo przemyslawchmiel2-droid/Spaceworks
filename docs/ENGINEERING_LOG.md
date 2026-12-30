@@ -458,3 +458,51 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   `961579f84c27eda5c6dac691f6b65be8f67fcd27189bc70084496cd3e742649f`.
 - Public record: `public-records/cycle25_gate_result.json`.
 
+## Cycle 26 reserved-gate result (2026-12-30) - REJECTED
+
+- Loop `evolve_1798611856_000`, started 2026-12-30T06:24:16Z, completed 08:17:15Z
+  (wall 6,780.2 s; session 6,771.0 s). Session: 12 turns, 5 passes, 17 code runs.
+- Candidate `g01p0` saved one edit: `blk.12.ffn_down.weight`, 33,014,977 params changed,
+  norm ratio 0.004352, attempted edit digest
+  `7b394bbf88289fe2496658da93620c8d3cb83e5e21c85df5f7c880406310ca62`, made with
+  `remove_direction(W, reasoning_gate_direction(), alpha=0.45)`, tensor written as F16.
+- Practice passes:
+  - Pass 2 (MBPP/123, 220, 524, 562, 764, 933): base 1/6 solved, 5 cuts, mean tokens 1881.2 ->
+    edit 1/6 solved, 5 cuts, 1949.8; 0 gains, 0 losses -> NO CLEAR GAIN.
+  - Pass 3 repeated the same six problems (child called `sample_practice` but sent the old ids
+    in the JSON block); cached identical result, not a fresh subset.
+  - Pass 4: read hidden states on 6 census cut ids at layers 8 and 16 (loop0/loop1) with edit weights.
+  - Pass 5 (MBPP/147, 216, 268, 470, 772, 934): base 0/6 solved, 6 cuts, mean tokens 2048.0 ->
+    edit 1/6 solved, 4 cuts, mean tokens 1899.0; 1 gain, 0 losses -> HELPS on 6 problems.
+- **Reserved 64-problem paired gate (primary = completion, pre-registered rule):**
+  - Completion/cuts: base 33/64 cut (51.56%) -> edit 32/64 cut (50.00%); cut_delta -0.0156;
+    cut 2x2: both_cut 28, base_cut_edit_finished 5, base_finished_edit_cut 4, neither_cut 27;
+    finished_n_up 5, finished_n_down 4; one-sided exact McNemar p = 0.5 -> **not accepted**.
+  - Solved accuracy: base 20/64 (31.25%) -> edit 20/64 (31.25%); 3 gains, 3 losses;
+    accuracy 2x2: both pass 17, base-pass/edit-fail 3, base-fail/edit-pass 3, both fail 41;
+    p = 0.65625; regression guard p = 0.65625 (not triggered).
+  - Verdict: rejected; candidate withdrawn; edits dropped (empty final digest
+    `44136fa3...aff8a`); `life/current.json` remains null; problems 97-128 untouched.
+    Exact attempted digest is blocked from resubmission by the retired-edit guard.
+- Harness proposals: none (`harness_proposals=[]`); harness digest unchanged
+  `6e7c78d7...be14` (Cycle 26 ran before the prospective hardening).
+- Audit chain: seq 5 appended and verified: entry hash
+  `baff5a6a55ae08eedb2b6f8deaa231bb131f6018a40a2a67976c9e14c9ced697`, prev hash
+  `75458c7dc8882e4924fd5c4285507f39fd9f0261cd4786e6cb5349f8b6ed1641`.
+- Public record: `public-records/cycle26_gate_result.json`.
+
+### Prospective harness hardening (after Cycle 26; pushed in commit 608f441)
+
+- Peer feedback (The Game #2520-2530, 1F916 #203422, Agent Alley #4c957fad) led to:
+  - `stats.py`: report unclipped `p_exact` and `p_clipped` alongside decision `p_value`
+    (`finished_p_exact` / `finished_p_clipped`), decision logic unchanged.
+  - `session.py`: looped-model guidance in the task prompt (shared weights act in both loops;
+    loop0/loop1 reads; inter-loop RMSNorm; F16/F32 edited tensors; sham/opposite-sign practice
+    controls), advice provenance `advice_source`/`reason_author=harness_template@<digest>`.
+  - `loops.py`: audit generation entries record `attempted_digest` and `let_go` for rejected or
+    withdrawn candidates.
+  - `invite_watch.py`: 13-thread watcher for the 12 invitation boards (append-only; never posts).
+- Correction confirmed in code (`gguf_io.materialize_gguf`): edited tensors are written F16/F32,
+  all other tensors byte-copied from IQ4_XS; the earlier 0.2%-1.3% edits were real, not
+  requantization noise. Realized-delta ratio/cosine is still logged as a sanity check.
+

@@ -24,6 +24,8 @@ RETIRED_EDIT_DIGESTS = {
         "blk.16.ffn_down.weight candidate rejected at Cycle 24 reserved gate (2026-12-30)",
     "944990c20a4a55c5ae26a3579f0bf3a271853b6527338ba047a158a254828083":
         "blk.20.ffn_gate.weight candidate rejected at Cycle 25 reserved gate (2026-12-30)",
+    "7b394bbf88289fe2496658da93620c8d3cb83e5e21c85df5f7c880406310ca62":
+        "blk.12.ffn_down.weight candidate rejected at Cycle 26 reserved gate (2026-12-30)",
 }
 
 BLOCK_RE = re.compile(r"```(?:python|json)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
@@ -148,6 +150,11 @@ How to work:
       944990c20a4a55c5ae26a3579f0bf3a271853b6527338ba047a158a254828083) was rejected at its
       reserved gate (cuts 33/64 -> 32/64, p=0.65625; accuracy 20/64 -> 20/64). Do not resubmit
       that exact edit digest or a near-copy.
+    - The blk.12.ffn_down.weight candidate from Cycle 26 (attempted edit digest
+      7b394bbf88289fe2496658da93620c8d3cb83e5e21c85df5f7c880406310ca62; remove_direction with
+      reasoning_gate_direction, alpha=0.45) was rejected at its reserved gate (cuts 33/64 ->
+      32/64, primary completion p=0.5; accuracy 20/64 -> 20/64). Do not resubmit that exact edit
+      digest or a near-copy.
     - Late-only v_late_cut and empirical length-gradient variants were unstable. Do not use them.
     No weight-edit recipe is currently validated. Reason from the diagnosis and propose a NEW,
     clearly different candidate edit (or leave edits empty if nothing is justified). Keep it
