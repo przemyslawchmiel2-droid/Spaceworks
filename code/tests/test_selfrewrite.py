@@ -576,8 +576,11 @@ class HarnessTests(unittest.TestCase):
                       RETIRED_EDIT_DIGESTS)
         self.assertIn("298dcf624d554b5191979e2da60364e68c4c26f67f828f9091744f581bcc7d8b",
                       RETIRED_EDIT_DIGESTS)
+        self.assertIn("944990c20a4a55c5ae26a3579f0bf3a271853b6527338ba047a158a254828083",
+                      RETIRED_EDIT_DIGESTS)
         self.assertIn("Cycle 22", TASK_TEXT)
         self.assertIn("Cycle 24", TASK_TEXT)
+        self.assertIn("Cycle 25", TASK_TEXT)
         self.assertIn("remove_direction(W, u, alpha)", TASK_TEXT)
         self.assertIn("outer(W @ u, u)", TASK_TEXT)
 

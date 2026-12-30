@@ -1,0 +1,86 @@
+{
+  "cycle": "25",
+  "loop_id": "evolve_1798605757_000",
+  "candidate_id": "g01p0",
+  "started_at": "2026-12-30T04:42:37Z",
+  "gate_completed_utc": "2026-12-30T06:14:51Z",
+  "wall_seconds": 5534.4,
+  "attempted_edit_digest": "944990c20a4a55c5ae26a3579f0bf3a271853b6527338ba047a158a254828083",
+  "attempted_edit_summary": {
+    "blk.20.ffn_gate.weight": {
+      "changed_params": 33029797,
+      "norm_ratio": 0.012841
+    }
+  },
+  "accepted": false,
+  "life_current": null,
+  "reserved_97_128": "untouched",
+  "gate_paired": {
+    "accepted": false,
+    "accuracy_2x2": {
+      "base_fail_edit_pass": 3,
+      "base_pass_edit_fail": 3,
+      "both_fail": 41,
+      "both_pass": 17
+    },
+    "accuracy_accepted": false,
+    "accuracy_regressed": false,
+    "accuracy_regression_p": 0.65625,
+    "base_cut": 0.5156,
+    "base_finished": 0.4844,
+    "base_rate": 0.3125,
+    "cut_2x2": {
+      "base_cut_edit_finished": 6,
+      "base_finished_edit_cut": 5,
+      "both_cut": 27,
+      "neither_cut": 26
+    },
+    "cut_delta": -0.0156,
+    "delta": 0.0,
+    "edit_cut": 0.5,
+    "edit_finished": 0.5,
+    "edit_rate": 0.3125,
+    "finished_accepted": false,
+    "finished_delta": 0.0156,
+    "finished_n_down": 5,
+    "finished_n_up": 6,
+    "finished_p_value": 0.5,
+    "n": 64,
+    "n_down": 3,
+    "n_up": 3,
+    "p_value": 0.65625,
+    "primary_endpoint": "completion",
+    "reason": "reserved paired gate (primary=completion; one-sided exact McNemar p<=0.05; accuracy regression guard p<=0.10)",
+    "se": 0.038576,
+    "z": 0.0
+  },
+  "session": {
+    "turns": 7,
+    "passes": 1,
+    "code_runs": 16,
+    "wall_seconds": 5525.6,
+    "pair_tests": [
+      {
+        "n": 6,
+        "base_rate": 0.0,
+        "edit_rate": 0.166667,
+        "cut_delta": -0.1666,
+        "delta": 0.166667,
+        "n_up": 1,
+        "n_down": 0,
+        "promising": true,
+        "advice": "HELPS: cuts fell and accuracy did not drop. STOP TESTING NOW: do not run a confirmation subset, do not overwrite or vary this edit. Reply with a short summary and NO code block; leave this exact edit saved for the reserved gate.",
+        "practice_note": "On 6 practice problems (MBPP/147, 152, 216, 268, 470, 772): base 0/6 solved, 5 cuts, mean tokens 1906.3; edit 1/6 solved, 4 cuts, mean tokens 1824.5; 1 gain, 0 losses."
+      }
+    ],
+    "harness_digest": "6e7c78d72e7f382277d17f38af45bdde825ea378a741816cd974082eac25be14",
+    "harness_proposals": []
+  },
+  "audit_chain": {
+    "seq": 4,
+    "entry_hash": "75458c7dc8882e4924fd5c4285507f39fd9f0261cd4786e6cb5349f8b6ed1641",
+    "prev_hash": "961579f84c27eda5c6dac691f6b65be8f67fcd27189bc70084496cd3e742649f",
+    "head": "75458c7dc8882e4924fd5c4285507f39fd9f0261cd4786e6cb5349f8b6ed1641"
+  },
+  "notes": "Gate rejected the edit. Primary completion/cuts: base 33/64 cut (0.5156) -> edit 32/64 cut (0.5), cut_delta -0.0156; cut 2x2 both_cut 27, base-cut/edit-finished 6, base-finished/edit-cut 5, neither 26; finished_n_up 6, finished_n_down 5; one-sided exact McNemar p=0.65625 (threshold p<=0.05), finished_accepted false. Solved accuracy unchanged at 20/64 (0.3125) both; delta 0.0; accuracy 2x2 both pass 17, base-pass/edit-fail 3, base-fail/edit-pass 3, both fail 41; regression guard p=0.65625 (not triggered). Candidate withdrawn; base remains current; harness proposals none."
+}

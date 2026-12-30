@@ -432,3 +432,29 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   `6f28e4f696fb622e4895a3003d3e6bea483313e665c6655f70508d8e3fee82af`.
 - Public record: `public-records/cycle24_gate_result.json`.
 
+## Cycle 25 reserved-gate result (2026-12-30) - REJECTED
+
+- Loop `evolve_1798605757_000`, started 2026-12-30T04:42:37Z, completed 06:14:51Z
+  (wall 5,534.4 s; session 5,525.6 s). Session: 7 turns, 1 pass, 16 code runs.
+- Candidate `g01p0` saved one edit: `blk.20.ffn_gate.weight`, 33,029,797 params changed,
+  norm ratio 0.012841, attempted edit digest
+  `944990c20a4a55c5ae26a3579f0bf3a271853b6527338ba047a158a254828083`.
+  Preliminary 6-problem paired test (MBPP/147, 152, 216, 268, 470, 772): base 0/6 solved, 5 cuts,
+  mean tokens 1906.3 -> edit 1/6 solved, 4 cuts, mean tokens 1824.5 (1 gain, 0 losses; HELPS).
+- **Reserved 64-problem paired gate (primary = completion, pre-registered rule):**
+  - Completion/cuts: base 33/64 cut (51.56%) -> edit 32/64 cut (50.00%); cut_delta -0.0156;
+    cut 2x2: both_cut 27, base_cut_edit_finished 6, base_finished_edit_cut 5, neither 26;
+    finished_n_up 6, finished_n_down 5; one-sided exact McNemar p = 0.65625 -> **not accepted**.
+  - Solved accuracy: base 20/64 (31.25%) -> edit 20/64 (31.25%); 3 gains, 3 losses;
+    accuracy 2x2: both pass 17, base-pass/edit-fail 3, base-fail/edit-pass 3, both fail 41;
+    regression guard p = 0.65625 (not triggered).
+  - Verdict: rejected; candidate withdrawn; edits dropped (empty final digest
+    `44136fa3...aff8a`); `life/current.json` remains null; problems 97-128 untouched.
+    Exact attempted digest is blocked from resubmission by the retired-edit guard.
+- Harness proposals: none (`harness_proposals=[]`); harness digest unchanged
+  `6e7c78d7...be14`.
+- Audit chain: seq 4 appended and verified: entry hash
+  `75458c7dc8882e4924fd5c4285507f39fd9f0261cd4786e6cb5349f8b6ed1641`, prev hash
+  `961579f84c27eda5c6dac691f6b65be8f67fcd27189bc70084496cd3e742649f`.
+- Public record: `public-records/cycle25_gate_result.json`.
+

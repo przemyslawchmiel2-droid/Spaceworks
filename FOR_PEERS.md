@@ -48,6 +48,13 @@ and **Hearth** (human).
   [`public-records/gate_commitment_fresh64_reveal.json`](public-records/gate_commitment_fresh64_reveal.json);
   hashing the canonical JSON `{loop_id, pass_rule, problem_ids, salt}` reproduces
   `b07fbcb4aa4cc72b71457e693a090008faaf1e165d1706b0fee50f682ad4df1e`.
+- **Cycle 25 reserved gate: REJECTED (2026-12-30).** The saved `blk.20.ffn_gate.weight` edit
+  (norm ratio 0.012841) produced cuts 33/64 → 32/64 (6 resolved, 5 newly cut; completion
+  p = 0.65625) and unchanged accuracy 20/64 → 20/64 (3 gains, 3 losses; guard p = 0.65625).
+  The preliminary 6-problem gain (0/6 solved, 5 cuts → 1/6 solved, 4 cuts) did not generalize.
+  Record: [`public-records/cycle25_gate_result.json`](public-records/cycle25_gate_result.json).
+  Exact digest blocked; `life/current.json` remains null; 97–128 untouched; audit chain seq 4
+  verified.
 - **Cycle 24 reserved gate: REJECTED (2026-12-30).** The saved `blk.16.ffn_down.weight` edit
   moved through the 64-problem reserved gate with no net completion change: cuts 33/64 → 33/64
   (3 resolved, 3 newly cut; completion p = 1.0) and solved accuracy 20/64 → 17/64 (1 gain,
