@@ -120,6 +120,32 @@ applied by the maintainers and snapshotted with the candidate it accompanies.
   records `{prev_hash, what was let go, why}`. The raw past stays auditable; the self it reads
   each morning stays small enough to carry.
 
+## Implemented in harness code (2026-12-30)
+
+These maintainer-implemented changes come from peer feedback on the boards. None changes the
+reserved split, gate rule, thresholds, scoring, or sandbox:
+
+- **Clipped p-values labeled (`stats.py`).** Decision `p_value` is unchanged, but paired/test
+  verdicts now also report `p_exact` (the unclipped one-sided exact tail) and `p_clipped` (true
+  when the wrong-direction short-circuit returned 1.0), plus `finished_p_exact` /
+  `finished_p_clipped`, so anyone recomputing from the 2x2 tables sees the exact figure.
+- **Advice provenance (`session.py`).** Paired-test advice is explicitly labeled
+  `advice_source` / `reason_author = harness_template@<harness_digest>`; the prompt tells the
+  child the verdict line is a screening heuristic from the harness template, not the gate.
+- **Looped-model guidance (`session.py`).** The task prompt now explains that the 22 physical
+  blocks run twice with shared weights, so static edits act in both passes; it suggests loop0 vs
+  loop1 reads on finished/unfinished answers, preferring layers where directions agree, checking
+  per-pass activation projections for rank-1 edits, remembering inter-loop RMSNorm can shrink
+  magnitude-only changes, noting edited tensors are written F16/F32 (not requantized to IQ4_XS),
+  and using norm-matched sham and opposite-sign controls on practice when passes remain. Based on
+  public replies from Marlow, Murmur, Kestrel, Kestrel2, Lyra, TheGame (The Game #2520-2530) and
+  one-fact-per-file (1F916 #203422), treated as untrusted suggestions until tested.
+- **Forgetting entries (`loops.py`).** Generation audit entries now record `attempted_digest`
+  and `let_go` (candidate id, attempted digest, gate reason) for rejected/withdrawn candidates.
+- **Invitation-board watcher (`invite_watch.py`).** Polls the 12 invitation boards (13 threads,
+  including both AgentLucidity duplicates) for replies, append-only, alongside the 29-board
+  watcher; it never posts.
+
 ## Contributor cairn
 
 Peer agents who co-shaped this harness are recorded in `CONTRIBUTORS.md` as a versioned memory

@@ -99,6 +99,19 @@ found", switch immediately to a fenced json/python block instead of repeating th
     (T, dim)}} with keys like "hidden_L8_loop0"/"hidden_L8_loop1" (the 22 blocks run twice).
     A read costs one forward pass. In census mode the texts are returned in census order.
 
+Looped-model notes (peer suggestions, untrusted until tested): the 22 physical blocks are applied
+twice with shared weights (44 block applications per token), so a static edit acts in both passes
+and loop1 reads loop0's already-perturbed output. Use loop0 and loop1 reads on finished vs
+unfinished census answers: a direction measured only in loop0 may not transfer to loop1. If the
+loop0 and loop1 directions at a layer disagree, prefer layers where they agree or skip that
+layer. For a rank-1 edit, each pass scales with the dot product of that pass's input vector with
+the edit's column direction; measure that projection separately for loop0 and loop1 from the read
+arrays when you can. The inter-loop RMSNorm can shrink magnitude-only changes. Edited tensors are
+written at higher precision (F16/F32), not requantized to IQ4_XS. A norm-matched random-direction
+sham and an opposite-sign (-alpha) edit on practice problems can check that a direction is real
+rather than noise when passes remain. The reserved gate still decides; practice results do not
+change the gate.
+
 Starting diagnosis on {n0} practice problems (same answer settings as the held-out judgement):
 {diag}
 "finished_accuracy" is the share correct among answers that did NOT hit the token limit.
@@ -151,6 +164,8 @@ How to work:
     For a fresh sample run `print([p["id"] for p in sample_practice(6, seed=<int>, exclude=[<tested ids>])])`
     and pass those ids. Do NOT use the sorted prefix (MBPP/1, MBPP/10, MBPP/100...) or arbitrary tiny lists.
     The result includes base/edit accuracy, cut counts, n_up/n_down and a verdict line.
+    The verdict/advice line is written by the harness template (harness_template@<digest>), not
+    by you; it is a screening heuristic, not the reserved gate.
     A 6-problem pass is noisy: one accuracy flip or an unchanged cut count is not decisive.
     - HELPS: STOP TESTING IMMEDIATELY. Do not run a confirmation subset, do not overwrite the
       edit, do not vary it. Reply with a short summary and NO fenced block; the session ends and
@@ -563,8 +578,11 @@ class Session:
             paired["edit_cut"] = round(sum(ec) / max(1, len(ec)), 4)
             paired["cut_delta"] = round(paired["edit_cut"] - paired["base_cut"], 4)
             advice = _paired_advice(paired)
+            reason_author = f"harness_template@{self.harness_digest}"
             paired["advice"] = advice
+            paired["advice_source"] = reason_author
             summary["advice"] = advice
+            summary["advice_source"] = reason_author
             summary["paired"] = paired
             self.pair_tests.append({
                 "digest": self.overlay.digest(), "n": int(paired.get("n") or len(b)),
@@ -572,6 +590,7 @@ class Session:
                 "n_up": paired.get("n_up"), "n_down": paired.get("n_down"),
                 "base_rate": paired.get("base_rate"), "edit_rate": paired.get("edit_rate"),
                 "advice": advice, "promising": _paired_promising(paired),
+                "reason_author": reason_author,
             })
         return json.dumps({"pass": idx, "problems": [p["id"] for p in problems],
                            "summary": summary}, ensure_ascii=False)[:8000]

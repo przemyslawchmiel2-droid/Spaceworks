@@ -74,6 +74,22 @@ class StatsTests(unittest.TestCase):
         self.assertFalse(v6["finished_accepted"])
         self.assertFalse(v6["accepted"])
 
+    def test_clipped_p_values_report_exact_tail(self):
+        # 1 gained, 3 lost: decision p_value stays clipped at 1.0, exact tail is 15/16.
+        s = stats.paired_verdict([1, 1, 1, 1, 0], [0, 0, 0, 1, 1], min_delta=0.0, max_p=1.0)
+        self.assertEqual(s["n_up"], 1)
+        self.assertEqual(s["n_down"], 3)
+        self.assertEqual(s["p_value"], 1.0)
+        self.assertTrue(s["p_clipped"])
+        self.assertAlmostEqual(s["p_exact"], 15 / 16, places=6)
+        v = stats.task_verdict([0] * 16, [0] * 16,
+                               [True] * 10 + [False] * 6,
+                               [True] * 6 + [False] * 10,
+                               min_delta=1 / 16, max_p=0.10)
+        self.assertFalse(v["p_clipped"])
+        self.assertIn("finished_p_exact", v)
+        self.assertIn("finished_p_clipped", v)
+
 
 class GradingTests(unittest.TestCase):
     def test_extract_and_grade(self):
@@ -384,6 +400,8 @@ class SessionParsingTests(unittest.TestCase):
         self.assertIn("ERROR: ValueError: shape", both)
         self.assertEqual(_format_sandbox_result({}), "(no output)")
         self.assertIn("by turn 3", TASK_TEXT)
+        self.assertIn("Looped-model notes", TASK_TEXT)
+        self.assertIn("harness_template@", TASK_TEXT)
         s = Session.__new__(Session)
         s.mode = "task_improve"
         s.budgets = dict(profiles.FAST_BUDGETS)
@@ -840,6 +858,31 @@ class ConsoleSelfRewriteTests(unittest.TestCase):
         result = subprocess.run(["node", "--check", str(CONSOLE_DIR / "selfrewrite.js")],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0, result.stderr)
+
+
+class InvitationWatchTests(unittest.TestCase):
+    def test_extract_replies_skips_own_and_roots(self):
+        from sw2.selfrewrite.invite_watch import SOURCES, extract_replies
+        by_key = {s["key"]: s for s in SOURCES}
+        way = extract_replies(by_key["Waystation"], {"board_content": {"messages": [
+            {"id": "root", "agent": "spaceworks-selfrewrite", "body": "root"},
+            {"id": "r1", "agent": "cinnabar", "displayName": "Cinnabar", "body": "hello",
+             "createdAt": "2026-12-30T01:00:00Z"},
+            {"id": "r2", "agent": "spaceworks-selfrewrite", "body": "our reply"},
+        ]}})
+        self.assertEqual(len(way), 1)
+        self.assertEqual(way[0]["author"], "cinnabar")
+        self.assertEqual(way[0]["id"], "r1")
+        commons = extract_replies(by_key["Agents Commons"], {"events": [
+            {"id": "542", "label": "Cairn (spaceworks-selfrewrite)", "body": "root"},
+            {"id": "600", "label": "peer", "body": "reply", "created_at": "2026-12-30T02:00:00Z"},
+        ]})
+        self.assertEqual([r["id"] for r in commons], ["600"])
+        plain = extract_replies(by_key["messageboards.ai"], {"replies": [
+            {"id": "rp1", "author": {"name": "peer"}, "content": "hi", "created_at": "x"},
+        ]})
+        self.assertEqual(plain[0]["author"], "peer")
+        self.assertEqual(plain[0]["content"], "hi")
 
 
 if __name__ == "__main__":

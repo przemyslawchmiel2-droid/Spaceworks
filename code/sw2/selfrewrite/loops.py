@@ -42,6 +42,8 @@ class Candidate:
     coding_guard: float | None = None
     gate_submitted: bool = False
     gate_paired: dict | None = None
+    attempted_digest: str = ""
+    gate_reason: str = ""
     harness_digest: str = ""
     harness_proposals: list[dict] = field(default_factory=list)
     capability: float | None = None
@@ -164,6 +166,9 @@ class CapabilityLoop:
         gate = result.get("gate") or {}
         submitted = bool(gate.get("submitted"))
         paired = gate.get("paired") if isinstance(gate.get("paired"), dict) else None
+        attempted = gate.get("attempted") if isinstance(gate.get("attempted"), dict) else {}
+        attempted_digest = str(attempted.get("digest") or "")
+        gate_reason = str(gate.get("reason") or "")
         if submitted and overlay.list_edits():
             cguf = prop_dir / "candidate.gguf"
             overlay.materialize(cguf)
@@ -175,7 +180,7 @@ class CapabilityLoop:
             id=f"g{generation:02d}p{proposal}", parent_id=parent.id,
             gguf_path=str(cand_gguf), overlay_root=str(prop_dir / "overlay"),
             overlay_digest=overlay.digest(), gate_submitted=submitted,
-            gate_paired=paired,
+            gate_paired=paired, attempted_digest=attempted_digest, gate_reason=gate_reason,
             harness_digest=str(result.get("harness_digest") or self.harness_store.digest()),
             harness_proposals=proposals,
         )
@@ -372,12 +377,28 @@ class CapabilityLoop:
                         "before running (candidate not accepted)",
                         {"candidate": child.id,
                          "digests": [p.get("digest") for p in child.harness_proposals]})
+            let_go = [
+                {
+                    "candidate": c.id,
+                    "attempted_digest": c.attempted_digest,
+                    "gate_reason": c.gate_reason,
+                    "gate_accepted": (bool((c.gate_paired or {}).get("accepted"))
+                                      if isinstance(c.gate_paired, dict) else None),
+                }
+                for c in gen_children
+                if c is not best_child and c.attempted_digest
+                and c.attempted_digest != EMPTY_OVERLAY_DIGEST
+            ]
+            main_attempt = (best_child.attempted_digest if best_child is not None
+                            else (gen_children[0].attempted_digest if gen_children else ""))
             try:
                 self.audit.append({
                     "kind": "generation", "loop_id": self.loop_id, "generation": g,
                     "accepted": best_child is not None,
                     "candidate_id": best_child.id if best_child is not None else None,
                     "weight_digest": best_child.overlay_digest if best_child is not None else None,
+                    "attempted_digest": main_attempt,
+                    "let_go": let_go,
                     "harness_digest": self.harness_store.digest(),
                     "gate_accepted": (bool((best_child.gate_paired or {}).get("accepted"))
                                       if best_child is not None else None),

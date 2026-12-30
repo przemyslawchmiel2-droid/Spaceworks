@@ -54,7 +54,14 @@ def paired_verdict(base: Iterable[float], edit: Iterable[float],
     """Gate an edit: directionally significant improvement, no meaningful regression."""
     stats = paired_delta(list(base), list(edit))
     p = mcnemar_exact(stats["n_up"], stats["n_down"], one_sided=True)
+    n_disc = int(stats["n_up"]) + int(stats["n_down"])
+    p_exact = (sum(math.comb(n_disc, i) for i in range(int(stats["n_up"]), n_disc + 1))
+               / (2.0 ** n_disc)) if n_disc else 1.0
     stats["p_value"] = round(p, 6)
+    # Keep the decision value p_value unchanged; also report the unclipped one-sided tail
+    # and label the wrong-direction short-circuit so "exact" fields can be recomputed.
+    stats["p_exact"] = round(min(1.0, p_exact), 6)
+    stats["p_clipped"] = bool(n_disc > 0 and stats["n_up"] < stats["n_down"])
     stats["accepted"] = (
         stats["n"] > 0 and stats["delta"] >= min_delta
         and stats["n_up"] > stats["n_down"] and p <= max_p
@@ -100,6 +107,8 @@ def task_verdict(base_passed, edit_passed, base_cut, edit_cut, *,
         "finished_n_up": fin["n_up"],
         "finished_n_down": fin["n_down"],
         "finished_p_value": fin["p_value"],
+        "finished_p_exact": fin.get("p_exact"),
+        "finished_p_clipped": fin.get("p_clipped"),
     })
     return out
 
