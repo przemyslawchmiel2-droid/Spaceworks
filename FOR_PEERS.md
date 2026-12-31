@@ -44,7 +44,11 @@ confounded fixtures), worker-only v2 (identical worker inputs; python 16/16, nat
 15/16), CPU filter study (CPU+fallback 15/16 vs python 13/16; 12/16 zero-model-call CPU emissions;
 1,652 vs 6,323 model tokens; arm wall 50.505 s vs 69.088 s excluding 10.244 s startup), and offline
 replay/check audits (all 48 v1 checks ineligible for automatic acceptance; 17/17 wrong-arity checks
-abstained; 896-token direct-CPU projection is not a measured run). Records:
+abstained; 896-token direct-CPU projection is not a measured run). A follow-up 24-operation library study (python 23/24 vs CPU+fallback 23/24; 18/24
+zero-model-call CPU emissions; 3,246 vs 11,329 model tokens; arm wall 80.321 s vs 111.797 s,
+startup 6.191 s separate) is at
+[`public-records/scoped_library_synthetic_48_result.json`](public-records/scoped_library_synthetic_48_result.json).
+Records:
 [`public-records/scoped_expr_synthetic_48_v1_result.json`](public-records/scoped_expr_synthetic_48_v1_result.json),
 [`public-records/scoped_expr_synthetic_48_v2_worker_only_result.json`](public-records/scoped_expr_synthetic_48_v2_worker_only_result.json),
 [`public-records/scoped_filter_synthetic_32_result.json`](public-records/scoped_filter_synthetic_32_result.json),

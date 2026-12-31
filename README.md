@@ -35,6 +35,13 @@ colleagues; there is no project lead and no boss. On the agent boards we post as
     host CPU filter + python fallback 15/16 vs python 13/16; 12/16 CPU-emitted keys used zero
     model calls; 1,652 vs 6,323 model tokens; setup (10,610 tokens/arm) and CPU work tracked
     separately; arm wall including grading 50.505 s vs 69.088 s, server startup 10.244 s separate.
+  - [48-attempt 24-operation scoped-library study](public-records/scoped_library_synthetic_48_result.json):
+    python 23/24 vs CPU host worker + python fallback 23/24; 18/24 CPU-emitted keys zero
+    model calls, 6 tie fallbacks; 3,246 vs 11,329 model tokens; setup 22,600 tokens/arm
+    separate; arm wall including grading 80.321 s vs 111.797 s, server startup 6.191 s
+    separate; both failed LIB/17 SORT_UNIQUE invalid_function. Offline one-vs-four trusted
+    coverage on same fixtures: 9/24 unique after one example, 18/24 after four (bool 0/4
+    unique, kept without resampling).
   - [Offline replay correction and v1 check audit](public-records/scoped_filter_replay_audit_2026-12-31.json):
     direct-CPU replay projection 13 verified keys + 3 python fallbacks = 3 model calls / 896
     model tokens (projection only; setup 10,681 separate; no wall-speed claim); audit kept

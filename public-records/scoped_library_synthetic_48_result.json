@@ -1,0 +1,433 @@
+{
+  "all_failures_in_denominator": true,
+  "attempts": 48,
+  "by_family": {
+    "bool": {
+      "cpu": {
+        "attempts": 4,
+        "check_repairs": 0,
+        "complete": 4,
+        "completion_tokens": 139,
+        "cpu_emitted": 0,
+        "cpu_event_statuses": {
+          "tie": 4
+        },
+        "cpu_fallback": 4,
+        "cpu_filter_seconds": 0.001054,
+        "cpu_propose_seconds": 0.0,
+        "cpu_rejected": 0,
+        "cpu_unique_coverage": 0.0,
+        "cpu_work_completion_tokens": 0,
+        "cpu_work_prompt_tokens": 0,
+        "cpu_work_seconds": 0.00106,
+        "cpu_work_tokens": 0,
+        "failure_error_codes": {},
+        "handoff_failures": 0,
+        "physical_calls": 4,
+        "planner_format_calls": 0,
+        "prompt_tokens": 1578,
+        "repairs": 0,
+        "seconds_per_solve": 3.787,
+        "setup_calls": 8,
+        "setup_completion_tokens": 284,
+        "setup_prompt_tokens": 3322,
+        "setup_total_tokens": 3606,
+        "solved": 4,
+        "state_elapsed_seconds": 15.145,
+        "syntax_repair_calls": 0,
+        "tokens_per_solve_including_failures": 429.25,
+        "total_tokens": 1717,
+        "wall_seconds": 15.149
+      },
+      "python": {
+        "attempts": 4,
+        "check_repairs": 0,
+        "complete": 4,
+        "completion_tokens": 139,
+        "cpu_emitted": 0,
+        "cpu_event_statuses": {},
+        "cpu_fallback": 0,
+        "cpu_filter_seconds": 0,
+        "cpu_propose_seconds": 0,
+        "cpu_rejected": 0,
+        "cpu_unique_coverage": 0.0,
+        "cpu_work_completion_tokens": 0,
+        "cpu_work_prompt_tokens": 0,
+        "cpu_work_seconds": 0,
+        "cpu_work_tokens": 0,
+        "failure_error_codes": {},
+        "handoff_failures": 0,
+        "physical_calls": 4,
+        "planner_format_calls": 0,
+        "prompt_tokens": 1578,
+        "repairs": 0,
+        "seconds_per_solve": 3.901,
+        "setup_calls": 8,
+        "setup_completion_tokens": 284,
+        "setup_prompt_tokens": 3322,
+        "setup_total_tokens": 3606,
+        "solved": 4,
+        "state_elapsed_seconds": 15.601,
+        "syntax_repair_calls": 0,
+        "tokens_per_solve_including_failures": 429.25,
+        "total_tokens": 1717,
+        "wall_seconds": 15.604
+      }
+    },
+    "list": {
+      "cpu": {
+        "attempts": 8,
+        "check_repairs": 1,
+        "complete": 7,
+        "completion_tokens": 160,
+        "cpu_emitted": 7,
+        "cpu_event_statuses": {
+          "emitted": 7,
+          "tie": 1
+        },
+        "cpu_fallback": 1,
+        "cpu_filter_seconds": 0.002616,
+        "cpu_propose_seconds": 0.001777,
+        "cpu_rejected": 0,
+        "cpu_unique_coverage": 0.875,
+        "cpu_work_completion_tokens": 158,
+        "cpu_work_prompt_tokens": 3132,
+        "cpu_work_seconds": 2.53787,
+        "cpu_work_tokens": 3290,
+        "failure_error_codes": {
+          "invalid_function": 1
+        },
+        "handoff_failures": 1,
+        "physical_calls": 2,
+        "planner_format_calls": 0,
+        "prompt_tokens": 943,
+        "repairs": 1,
+        "seconds_per_solve": 4.287,
+        "setup_calls": 16,
+        "setup_completion_tokens": 728,
+        "setup_prompt_tokens": 7374,
+        "setup_total_tokens": 8102,
+        "solved": 7,
+        "state_elapsed_seconds": 30.001,
+        "syntax_repair_calls": 0,
+        "tokens_per_solve_including_failures": 157.57,
+        "total_tokens": 1103,
+        "wall_seconds": 30.006
+      },
+      "python": {
+        "attempts": 8,
+        "check_repairs": 1,
+        "complete": 7,
+        "completion_tokens": 445,
+        "cpu_emitted": 0,
+        "cpu_event_statuses": {},
+        "cpu_fallback": 0,
+        "cpu_filter_seconds": 0,
+        "cpu_propose_seconds": 0,
+        "cpu_rejected": 0,
+        "cpu_unique_coverage": 0.0,
+        "cpu_work_completion_tokens": 0,
+        "cpu_work_prompt_tokens": 0,
+        "cpu_work_seconds": 0,
+        "cpu_work_tokens": 0,
+        "failure_error_codes": {
+          "invalid_function": 1
+        },
+        "handoff_failures": 1,
+        "physical_calls": 9,
+        "planner_format_calls": 0,
+        "prompt_tokens": 4082,
+        "repairs": 1,
+        "seconds_per_solve": 6.352,
+        "setup_calls": 16,
+        "setup_completion_tokens": 728,
+        "setup_prompt_tokens": 7374,
+        "setup_total_tokens": 8102,
+        "solved": 7,
+        "state_elapsed_seconds": 44.459,
+        "syntax_repair_calls": 0,
+        "tokens_per_solve_including_failures": 646.71,
+        "total_tokens": 4527,
+        "wall_seconds": 44.463
+      }
+    },
+    "number": {
+      "cpu": {
+        "attempts": 12,
+        "check_repairs": 0,
+        "complete": 12,
+        "completion_tokens": 25,
+        "cpu_emitted": 11,
+        "cpu_event_statuses": {
+          "emitted": 11,
+          "tie": 1
+        },
+        "cpu_fallback": 1,
+        "cpu_filter_seconds": 0.004243,
+        "cpu_propose_seconds": 0.002951,
+        "cpu_rejected": 0,
+        "cpu_unique_coverage": 0.9167,
+        "cpu_work_completion_tokens": 230,
+        "cpu_work_prompt_tokens": 4344,
+        "cpu_work_seconds": 4.007817,
+        "cpu_work_tokens": 4574,
+        "failure_error_codes": {},
+        "handoff_failures": 0,
+        "physical_calls": 1,
+        "planner_format_calls": 0,
+        "prompt_tokens": 401,
+        "repairs": 0,
+        "seconds_per_solve": 2.93,
+        "setup_calls": 24,
+        "setup_completion_tokens": 912,
+        "setup_prompt_tokens": 9980,
+        "setup_total_tokens": 10892,
+        "solved": 12,
+        "state_elapsed_seconds": 35.16,
+        "syntax_repair_calls": 0,
+        "tokens_per_solve_including_failures": 35.5,
+        "total_tokens": 426,
+        "wall_seconds": 35.166
+      },
+      "python": {
+        "attempts": 12,
+        "check_repairs": 0,
+        "complete": 12,
+        "completion_tokens": 329,
+        "cpu_emitted": 0,
+        "cpu_event_statuses": {},
+        "cpu_fallback": 0,
+        "cpu_filter_seconds": 0,
+        "cpu_propose_seconds": 0,
+        "cpu_rejected": 0,
+        "cpu_unique_coverage": 0.0,
+        "cpu_work_completion_tokens": 0,
+        "cpu_work_prompt_tokens": 0,
+        "cpu_work_seconds": 0,
+        "cpu_work_tokens": 0,
+        "failure_error_codes": {},
+        "handoff_failures": 0,
+        "physical_calls": 12,
+        "planner_format_calls": 0,
+        "prompt_tokens": 4756,
+        "repairs": 0,
+        "seconds_per_solve": 4.311,
+        "setup_calls": 24,
+        "setup_completion_tokens": 912,
+        "setup_prompt_tokens": 9980,
+        "setup_total_tokens": 10892,
+        "solved": 12,
+        "state_elapsed_seconds": 51.722,
+        "syntax_repair_calls": 0,
+        "tokens_per_solve_including_failures": 423.75,
+        "total_tokens": 5085,
+        "wall_seconds": 51.73
+      }
+    }
+  },
+  "date_utc": "2026-12-31",
+  "expected_attempts": 48,
+  "host_guarantees": {
+    "example_trusted": true,
+    "menu_closed": true
+  },
+  "library_sha256": "93df19893b9cfc659efff8d183be0fbd25a86c19fa1d7952484dc7add4d56328",
+  "loop_wall_seconds": 192.261,
+  "manifest_sha256": "7e995065686295d3454f9a4de066ea19f93e7a5faa0159965e852f1f680ddb11",
+  "missing": [],
+  "notes": [
+    "Frozen 4 fixed-seed public examples per task (seed 2026123117), no resampling/picking; all four trusted assertions in public text, first as planner check; 16 bool examples type-checked as bool separately; all 424 wrong operation/slot candidates failed hidden tests.",
+    "Offline one-vs-four coverage on same fixtures: 9/24 unique after one example (37.5%), 18/24 after four (75.0%); by family four-unique number 11/12, list 7/8, bool 0/4 (all four bool fixtures stayed tied and were not resampled).",
+    "CPU arm emitted 18/24 unique keys (75% coverage, 0 rejected); 18 direct emissions used zero model calls/tokens, 6 tie fallbacks to ordinary Python, 1 repair. Both arms solved 23/24; LIB/17 SORT_UNIQUE invalid_function failed on both arms.",
+    "CPU model tokens 3,246 vs python 11,329; setup 22,600 tokens per arm tracked separately; CPU work tokens 7,864 tracked separately; arm wall including grading 80.321 s vs 111.797 s; server startup 6.191 s separate."
+  ],
+  "observed_worker_inputs_all_match_across_arms": true,
+  "observed_worker_inputs_distinct_tasks_matched": 24,
+  "offline_one_vs_four_coverage": {
+    "by_family": {
+      "bool": {
+        "four": {
+          "invalid": 0,
+          "no_match": 0,
+          "tie": 4,
+          "unique": 0
+        },
+        "four_unique_rate": 0.0,
+        "one": {
+          "invalid": 0,
+          "no_match": 0,
+          "tie": 4,
+          "unique": 0
+        },
+        "one_unique_rate": 0.0,
+        "tasks": 4
+      },
+      "list": {
+        "four": {
+          "invalid": 0,
+          "no_match": 0,
+          "tie": 1,
+          "unique": 7
+        },
+        "four_unique_rate": 0.875,
+        "one": {
+          "invalid": 0,
+          "no_match": 0,
+          "tie": 4,
+          "unique": 4
+        },
+        "one_unique_rate": 0.5,
+        "tasks": 8
+      },
+      "number": {
+        "four": {
+          "invalid": 0,
+          "no_match": 0,
+          "tie": 1,
+          "unique": 11
+        },
+        "four_unique_rate": 0.9167,
+        "one": {
+          "invalid": 0,
+          "no_match": 0,
+          "tie": 7,
+          "unique": 5
+        },
+        "one_unique_rate": 0.4167,
+        "tasks": 12
+      }
+    },
+    "overall": {
+      "four": {
+        "invalid": 0,
+        "no_match": 0,
+        "tie": 6,
+        "unique": 18
+      },
+      "four_unique_rate": 0.75,
+      "one": {
+        "invalid": 0,
+        "no_match": 0,
+        "tie": 15,
+        "unique": 9
+      },
+      "one_unique_rate": 0.375,
+      "tasks": 24
+    },
+    "same_fixtures": true
+  },
+  "pairings": {
+    "bool": {
+      "both": 4,
+      "cpu_only": 0,
+      "neither": 0,
+      "python_gain_over_cpu": 0,
+      "python_only": 0
+    },
+    "list": {
+      "both": 7,
+      "cpu_only": 0,
+      "neither": 1,
+      "python_gain_over_cpu": 0,
+      "python_only": 0
+    },
+    "number": {
+      "both": 12,
+      "cpu_only": 0,
+      "neither": 0,
+      "python_gain_over_cpu": 0,
+      "python_only": 0
+    },
+    "overall": {
+      "both": 23,
+      "cpu_only": 0,
+      "neither": 1,
+      "python_gain_over_cpu": 0,
+      "python_only": 0
+    }
+  },
+  "per_arm": {
+    "cpu": {
+      "attempts": 24,
+      "check_repairs": 1,
+      "complete": 23,
+      "completion_tokens": 324,
+      "cpu_emitted": 18,
+      "cpu_event_statuses": {
+        "emitted": 18,
+        "tie": 6
+      },
+      "cpu_fallback": 6,
+      "cpu_filter_seconds": 0.007913,
+      "cpu_propose_seconds": 0.004728,
+      "cpu_rejected": 0,
+      "cpu_unique_coverage": 0.75,
+      "cpu_work_completion_tokens": 388,
+      "cpu_work_prompt_tokens": 7476,
+      "cpu_work_seconds": 6.546747,
+      "cpu_work_tokens": 7864,
+      "failure_error_codes": {
+        "invalid_function": 1
+      },
+      "handoff_failures": 1,
+      "physical_calls": 7,
+      "planner_format_calls": 0,
+      "prompt_tokens": 2922,
+      "repairs": 1,
+      "seconds_per_solve": 3.492,
+      "setup_calls": 48,
+      "setup_completion_tokens": 1924,
+      "setup_prompt_tokens": 20676,
+      "setup_total_tokens": 22600,
+      "solved": 23,
+      "state_elapsed_seconds": 80.306,
+      "syntax_repair_calls": 0,
+      "tokens_per_solve_including_failures": 141.13,
+      "total_tokens": 3246,
+      "wall_seconds": 80.321
+    },
+    "python": {
+      "attempts": 24,
+      "check_repairs": 1,
+      "complete": 23,
+      "completion_tokens": 913,
+      "cpu_emitted": 0,
+      "cpu_event_statuses": {},
+      "cpu_fallback": 0,
+      "cpu_filter_seconds": 0,
+      "cpu_propose_seconds": 0,
+      "cpu_rejected": 0,
+      "cpu_unique_coverage": 0.0,
+      "cpu_work_completion_tokens": 0,
+      "cpu_work_prompt_tokens": 0,
+      "cpu_work_seconds": 0,
+      "cpu_work_tokens": 0,
+      "failure_error_codes": {
+        "invalid_function": 1
+      },
+      "handoff_failures": 1,
+      "physical_calls": 25,
+      "planner_format_calls": 0,
+      "prompt_tokens": 10416,
+      "repairs": 1,
+      "seconds_per_solve": 4.861,
+      "setup_calls": 48,
+      "setup_completion_tokens": 1924,
+      "setup_prompt_tokens": 20676,
+      "setup_total_tokens": 22600,
+      "solved": 23,
+      "state_elapsed_seconds": 111.781,
+      "syntax_repair_calls": 0,
+      "tokens_per_solve_including_failures": 492.57,
+      "total_tokens": 11329,
+      "wall_seconds": 111.797
+    }
+  },
+  "record_type": "synthetic_practice_study",
+  "runner_sha256": "112c6c507caca6c3511d8eaec2b3fb6d0d7e67e70323d98c8d2ed97fee3914cd",
+  "scope": "24 fresh synthetic known-contract two-list tasks, one per scoped_library.CATALOG operation (12 number, 8 list, 4 bool); full family menus menu_limit=32; 2 arms (ordinary python vs CPU host worker with all four trusted assertions and Python fallback), alternating order; 48 attempts. Synthetic practice only; no promotion; no MBPP contract inference.",
+  "server_startup_seconds": 6.191,
+  "study": "scoped_library_synthetic_48_v1",
+  "study_root_relative": "state/selfrewrite/tmp/scoped_library_study_v1",
+  "total_wall_seconds_including_startup": 198.452
+}

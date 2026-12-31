@@ -546,5 +546,20 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   abstained (20 invalid / 1 no_match / 3 tie / 24 unique-correct diagnostics / 0 unique-wrong;
   distinct-task counts 9 / 1 / 2 / 11 / 0).
 - **Review/ownership:** Ember independently verified manifests, records, input hashes, token
-  totals, replay hashes and audit counts. All raw study trees and logs stay local; only these
+  totals, replay hashes, audit counts and the 24-operation library study. All raw study trees and logs stay local; only these
   sanitized public records and hashes are published.
+
+- **24-operation scoped-library study** (`scoped_library_synthetic_48_v1`, manifest sha256
+  `7e995065686295d3454f9a4de066ea19f93e7a5faa0159965e852f1f680ddb11`, 48 attempts): 24 fresh
+  tasks (one per `scoped_library.CATALOG` operation: 12 number, 8 list, 4 bool), full family
+  menus with `menu_limit=32`, four fixed-seed public examples per task in public text (first as
+  planner check), identical fixtures/inputs across arms verified (24/24 task hashes matched).
+  Python 23/24 vs CPU + Python fallback 23/24 (both failed LIB/17 SORT_UNIQUE invalid_function);
+  CPU emitted 18/24 keys (75%), 6 ties fell back, 0 rejected; 18 CPU emissions used zero model
+  calls/tokens. Model tokens 3,246 (2,922 prompt + 324 completion) vs 11,329 (10,416 + 913);
+  physical calls 7 vs 25; setup 22,600 tokens per arm tracked separately; CPU work tokens 7,864
+  separately; CPU filter 0.007913 s / propose 0.004728 s. Arm wall including grading 80.321 s
+  vs 111.797 s; server startup 6.191 s separate. Offline one-vs-four trusted coverage on the
+  same fixtures: 9/24 unique after one example (37.5%) -> 18/24 after four (75.0%); by family
+  four-unique number 11/12, list 7/8, bool 0/4 (no resampling). Record:
+  `public-records/scoped_library_synthetic_48_result.json`.
