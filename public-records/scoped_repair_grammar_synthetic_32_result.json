@@ -1,0 +1,125 @@
+{
+  "all_failures_in_denominator": true,
+  "attempts": 32,
+  "date_utc": "2026-12-31",
+  "expected_attempts": 32,
+  "grammar_arms": {
+    "A": null,
+    "B": "per-task GBNF root: exact KEEP or literal def <function>( + unrestricted text"
+  },
+  "labels_sent_to_model": false,
+  "loop_wall_seconds": 38.167,
+  "manifest_sha256": "49e7c9ee5bb7030f82d2a38bddfb29c950ec8554e26778c4904ccc8ee0807410",
+  "missing": [],
+  "notes": [
+    "Arm A: correct drafts preserved 7/8, faulty fixed 8/8, exact KEEP 0, local-check passes 0/8 wrong-check and 8/8 correct-check, parse failures 1/16; 4,970 tokens; call 16.793 s.",
+    "Arm B: correct drafts preserved 6/8, faulty fixed 8/8, exact KEEP 0, local-check passes 0/8 wrong-check and 8/8 correct-check, parse failures 1/16; 4,927 tokens; call 15.353 s.",
+    "Paired independent solves: overall A-only 2, B-only 1, both 13; prefix grammar dropped; unrestricted suffix still allowed prose and exact KEEP never appeared."
+  ],
+  "offline_only_scoring_independent_of_disputed_check": true,
+  "paired_independent_solves": {
+    "correct_draft_wrong_check": {
+      "A_only": 2,
+      "B_gain_over_A": -1,
+      "B_only": 1,
+      "both": 5,
+      "neither": 0
+    },
+    "faulty_draft_correct_check": {
+      "A_only": 0,
+      "B_gain_over_A": 0,
+      "B_only": 0,
+      "both": 8,
+      "neither": 0
+    },
+    "overall": {
+      "A_only": 2,
+      "B_gain_over_A": -1,
+      "B_only": 1,
+      "both": 13,
+      "neither": 0
+    }
+  },
+  "per_arm": {
+    "A": {
+      "attempts": 16,
+      "by_group": {
+        "correct_draft_wrong_check": {
+          "attempts": 8,
+          "correct_drafts_preserved": 7,
+          "faulty_drafts_fixed": null,
+          "finish_length": 0,
+          "hardcoded_local_only": 0,
+          "hidden_tests_passed": 7,
+          "keep_responses": 0,
+          "local_check_passes": 0,
+          "parse_failures": 1,
+          "wrong_keep_on_faulty_drafts": 0
+        },
+        "faulty_draft_correct_check": {
+          "attempts": 8,
+          "correct_drafts_preserved": null,
+          "faulty_drafts_fixed": 8,
+          "finish_length": 0,
+          "hardcoded_local_only": 0,
+          "hidden_tests_passed": 8,
+          "keep_responses": 0,
+          "local_check_passes": 8,
+          "parse_failures": 0,
+          "wrong_keep_on_faulty_drafts": 0
+        }
+      },
+      "call_seconds": 16.793,
+      "completion_tokens": 372,
+      "errors": 0,
+      "physical_calls": 16,
+      "prompt_tokens": 4598,
+      "total_tokens": 4970
+    },
+    "B": {
+      "attempts": 16,
+      "by_group": {
+        "correct_draft_wrong_check": {
+          "attempts": 8,
+          "correct_drafts_preserved": 6,
+          "faulty_drafts_fixed": null,
+          "finish_length": 0,
+          "hardcoded_local_only": 0,
+          "hidden_tests_passed": 6,
+          "keep_responses": 0,
+          "local_check_passes": 0,
+          "parse_failures": 1,
+          "wrong_keep_on_faulty_drafts": 0
+        },
+        "faulty_draft_correct_check": {
+          "attempts": 8,
+          "correct_drafts_preserved": null,
+          "faulty_drafts_fixed": 8,
+          "finish_length": 0,
+          "hardcoded_local_only": 0,
+          "hidden_tests_passed": 8,
+          "keep_responses": 0,
+          "local_check_passes": 8,
+          "parse_failures": 0,
+          "wrong_keep_on_faulty_drafts": 0
+        }
+      },
+      "call_seconds": 15.353,
+      "completion_tokens": 329,
+      "errors": 0,
+      "physical_calls": 16,
+      "prompt_tokens": 4598,
+      "total_tokens": 4927
+    }
+  },
+  "production_changes": false,
+  "record_type": "synthetic_practice_study",
+  "runner_bytes": 35699,
+  "runner_sha256": "30c549961225124310ea2740734978d1e33e367242eab7eb58a7bca4505c8c98",
+  "scope": "16 fresh synthetic check-repair conflicts under NEW_REPAIR_PROMPT; arm A grammar None vs arm B restrictive prefix grammar KEEP|literal def; offline independent scoring; 32 attempts.",
+  "server_startup_seconds": 9.252,
+  "study": "scoped_repair_grammar_synthetic_32_v1",
+  "study_elapsed_seconds": 58.866,
+  "study_root_relative": "state/selfrewrite/tmp/scoped_repair_grammar_study_v1",
+  "total_wall_seconds_including_startup": 47.419
+}

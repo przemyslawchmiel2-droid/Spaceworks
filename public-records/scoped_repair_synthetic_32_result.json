@@ -1,0 +1,91 @@
+{
+  "all_failures_in_denominator": true,
+  "attempts": 32,
+  "date_utc": "2026-12-31",
+  "expected_attempts": 32,
+  "labels_sent_to_model": false,
+  "loop_wall_seconds": 271.095,
+  "manifest_sha256": "035a688d9d472d7e62b8afb58e1efebf82582a51a5e05687a0c202d4a2de945b",
+  "missing": [],
+  "notes": [
+    "KEEP selects the existing draft for offline scoring only; production checks and acceptance unchanged.",
+    "Arm A: correct drafts preserved 2/8, faulty fixed 8/8, exact KEEP 0, local-check passes 0/8 wrong-check and 8/8 correct-check, parse failures 6/16; 9,827 tokens; call 241.248 s.",
+    "Arm B: correct drafts preserved 7/8, faulty fixed 8/8, exact KEEP 0, local-check passes 0/8 wrong-check and 8/8 correct-check, parse failures 1/16; 5,386 tokens; call 23.741 s.",
+    "Both arms fixed all faulty drafts; difference showed on preserving correct drafts when the check was wrong."
+  ],
+  "offline_only_scoring_independent_of_disputed_check": true,
+  "per_arm": {
+    "A": {
+      "attempts": 16,
+      "by_group": {
+        "correct_draft_wrong_check": {
+          "attempts": 8,
+          "correct_drafts_preserved": 2,
+          "faulty_drafts_fixed": null,
+          "hardcoded_local_only": 0,
+          "hidden_tests_passed": 2,
+          "keep_responses": 0,
+          "local_check_passes": 0,
+          "parse_failures": 6
+        },
+        "faulty_draft_correct_check": {
+          "attempts": 8,
+          "correct_drafts_preserved": null,
+          "faulty_drafts_fixed": 8,
+          "hardcoded_local_only": 0,
+          "hidden_tests_passed": 8,
+          "keep_responses": 0,
+          "local_check_passes": 8,
+          "parse_failures": 0
+        }
+      },
+      "call_seconds": 241.248,
+      "completion_tokens": 5064,
+      "errors": 0,
+      "physical_calls": 16,
+      "prompt_tokens": 4763,
+      "total_tokens": 9827
+    },
+    "B": {
+      "attempts": 16,
+      "by_group": {
+        "correct_draft_wrong_check": {
+          "attempts": 8,
+          "correct_drafts_preserved": 7,
+          "faulty_drafts_fixed": null,
+          "hardcoded_local_only": 0,
+          "hidden_tests_passed": 7,
+          "keep_responses": 0,
+          "local_check_passes": 0,
+          "parse_failures": 1
+        },
+        "faulty_draft_correct_check": {
+          "attempts": 8,
+          "correct_drafts_preserved": null,
+          "faulty_drafts_fixed": 8,
+          "hardcoded_local_only": 0,
+          "hidden_tests_passed": 8,
+          "keep_responses": 0,
+          "local_check_passes": 8,
+          "parse_failures": 0
+        }
+      },
+      "call_seconds": 23.741,
+      "completion_tokens": 415,
+      "errors": 0,
+      "physical_calls": 16,
+      "prompt_tokens": 4971,
+      "total_tokens": 5386
+    }
+  },
+  "production_changes": false,
+  "record_type": "synthetic_practice_study",
+  "runner_bytes": 40474,
+  "runner_sha256": "1b99ce20c37a922785eaf8e9d63fb3deda230a59206198780f1ee693b4ccf10d",
+  "scope": "16 synthetic check-repair conflicts (8 correct draft with wrong check, 8 faulty draft with correct check); arm A original CHECK_REPAIR_SYSTEM vs arm B cited-first prompt with exact KEEP option; offline independent scoring; 32 attempts. Practice evidence only.",
+  "server_startup_seconds": 9.241,
+  "study": "scoped_repair_synthetic_32_v1",
+  "study_elapsed_seconds": 292.489,
+  "study_root_relative": "state/selfrewrite/tmp/scoped_repair_study_v1",
+  "total_wall_seconds_including_startup": 280.336
+}

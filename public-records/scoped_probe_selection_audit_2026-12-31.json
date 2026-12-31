@@ -1,0 +1,150 @@
+{
+  "audit_script_bytes": 11032,
+  "audit_script_sha256": "78054c811fdc0ea1a44af3c5b5dab308a6fee5c604981d7c1ecd490e9f84fbf6",
+  "audit_seconds": 0.963722,
+  "cases_by_family": {
+    "bool": 128,
+    "list": 256,
+    "number": 384
+  },
+  "cases_per_variant_per_n": 768,
+  "checks": {
+    "expected_missing": 0,
+    "invalid": 0,
+    "no_match": 0,
+    "tie_not_abstained": 0,
+    "wrong_unique": 0
+  },
+  "date_utc": "2026-12-31",
+  "frozen_selections_sha256": "ecdde4c7d765af4627a1993ddb740dd0c04586e1aa72cfc4826e0fcbae27074e",
+  "list_lengths": [
+    2,
+    5
+  ],
+  "notes": [
+    "select_pairs(kind, pool) precomputes only CATALOG outputs and greedily picks four pairs maximizing still-indistinguishable unordered candidate-pair separations; no target, hidden tests or reference answers read in selection.",
+    "At n=4 selected probes reached 768/768 unique (op,slot) vs 664/768 for first four; selection took 0.181688 s; every tie abstained; zero wrong unique answers.",
+    "This is a projection on synthetic known-contract families only; a trusted reference and guaranteed menu remain required; no production change."
+  ],
+  "pool_pairs": 256,
+  "pool_seed": 2026123118,
+  "pools": 16,
+  "record_type": "offline_public_audit",
+  "scope": "trusted-reference scoped probe selection audit on synthetic known-contract families; no server, no live attempts; applies only where a trusted public reference can answer probes; otherwise existing fallback remains",
+  "selection_seconds": {
+    "bool": 0.037444,
+    "list": 0.073296,
+    "number": 0.070922,
+    "total": 0.181688
+  },
+  "unique_counts_per_n": {
+    "bool": {
+      "first_four": [
+        1,
+        15,
+        37,
+        60
+      ],
+      "selected_four": [
+        0,
+        0,
+        126,
+        128
+      ],
+      "ties_first_four": [
+        127,
+        113,
+        91,
+        68
+      ],
+      "ties_selected_four": [
+        128,
+        128,
+        2,
+        0
+      ]
+    },
+    "list": {
+      "first_four": [
+        154,
+        211,
+        226,
+        240
+      ],
+      "selected_four": [
+        256,
+        256,
+        256,
+        256
+      ],
+      "ties_first_four": [
+        102,
+        45,
+        30,
+        16
+      ],
+      "ties_selected_four": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "number": {
+      "first_four": [
+        121,
+        300,
+        344,
+        364
+      ],
+      "selected_four": [
+        190,
+        384,
+        384,
+        384
+      ],
+      "ties_first_four": [
+        263,
+        84,
+        40,
+        20
+      ],
+      "ties_selected_four": [
+        194,
+        0,
+        0,
+        0
+      ]
+    },
+    "overall": {
+      "first_four": [
+        276,
+        526,
+        607,
+        664
+      ],
+      "selected_four": [
+        446,
+        640,
+        766,
+        768
+      ],
+      "ties_first_four": [
+        492,
+        242,
+        161,
+        104
+      ],
+      "ties_selected_four": [
+        322,
+        128,
+        2,
+        0
+      ]
+    }
+  },
+  "value_range": [
+    -6,
+    9
+  ]
+}

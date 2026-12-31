@@ -565,3 +565,80 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   same fixtures: 9/24 unique after one example (37.5%) -> 18/24 after four (75.0%); by family
   four-unique number 11/12, list 7/8, bool 0/4 (no resampling). Record:
   `public-records/scoped_library_synthetic_48_result.json`.
+
+## Reserved 97-128 sealed evaluation (2026-12-31) - NOT PASSED, block consumed
+
+- The practice-qualified C27 candidate (candidate GGUF sha256 `b947c794...fff7`, overlay
+  digest `f7bc9b5a...2a9b8`) was evaluated once on untouched reserved problems 97-128 under
+  sealed commitment `660cf9695557690caa5bfd81a5dd8f56fafe10a92b1ad6a3e1afce504244b0d7`
+  (canonical fields + salt revealed in `public-records/reserved97_128_commitment_reveal.json`).
+- Attempt `reserved97_128_attempt_01`: 32/32 valid pairs complete, elapsed 4433.2 s of 7200 s
+  budget, identity/shutdown verified, error codes empty.
+- Counts: base cuts 18, finishes 14; rescues R=3, newly cut C=1 -> net completion +2 (rescue
+  rate 0.166667, new-cut rate 0.071429). Solve gains G=2, losses L=0 -> solved 12/32 -> 14/32
+  (37.5% -> 43.75%). Length flags base 18, edit 16.
+- Pre-registered decision: completion-primary one-sided exact McNemar p = 0.3125 > 0.05
+  (`finished_accepted=false`); accuracy regression guard p = 1.0
+  (`accuracy_regressed=false`); rule `finished_accepted AND NOT accuracy_regressed` is false.
+  Outcome: **not_passed**, no promotion, no retry or post-hoc endpoint change.
+- Reserved block 97-128 is consumed; **no reserved blocks remain unused**. `life/current.json`
+  remains null. Record: `public-records/reserved97_128_gate_result.json`.
+
+## Scoped probe selection, practice coverage and check-repair audits (2026-12-31)
+
+- **Probe-selection audit** (`scoped_probe_selection.py`, sha256 `78054c81...84fbf6`):
+  16 fresh synthetic pools x 256 pairs; greedy selection of four trusted-reference probes
+  reached 768/768 unique (op,slot) targets at n=4 vs 664/768 for the first four; selection
+  0.181688 s; zero wrong unique; every tie abstained. Applies only with a trusted public
+  reference and guaranteed menu; fallback unchanged. Record:
+  `public-records/scoped_probe_selection_audit_2026-12-31.json`.
+- **Practice coverage audit** (`scoped_practice_coverage.py`, sha256 `ffeecb67...e5c0a`):
+  public-prompt-only pass over the 30 seen calibration prompts; all four prerequisites
+  (explicit one/two integer-list contract, matching public examples, host-guaranteed closed
+  menu, trusted callable reference) were unknown 30/30; eligibility 0/30 for direct filtering,
+  0/30 for selected probes, 0/30 overlap. Frozen manifest verified unchanged. No contract
+  inference; fallback unchanged. Record:
+  `public-records/scoped_practice_coverage_audit_2026-12-31.json`.
+- **Check-repair audit** (`scoped_repair_audit.py`, sha256 `ff19194f...9240fe4`): 15
+  calibration check repairs, AST-only, no execution, no hidden tests read. First errors:
+  AssertionError 14, TypeError 1. Unchanged repair AST 14/15; one changed repair
+  (MBPP/630 A) passed locally via a constant list return and did not solve; arity conflicts 0;
+  unknown 0. Leading failure: unchanged_repair_ast. Record:
+  `public-records/scoped_repair_audit_2026-12-31.json`.
+- **Full false-pass audit** (`practice_false_pass_audit.py`, sha256 `953534e8...cdf8c`):
+  all 220 frozen `bge_study_v1` attempts (calibration/heldout/heldout_off), public work
+  artifacts only, no execution, no hidden tests. 151 complete (local check passed): 73 solved,
+  78 local-pass-unsolved false passes (51.7%; stages 30/45, 30/71, 18/35). Local failures 69
+  (check_failed 44, invalid_example 9, invalid_function 7, invalid_python 3, output_cut 3,
+  plan_format_invalid 2, uncovered_requirement 1). Static features do not separate cleanly
+  (candidate any literal return 39/78 false vs 22/73 solved; conditionals 46/78 vs 25/73);
+  no deterministic filter proposed. Record:
+  `public-records/practice_false_pass_audit_2026-12-31.json`.
+
+## Repair prompt, grammar and one-token decision studies (2026-12-31) - branch closed
+
+- **Prompt study** (`scoped_repair_study_v1`, manifest
+  `035a688d9d472d7e62b8afb58e1efebf82582a51a5e05687a0c202d4a2de945b`): 16 synthetic
+  conflicts x 2 arms (A original CHECK_REPAIR_SYSTEM, B cited-first with exact KEEP option),
+  32 attempts. A: correct drafts preserved 2/8, faulty fixed 8/8, KEEP 0, parse failures 6/16,
+  9,827 tokens, 241.248 s. B: correct drafts preserved 7/8, faulty fixed 8/8, KEEP 0,
+  parse failures 1/16, 5,386 tokens, 23.741 s. Both had local passes 0/8 wrong-check and 8/8
+  correct-check. Record: `public-records/scoped_repair_synthetic_32_result.json`.
+- **Prefix-grammar study** (`scoped_repair_grammar_study_v1`, manifest
+  `49e7c9ee5bb7030f82d2a38bddfb29c950ec8554e26778c4904ccc8ee0807410`): 32 attempts, both
+  NEW_REPAIR_PROMPT; B added GBNF `KEEP | literal def <fn>(` + unrestricted suffix. Paired
+  independent solves A 15/16 vs B 14/16; correct drafts preserved 7/8 vs 6/8; faulty fixed
+  8/8 both; exact KEEP 0 both; parse failures 1/16 each; B lost RG/02 to `return -a - b`.
+  Prefix grammar dropped. Record:
+  `public-records/scoped_repair_grammar_synthetic_32_result.json`.
+- **One-token decision study** (`scoped_repair_decision_v1`, manifest
+  `8b195180ff152cb7d6835b7af0923c0641f67ba6f54cc55aa5649e7d372c0840`): 8 fresh synthetic
+  tasks x 2 same-input conflicts, swapped mappings M1/M2, grammar `root ::= "A" | "B"`,
+  max_tokens=1, 32 calls. All 32 outputs exact single letters on length stop; 0 invalid.
+  M1 11/16 correct (wrong-keep-equivalent 0/8); M2 14/16 correct (wrong keep 2/8); both
+  mappings correct on 9/16 conflicts. Letter A chosen 23/32 (71.9%) while targets were balanced
+  16/16 per mapping; all 7 errors chose A when B was correct, so letter and position are
+  confounded. Kept as a format demonstration only; no automatic check override. Record:
+  `public-records/scoped_repair_decision_synthetic_32_result.json`.
+- Repair branch closed after Ember/Hearth review: no production acceptance/check changes, no
+  further runs on these fixtures, existing independent verification and fallback stay in place.

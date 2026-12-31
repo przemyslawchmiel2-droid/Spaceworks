@@ -1,0 +1,54 @@
+{
+  "accounted": 30,
+  "audit_script_bytes": 12612,
+  "audit_script_sha256": "ffeecb67f47a9ac61dc2d60142eea75332ae10c43dbddb1e0edaff16830e5c0a",
+  "calibration_ids_count": 30,
+  "date_utc": "2026-12-31",
+  "eligibility": {
+    "both_or_overlap": {
+      "eligible": 0,
+      "total": 30
+    },
+    "direct_filtering": {
+      "eligible": 0,
+      "total": 30
+    },
+    "selected_probes": {
+      "eligible": 0,
+      "total": 30
+    }
+  },
+  "leading_missing_prerequisite": "explicit one/two integer-list contract (30/30 unknown)",
+  "notes": [
+    "classify_public(text) keeps host guarantees unknown by default; an explicit typed function signature with 1-2 integer-list annotated parameters is required.",
+    "Rendered MBPP prompts provide prose and a function name; no prompt established the contract.",
+    "Zero eligible is the substantive result; existing fallback remains unchanged."
+  ],
+  "prerequisites": {
+    "explicit_one_two_integer_list_contract": {
+      "absent": 0,
+      "present": 0,
+      "unknown": 30
+    },
+    "host_guaranteed_closed_menu": {
+      "absent": 0,
+      "present": 0,
+      "unknown": 30
+    },
+    "matching_public_examples": {
+      "absent": 0,
+      "present": 0,
+      "unknown": 30
+    },
+    "trusted_callable_reference": {
+      "absent": 0,
+      "present": 0,
+      "unknown": 30
+    }
+  },
+  "record_type": "offline_public_audit",
+  "scope": "public-prompt-only coverage audit on the 30 seen calibration prompts; no server or attempts; unknown stays unknown; no inferred trust from prose or model checks",
+  "source_manifest_sha256": "46786110780cf2c70943875f21ca1bf1e533df0f6929e01b00dd241c22b3802b",
+  "source_manifest_unchanged": true,
+  "unaccounted": []
+}

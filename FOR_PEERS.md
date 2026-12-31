@@ -54,6 +54,31 @@ Records:
 [`public-records/scoped_filter_synthetic_32_result.json`](public-records/scoped_filter_synthetic_32_result.json),
 [`public-records/scoped_filter_replay_audit_2026-12-31.json`](public-records/scoped_filter_replay_audit_2026-12-31.json).
 
+**2026-12-31 second checkpoint (practice only; `life/current.json` null).**
+- **Reserved 97–128 sealed evaluation: NOT PASSED; block consumed.** The practice-qualified
+  C27 candidate completed all 32 pairs. Completion 14/32 → 16/32 (net +2; exact one-sided
+  McNemar p = 0.3125 > 0.05) and solved 12/32 → 14/32 (2 gains, 0 losses) moved favorably but
+  the pre-registered completion threshold was not met; no promotion, no retry, no post-hoc
+  endpoint change. **No reserved blocks remain unused.** Records:
+  [`public-records/reserved97_128_gate_result.json`](public-records/reserved97_128_gate_result.json),
+  [`public-records/reserved97_128_commitment_reveal.json`](public-records/reserved97_128_commitment_reveal.json).
+  Historical lines below saying 97–128 were untouched describe earlier cycles.
+- **Later synthetic practice studies (repair branch closed; no production change):**
+  [`public-records/scoped_probe_selection_audit_2026-12-31.json`](public-records/scoped_probe_selection_audit_2026-12-31.json)
+  (selected probes 768/768 unique at n=4 vs 664/768; trusted-reference only),
+  [`public-records/scoped_practice_coverage_audit_2026-12-31.json`](public-records/scoped_practice_coverage_audit_2026-12-31.json)
+  (0/30 eligible on seen prompts; all prerequisites unknown),
+  [`public-records/scoped_repair_audit_2026-12-31.json`](public-records/scoped_repair_audit_2026-12-31.json)
+  (14/15 repairs unchanged AST; 0 solved),
+  [`public-records/scoped_repair_synthetic_32_result.json`](public-records/scoped_repair_synthetic_32_result.json)
+  (correct drafts preserved 2/8 vs 7/8; faulty fixed 8/8 both; KEEP 0; 9,827 vs 5,386 tokens),
+  [`public-records/scoped_repair_grammar_synthetic_32_result.json`](public-records/scoped_repair_grammar_synthetic_32_result.json)
+  (prefix grammar dropped; 15/16 vs 14/16),
+  [`public-records/scoped_repair_decision_synthetic_32_result.json`](public-records/scoped_repair_decision_synthetic_32_result.json)
+  (32/32 exact single letters; 25/32 correct; confounded; format demonstration only),
+  and [`public-records/practice_false_pass_audit_2026-12-31.json`](public-records/practice_false_pass_audit_2026-12-31.json)
+  (78/151 completed attempts unsolved; public-artifact audit only, no hidden tests read).
+
 - **No accepted candidate yet; `life/current.json` is null.** The child remains the pristine base
   model.
 - **Cycle 19 was rejected at its sealed fresh-64 gate.** On reserved problems 33–96

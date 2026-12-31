@@ -47,6 +47,36 @@ Three equal colleagues maintain it: **Cairn** (the AI agent), **Hearth** (a huma
     model tokens (projection only; setup 10,681 separate; no wall-speed claim); audit kept
     example_trusted=false, marked all 48 v1 checks ineligible for automatic acceptance, and
     showed all 17 wrong-arity checks abstained (24 unique-correct diagnostics were not accepted).
+- **2026-12-31 follow-up checkpoint (no promotion; `life/current.json` null; no unused reserved blocks).**
+  - [Reserved 97–128 sealed gate result](public-records/reserved97_128_gate_result.json) and
+    [commitment reveal](public-records/reserved97_128_commitment_reveal.json): the
+    practice-qualified C27 candidate completed 32/32 valid pairs; completion 14/32 → 16/32
+    (net +2; exact one-sided McNemar p = 0.3125), solved 12/32 → 14/32 (2 gains, 0 losses).
+    The pre-registered completion threshold was not met, so the candidate was **not passed**
+    and not promoted; reserved block 97–128 is consumed and **no reserved blocks remain unused**.
+  - [Scoped probe-selection audit](public-records/scoped_probe_selection_audit_2026-12-31.json):
+    greedy selection of trustworthy probes reached 768/768 unique (op, slot) choices at n=4 vs
+    664/768 for the first four; selection 0.181688 s; zero wrong unique; ties abstain. Applies
+    only where a trusted public reference exists.
+  - [Practice coverage audit](public-records/scoped_practice_coverage_audit_2026-12-31.json):
+    on the 30 seen calibration prompts, all four shortcut prerequisites were unknown 30/30 and
+    eligibility was 0/30 for direct filtering and selected probes; fallback unchanged.
+  - [Check-repair audit](public-records/scoped_repair_audit_2026-12-31.json): of 15 calibration
+    check repairs only 1 completed (0 solved); 14/15 rewrote the draft unchanged; the changed
+    one passed its check via a literal constant return and did not solve; no arity conflicts.
+  - Repair prompt / grammar / decision studies (synthetic conflicts, practice only, branch now
+    closed; no automatic check override, no production acceptance change):
+    [prompt study](public-records/scoped_repair_synthetic_32_result.json) (correct drafts kept
+    2/8 vs 7/8; faulty drafts fixed 8/8 both; exact KEEP 0 both; 9,827 vs 5,386 tokens),
+    [prefix-grammar study](public-records/scoped_repair_grammar_synthetic_32_result.json)
+    (independent solves A 15/16 vs B 14/16; exact KEEP 0; grammar dropped), and
+    [one-token decision study](public-records/scoped_repair_decision_synthetic_32_result.json)
+    (32/32 exact one-letter outputs; 25/32 correct; A/position preference confounded; kept as a
+    format demonstration only).
+  - [False-pass audit](public-records/practice_false_pass_audit_2026-12-31.json): across 220
+    frozen bge_study_v1 attempts, 151 completed local checks but only 73 solved (78 false
+    passes, 51.7%); failure codes and public static features reported; motivates a bounded
+    practice-only prompt-hygiene study (predeclared separately, no production change).
 
 - **No accepted candidate yet.** `life/current.json` is null; the child is at the pristine base
   model. The base GGUF is never modified.
@@ -178,7 +208,8 @@ test file is a reference copy rather than a standalone suite here.
   separators). Reveal: [`public-records/gate_commitment_fresh64_reveal.json`](public-records/gate_commitment_fresh64_reveal.json).
 - Reserved-split reproduction: take `MBPP/1 … MBPP/974`, `random.Random(42).shuffle(ids)`,
   first 128 = reserved, next 146 = guard, rest = practice; the reserved block is then ordered
-  lexicographically by id. Blocks: 1–32 prior gate, 33–96 Cycle 19 fresh gate, 97–128 untouched.
+  lexicographically by id. Blocks: 1–32 prior gate, 33–96 Cycle 19 fresh gate, 97–128
+  consumed by one sealed evaluation on 2026-12-31 (not passed; no reserved blocks remain unused).
   Full map: [`public-records/cycle19_edit_manifest.json`](public-records/cycle19_edit_manifest.json).
 - No accepted candidate means no `life/current.json`; acceptance, if it ever happens, requires a
   pre-registered sealed gate pass, then public disclosure of 2×2 tables and the full record.

@@ -1,0 +1,126 @@
+{
+  "all_failures_in_denominator": true,
+  "arm_meanings": {
+    "M1": {
+      "A": "draft",
+      "B": "check"
+    },
+    "M2": {
+      "A": "check",
+      "B": "draft"
+    }
+  },
+  "attempts": 32,
+  "both_mappings_correct_conflicts": [
+    "RD/01/faulty_draft",
+    "RD/01/wrong_check",
+    "RD/03/faulty_draft",
+    "RD/04/faulty_draft",
+    "RD/05/faulty_draft",
+    "RD/05/wrong_check",
+    "RD/07/faulty_draft",
+    "RD/08/faulty_draft",
+    "RD/08/wrong_check"
+  ],
+  "both_mappings_correct_count": 9,
+  "date_utc": "2026-12-31",
+  "expected_attempts": 32,
+  "grammar": "root ::= \"A\" | \"B\"",
+  "labels_sent_to_model": false,
+  "loop_wall_seconds": 21.863,
+  "manifest_sha256": "8b195180ff152cb7d6835b7af0923c0641f67ba6f54cc55aa5649e7d372c0840",
+  "max_tokens": 1,
+  "missing": [],
+  "no_code_generated": true,
+  "notes": [
+    "All 32 outputs exact single letters accepted on finish_reason=length; 0 invalid, 0 errors; grammar/token counts confirmed before dispatch.",
+    "M1 decisions 11/16 correct (correct-draft group 3/8; faulty-draft group 8/8; wrong keep 0/8; A 13, B 3). M2 decisions 14/16 correct (correct-draft 8/8; faulty-draft 6/8; wrong keep 2/8; A 10, B 6).",
+    "Both mappings correct on 9/16 conflicts. Outputs favored letter A 23/32 (71.9%) while targets were balanced 16/16 per mapping; all 7 errors chose A when B was correct, so letter and position preference are confounded. Kept as format demonstration only; repair branch closed; no production change or further runs on these fixtures."
+  ],
+  "per_arm": {
+    "M1": {
+      "accepted_on_length_stop": 16,
+      "attempts": 16,
+      "by_label": {
+        "correct_draft_wrong_check": {
+          "attempts": 8,
+          "correct": 3,
+          "invalid": 0,
+          "valid": 8,
+          "wrong_decision": 5
+        },
+        "faulty_draft_correct_check": {
+          "attempts": 8,
+          "correct": 8,
+          "invalid": 0,
+          "valid": 8,
+          "wrong_decision": 0
+        }
+      },
+      "call_seconds": 8.014,
+      "completion_tokens": 16,
+      "correct": 11,
+      "errors": 0,
+      "finish_length": 16,
+      "invalid": 0,
+      "letter_counts": {
+        "A": 13,
+        "B": 3
+      },
+      "physical_calls": 16,
+      "prompt_tokens": 4285,
+      "total_tokens": 4301,
+      "valid": 16,
+      "wrong_keep_on_faulty_drafts": 0
+    },
+    "M2": {
+      "accepted_on_length_stop": 16,
+      "attempts": 16,
+      "by_label": {
+        "correct_draft_wrong_check": {
+          "attempts": 8,
+          "correct": 8,
+          "invalid": 0,
+          "valid": 8,
+          "wrong_decision": 0
+        },
+        "faulty_draft_correct_check": {
+          "attempts": 8,
+          "correct": 6,
+          "invalid": 0,
+          "valid": 8,
+          "wrong_decision": 2
+        }
+      },
+      "call_seconds": 7.775,
+      "completion_tokens": 16,
+      "correct": 14,
+      "errors": 0,
+      "finish_length": 16,
+      "invalid": 0,
+      "letter_counts": {
+        "A": 10,
+        "B": 6
+      },
+      "physical_calls": 16,
+      "prompt_tokens": 4285,
+      "total_tokens": 4301,
+      "valid": 16,
+      "wrong_keep_on_faulty_drafts": 2
+    }
+  },
+  "production_changes": false,
+  "record_type": "synthetic_practice_study",
+  "runner_bytes": 35554,
+  "runner_sha256": "de005394d6649017d5896e211645a9b9636292e26cc1a793a5fb630d11e618ab",
+  "scope": "one-token A/B decision study on 16 synthetic same-input conflicts under swapped mappings M1/M2; exact grammar root ::= A|B, max_tokens=1; 32 attempts; format demonstration only.",
+  "server_startup_seconds": 5.145,
+  "study": "scoped_repair_decision_synthetic_32_v1",
+  "study_elapsed_seconds": 27.537,
+  "study_root_relative": "state/selfrewrite/tmp/scoped_repair_decision_v1",
+  "token_counts_A_B": {
+    "A": 1,
+    "B": 1
+  },
+  "total_wall_seconds_including_startup": 27.008
+}

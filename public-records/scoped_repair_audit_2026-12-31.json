@@ -1,0 +1,37 @@
+{
+  "audit_script_bytes": 17699,
+  "audit_script_sha256": "ff19194fdb0d3bf5fa5184dd09ca2a1f8dcb83df561637f77d071d9669240fe4",
+  "classification": {
+    "call_definition_arity_conflicts": 0,
+    "literal_constant_return_only": 1,
+    "other_literal_returns_inside_functions_any": 7,
+    "unchanged_repair_ast": 14,
+    "unknown_causes": 0
+  },
+  "complete": 1,
+  "cross_tab": {
+    "AssertionError": {
+      "literal_constant_return": 1,
+      "unchanged": 13
+    },
+    "TypeError": {
+      "unchanged": 1
+    }
+  },
+  "date_utc": "2026-12-31",
+  "first_errors": {
+    "AssertionError": 14,
+    "TypeError": 1
+  },
+  "leading_actionable_failure": "unchanged_repair_ast (14/15)",
+  "notes": [
+    "Each repair payload joined to raw logs; replies AST-parsed only. The single changed repair (MBPP/630 A) passed the local check via a constant list return and did not solve.",
+    "Arity conflicts absent; 7/15 had other literal-constant returns inside unchanged functions."
+  ],
+  "record_type": "offline_public_audit",
+  "repairs": 15,
+  "scope": "offline public work-artifact diagnostic of the 15 calibration check repairs; AST parsing only; no candidate execution, no hidden tests read, no launches",
+  "solved": 0,
+  "source_manifest_sha256": "46786110780cf2c70943875f21ca1bf1e533df0f6929e01b00dd241c22b3802b",
+  "source_manifest_unchanged": true
+}
