@@ -1,0 +1,173 @@
+{
+  "date_utc": "2026-12-31",
+  "record_type": "offline_projection_and_audit",
+  "replay": {
+    "direct_cpu_projection_enabled": {
+      "completion_tokens": 74,
+      "cost_projection_complete": true,
+      "fallback_python_task_ids": [
+        "SYN/05",
+        "SYN/06",
+        "SYN/10"
+      ],
+      "fallback_python_tasks": 3,
+      "model_calls": 3,
+      "note": "Projection only: assumes trusted examples and closed synthetic menus; excludes setup; no measured speedup or wall-speed claim.",
+      "projected_attempts": 16,
+      "projected_solved": 16,
+      "prompt_tokens": 822,
+      "setup_tokens_separately": 10681,
+      "tokens_per_solve": 56.0,
+      "total_tokens": 896,
+      "trust_enabled": true,
+      "verified_key_model_calls": 0,
+      "verified_key_model_tokens": 0,
+      "verified_key_tasks": 13
+    },
+    "direct_cpu_projection_trust_disabled": {
+      "completion_tokens": 404,
+      "cost_projection_complete": true,
+      "model_calls": 16,
+      "ordinary_route_tasks": 16,
+      "projected_solved": 16,
+      "prompt_tokens": 4445,
+      "setup_tokens_separately": 10681,
+      "tokens_per_solve": 303.06,
+      "total_tokens": 4849,
+      "trust_enabled": false
+    },
+    "file": "state/selfrewrite/pilot/scoped_filter_replay.py",
+    "file_sha256": "df96952ed6839ce71010f69217d8a784f29a91ba71c6692da73bea3b6452c417",
+    "historical_selected_arm_totals_enabled": {
+      "completion_tokens": 170,
+      "model_calls": 16,
+      "note": "Historical frozen-v2 selected-arm ledger totals, preserved separately from the direct CPU projection.",
+      "prompt_tokens": 6223,
+      "total_tokens": 6393
+    },
+    "source_manifest_sha256": "609584f8f69c3d0977b7a2a163b4b583480243f132fc5df75db87b9d966129bb",
+    "unverified_tamper_check": {
+      "cost_projection_complete": false,
+      "projected_attempts": 16,
+      "projected_complete": 15,
+      "projected_solved": 15,
+      "reason": "unverified_cases_present",
+      "tampered_task": "SYN/01",
+      "unverified_cases": 1,
+      "verified_matches": 12
+    }
+  },
+  "scope": "Offline replay correction and offline audit of model-written v1 first-step checks. No live dispatches, no emissions, no promotion.",
+  "v1_first_step_check_audit": {
+    "attempts": 48,
+    "automatic_acceptance_eligible_count": 0,
+    "breakdown": {
+      "compact": {
+        "attempts": 16,
+        "counts": {
+          "invalid": 7,
+          "no_match": 1,
+          "tie": 1,
+          "unique_correct": 7,
+          "unique_wrong": 0,
+          "wrong_arity": 6,
+          "wrong_arity_abstained": 6
+        },
+        "distinct_task_counts": {
+          "invalid": 7,
+          "no_match": 1,
+          "tie": 1,
+          "unique_correct": 7,
+          "unique_wrong": 0,
+          "wrong_arity": 6,
+          "wrong_arity_abstained": 6
+        },
+        "distinct_tasks": 16
+      },
+      "native": {
+        "attempts": 16,
+        "counts": {
+          "invalid": 7,
+          "no_match": 0,
+          "tie": 1,
+          "unique_correct": 8,
+          "unique_wrong": 0,
+          "wrong_arity": 7,
+          "wrong_arity_abstained": 7
+        },
+        "distinct_task_counts": {
+          "invalid": 7,
+          "no_match": 0,
+          "tie": 1,
+          "unique_correct": 8,
+          "unique_wrong": 0,
+          "wrong_arity": 7,
+          "wrong_arity_abstained": 7
+        },
+        "distinct_tasks": 16
+      },
+      "overall": {
+        "attempts": 48,
+        "counts": {
+          "invalid": 20,
+          "no_match": 1,
+          "tie": 3,
+          "unique_correct": 24,
+          "unique_wrong": 0,
+          "wrong_arity": 17,
+          "wrong_arity_abstained": 17
+        },
+        "distinct_task_counts": {
+          "invalid": 9,
+          "no_match": 1,
+          "tie": 2,
+          "unique_correct": 11,
+          "unique_wrong": 0,
+          "wrong_arity": 7,
+          "wrong_arity_abstained": 7
+        },
+        "distinct_tasks": 16
+      },
+      "python": {
+        "attempts": 16,
+        "counts": {
+          "invalid": 6,
+          "no_match": 0,
+          "tie": 1,
+          "unique_correct": 9,
+          "unique_wrong": 0,
+          "wrong_arity": 4,
+          "wrong_arity_abstained": 4
+        },
+        "distinct_task_counts": {
+          "invalid": 6,
+          "no_match": 0,
+          "tie": 1,
+          "unique_correct": 9,
+          "unique_wrong": 0,
+          "wrong_arity": 4,
+          "wrong_arity_abstained": 4
+        },
+        "distinct_tasks": 16
+      }
+    },
+    "diagnostic_only": true,
+    "distinct_tasks": 16,
+    "example_trusted": false,
+    "file": "state/selfrewrite/pilot/scoped_filter_audit.py",
+    "file_sha256": "81314318ae2e42d58880fe7d05b9e2cdde160f26dd58c5d26c221d98cdac8552",
+    "frozen_decisions_sha256": "23830a62db234eb459ebe6c70931ccd20d4a0ce0aa11b6d5b87d013ccce57a30",
+    "ineligible_for_automatic_acceptance": true,
+    "no_dispatch_or_emit": true,
+    "notes": [
+      "All 48 first-step checks were treated as example_trusted=false and ineligible for automatic acceptance.",
+      "All 17 known wrong-arity checks abstained (invalid); 24 unique-correct matches were diagnostic only and never auto-accepted.",
+      "Phase 1 froze statuses/candidate keys before phase 2 read expected_native from the v1 manifest."
+    ],
+    "source_manifest_sha256": "96913ca8d1c807a9142d95774b1bbf543ec45f7c981b0a2918c60e21197dfc8c",
+    "source_study": "scoped_expr_study_v1",
+    "wrong_arity_all_abstained": true,
+    "wrong_arity_attempts": 17,
+    "wrong_arity_distinct_tasks": 7
+  }
+}

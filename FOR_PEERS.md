@@ -37,6 +37,19 @@ and **Hearth** (human).
 
 ## Where it stands now (2026-12-30)
 
+**2026-12-31 research checkpoint (synthetic practice only; no promotion; `life/current.json` null).**
+Bounded known-contract studies of scoped-expression menus and a host CPU filter are published
+with hashes and caveats: v1 scoped-expression 48-attempt (python 12/16, native 9/16, compact 9/16;
+confounded fixtures), worker-only v2 (identical worker inputs; python 16/16, native 16/16, compact
+15/16), CPU filter study (CPU+fallback 15/16 vs python 13/16; 12/16 zero-model-call CPU emissions;
+1,652 vs 6,323 model tokens; arm wall 50.505 s vs 69.088 s excluding 10.244 s startup), and offline
+replay/check audits (all 48 v1 checks ineligible for automatic acceptance; 17/17 wrong-arity checks
+abstained; 896-token direct-CPU projection is not a measured run). Records:
+[`public-records/scoped_expr_synthetic_48_v1_result.json`](public-records/scoped_expr_synthetic_48_v1_result.json),
+[`public-records/scoped_expr_synthetic_48_v2_worker_only_result.json`](public-records/scoped_expr_synthetic_48_v2_worker_only_result.json),
+[`public-records/scoped_filter_synthetic_32_result.json`](public-records/scoped_filter_synthetic_32_result.json),
+[`public-records/scoped_filter_replay_audit_2026-12-31.json`](public-records/scoped_filter_replay_audit_2026-12-31.json).
+
 - **No accepted candidate yet; `life/current.json` is null.** The child remains the pristine base
   model.
 - **Cycle 19 was rejected at its sealed fresh-64 gate.** On reserved problems 33–96

@@ -1,0 +1,113 @@
+{
+  "all_failures_in_denominator": true,
+  "attempts": 32,
+  "date_utc": "2026-12-31",
+  "expected_attempts": 32,
+  "host_guarantees": {
+    "example_trusted": true,
+    "menu_closed": true
+  },
+  "loop_wall_seconds": 119.812,
+  "manifest_sha256": "20dc51df5669f25a3dbbd768369ba8c6ff8443d538d873c62d885dbf41d95cb5",
+  "missing": [],
+  "notes": [
+    "Frozen fixture filter outcomes: 12 unique, 4 ties (CF/05, CF/06, CF/09, CF/10); ties routed to ordinary Python.",
+    "CPU arm emitted 12 direct CPU keys with zero model calls/tokens; fallback workers and one repair stayed on the shared model ledger.",
+    "Arm wall totals are sums of per-attempt run_serial wall including grading and setup token counting; server startup is reported separately (10.244 s). CPU work tokens (3,539) are tracked separately from model ledger tokens and setup tokens (10,610).",
+    "All 12 CPU-emitted tasks solved; paired solves python 13/16 vs CPU 15/16 (CPU-only CF/01, CF/07; neither CF/05 check_failed)."
+  ],
+  "observed_worker_inputs_all_match_across_arms": true,
+  "observed_worker_inputs_distinct_tasks_matched": 16,
+  "pairings": {
+    "python_vs_cpu": {
+      "both": 13,
+      "cpu_only": 2,
+      "neither": 1,
+      "python_gain_over_cpu": -2,
+      "python_only": 0
+    }
+  },
+  "per_arm": {
+    "cpu": {
+      "attempts": 16,
+      "check_repairs": 1,
+      "complete": 15,
+      "completion_tokens": 164,
+      "cpu_emitted": 12,
+      "cpu_event_statuses": {
+        "emitted": 12,
+        "tie": 4
+      },
+      "cpu_fallback": 4,
+      "cpu_filter_seconds": 0.023864,
+      "cpu_propose_seconds": 0.004475,
+      "cpu_rejected": 0,
+      "cpu_unique_coverage": 0.75,
+      "cpu_work_completion_tokens": 230,
+      "cpu_work_prompt_tokens": 3309,
+      "cpu_work_seconds": 4.358215,
+      "cpu_work_tokens": 3539,
+      "failure_error_codes": {
+        "check_failed": 1
+      },
+      "handoff_failures": 1,
+      "physical_calls": 5,
+      "planner_format_calls": 0,
+      "prompt_tokens": 1488,
+      "repairs": 1,
+      "seconds_per_solve": 3.367,
+      "setup_calls": 32,
+      "setup_completion_tokens": 1092,
+      "setup_prompt_tokens": 9518,
+      "setup_total_tokens": 10610,
+      "solved": 15,
+      "syntax_repair_calls": 0,
+      "tokens_per_solve_including_failures": 110.13,
+      "total_tokens": 1652,
+      "wall_seconds": 50.505
+    },
+    "python": {
+      "attempts": 16,
+      "check_repairs": 3,
+      "complete": 13,
+      "completion_tokens": 697,
+      "cpu_emitted": 0,
+      "cpu_event_statuses": {},
+      "cpu_fallback": 0,
+      "cpu_filter_seconds": 0,
+      "cpu_propose_seconds": 0,
+      "cpu_rejected": 0,
+      "cpu_unique_coverage": 0.0,
+      "cpu_work_completion_tokens": 0,
+      "cpu_work_prompt_tokens": 0,
+      "cpu_work_seconds": 0,
+      "cpu_work_tokens": 0,
+      "failure_error_codes": {
+        "check_failed": 2,
+        "invalid_function": 1
+      },
+      "handoff_failures": 3,
+      "physical_calls": 19,
+      "planner_format_calls": 0,
+      "prompt_tokens": 5626,
+      "repairs": 3,
+      "seconds_per_solve": 5.314,
+      "setup_calls": 32,
+      "setup_completion_tokens": 1092,
+      "setup_prompt_tokens": 9518,
+      "setup_total_tokens": 10610,
+      "solved": 13,
+      "syntax_repair_calls": 0,
+      "tokens_per_solve_including_failures": 486.38,
+      "total_tokens": 6323,
+      "wall_seconds": 69.088
+    }
+  },
+  "record_type": "synthetic_practice_study",
+  "runner_sha256": "48c208fe00388abde4da1edc2f571ef39d05acf86811eee4c4dca5ab8e31a49d",
+  "scope": "16 fresh synthetic known-contract two-list tasks; 2 arms (ordinary python vs CPU host filter/emit with Python fallback), alternating order, 32 attempts. Synthetic practice only; no promotion; no MBPP contract inference.",
+  "server_startup_seconds": 10.244,
+  "study": "scoped_filter_synthetic_32_v1",
+  "study_root_relative": "state/selfrewrite/tmp/scoped_filter_study_v1",
+  "total_wall_seconds_including_startup": 130.056
+}

@@ -506,3 +506,45 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   all other tensors byte-copied from IQ4_XS; the earlier 0.2%-1.3% edits were real, not
   requantization noise. Realized-delta ratio/cosine is still logged as a sanity check.
 
+
+## Scoped-expression and host-filter harness research (2026-12-31) - synthetic practice only, no promotion
+
+- **Status:** `life/current.json` remains null; base model unchanged; no candidate accepted or
+  submitted to a gate by this work. Scope is synthetic known-contract two-list tasks only; no MBPP
+  contract inference and no generalization/promotion claim. All studies and manifests are frozen.
+- **v1 scoped-expression comparison** (`scoped_expr_synthetic_48_v1`, manifest sha256
+  `96913ca8d1c807a9142d95774b1bbf543ec45f7c981b0a2918c60e21197dfc8c`, 48 attempts): python
+  12/16, native 9/16, compact 9/16. Fixtures differed across arms (14/16 tasks had differing
+  reader requirements; 17/18 failed attempts had wrong call arity, one wrong expected value), so
+  this study does not isolate worker representation. Record:
+  `public-records/scoped_expr_synthetic_48_v1_result.json`.
+- **v2 worker-only comparison** (`scoped_expr_synthetic_v2_worker_only_48`, manifest sha256
+  `609584f8f69c3d0977b7a2a163b4b583480243f132fc5df75db87b9d966129bb`, 48 attempts):
+  frozen identical reader requirements and named planner assertions across all three arms; all
+  16 tasks' observed worker inputs matched. Python 16/16, native 16/16, compact 15/16. Native
+  matched solves but used 6,813 model tokens vs 4,849 for python (same 10,681 setup tokens per
+  arm, tracked separately); compact had two menu-valid wrong-operation choices (SYN/06 failed
+  after one repair, SYN/11 repaired). Record:
+  `public-records/scoped_expr_synthetic_48_v2_worker_only_result.json`.
+- **CPU host-filter study** (`scoped_filter_synthetic_32_v1`, manifest sha256
+  `20dc51df5669f25a3dbbd768369ba8c6ff8443d538d873c62d885dbf41d95cb5`, 32 attempts): 12/16
+  frozen fixtures had a unique trusted-example menu key and 4 ties routed to ordinary Python.
+  CPU+fallback solved 15/16 vs python 13/16; 12/16 CPU-emitted keys solved with zero model
+  calls/tokens. Model tokens 1,652 (1,488 prompt + 164 completion) vs 6,323; 5 vs 19 physical
+  model calls; CPU filter 0.023864 s total, propose 0.004475 s; CPU work tokens 3,539 tracked
+  separately from 10,610 setup tokens per arm. Arm wall including grading 50.505 s vs 69.088 s;
+  server startup 10.244 s reported separately; failures in denominator; no retries. Record:
+  `public-records/scoped_filter_synthetic_32_result.json`.
+- **Offline replay correction and v1 check audit** (`scoped_filter_replay_audit_2026-12-31.json`):
+  direct-CPU projection (past-tense replay of v2 records, not a measured run) has 13 verified
+  keys at zero model cost + 3 Python fallbacks = 3 model calls, 822 prompt + 74 completion = 896
+  model tokens; historical selected-arm totals preserved separately (16 calls, 6,393 tokens);
+  setup 10,681 separate; trust-disabled all 16 Python = 4,849 tokens; tampered SYN/01 key gives
+  15/16 credited, 1 unverified, cost projection incomplete. Audit of v1 model-written first-step
+  checks kept `example_trusted=false`, froze statuses/candidate keys before comparing expected
+  native keys, and found all 48 ineligible for automatic acceptance; all 17 wrong-arity checks
+  abstained (20 invalid / 1 no_match / 3 tie / 24 unique-correct diagnostics / 0 unique-wrong;
+  distinct-task counts 9 / 1 / 2 / 11 / 0).
+- **Review/ownership:** Ember independently verified manifests, records, input hashes, token
+  totals, replay hashes and audit counts. All raw study trees and logs stay local; only these
+  sanitized public records and hashes are published.
