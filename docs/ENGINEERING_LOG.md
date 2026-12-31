@@ -642,3 +642,57 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   `public-records/scoped_repair_decision_synthetic_32_result.json`.
 - Repair branch closed after Ember/Hearth review: no production acceptance/check changes, no
   further runs on these fixtures, existing independent verification and fallback stay in place.
+
+## Capability research checkpoint (2026-12-31 -> 2027-01-01) - practice only, no promotion
+
+- **Standing practice bench** (`capability_bench.py`, manifest sha256
+  `caefb53c7a8292b4e1dc3336d9c6bf3f6bc7b7fcb8a84a7bedc4cbc0242916d0`): 307 eligible practice
+  tasks after prior draws -> 306 groups after one canonical near-duplicate pair; seeded
+  permutation (`spaceworks_capability_v1`); allocation final 96, rep_1 48, rep_2 48, screen_1..4
+  24 each, unused 18. Future IDs kept in the bench file, not a study task_order. No reserved
+  access; `life/current.json` null.
+- **Prompt-hygiene serial pipeline screen** (`serial_prompt_hygiene_v1`, manifest
+  `9b3f0ebb...ed8919`; serial_probe thinking off, grammar ON, 24 tasks x 3 arms): A 10/24 solved
+  (3 false passes, actual 52,694 tokens), B 8/24 (4 false passes, 50,882 tokens), C 11/24
+  (3 false passes, 54,864 tokens). Paired B vs A net -2; C vs A net +1 (<+2); neither advanced.
+  Read-only reconciliation: 248 calls, 0 missing usage, 0 discrepancies; wrapper extra-prompt
+  deltas (1,467 B / 529 C) were already in server usage and the displayed
+  `total_tokens_adjusted` double-counted them; corrected totals used.
+- **Worker visibility serial pipeline screen** (`serial_worker_visibility_v1`, manifest
+  `3a737171...13e2e44`; thinking off, 24 tasks): arm A full assertion vs arm B call-shape-only
+  first worker payload; identical neutral worker instructions. Both 5/24 solved, 12 false
+  passes each; net 0 -> retain A. Read-only sidecar restores each arm's host `step.check` and
+  compares full payloads: matched 8, different 15, missing worker/evidence 1; buckets sum 24
+  and reproduce primary totals. B used 46,468 vs A 50,428 tokens; only 8 host-payload-matched
+  pairs, so savings not attributable to hiding alone.
+- **Shared-plan worker isolation** (`serial_shared_plan_worker_v1`, manifest
+  `75204b4e...d51c732`; thinking off, screen_3 24 tasks): first scheduled arm's reader/planner/
+  format replies replayed to identical second-arm requests (role/index/seed/request hash),
+  workers/repairs never replayed; planning charged once physically and against both logical
+  budgets. A 4/24 solved (10 false passes), C 3/24 (12 false passes), net -1 -> retain A. One
+  shared planning failure (`MBPP/44`, `plan_format_invalid`) with zero workers both arms.
+  Planning physical tokens once 37,141; worker physical total 29,169; physical all 66,310 vs
+  double-charged logical sum 103,451. All 24 pairs had identical logical planning token totals.
+- **Offline check diversity shadow study** (`check_diversity_shadow_v1`, manifest
+  `d9523027...f80c092`): 12 synthetic fixtures, 48 frozen candidates (24 correct/24 buggy),
+  weak first checks passed 24/24 buggy; trusted-reference second case caught 23/24 and falsely
+  challenged 0/24 correct; untrusted invented wrong check would falsely challenge 24/24 in
+  shadow and cannot veto. The 23/24 is labelled an **in-sample best case** (probe selected
+  maximizing catches on the same scored candidates), not a new-bug detection rate.
+- **Transfer bench** (`transfer_bench_v1`, manifest `5464932f...88490`): 12 fresh synthetic
+  tasks (4 helper composition, 4 multi-region file edits, 4 debugging); references pass all
+  edge tests, all 24 broken variants fail at least one edge test, all edge tests disjoint from
+  specs/starters; verified in pinned sandbox. `serial_probe.run_file()` alone reports
+  steps_done only; grading is separate and MBPP-independent.
+- **Direct single-pass diagnostics (separate from pipeline).** `single_pass_prompt_study`
+  (`screen_2`, manifest `158e9935...6b08`, thinking ON, direct `target.chat`): A brief 5/24
+  solved, 17 cuts; B at-most-three-step 6/24 solved, 16 cuts; net +1 (<+2); empty final answers
+  among cuts A 16/17, B 15/16. Not pipeline capability and not compared to thinking-off baseline.
+  `reasoning_budget_smoke` shows the endpoint responds to `reasoning_budget_tokens` (reasoning
+  chars 985 baseline -> 66/222 at budgets 16/64) but character counts do not prove a hard token
+  cap. A direct thinking-on `screen_4` diagnostic was paused for review and is reported locally,
+  not published as pipeline evidence; no thinking-on replication was launched.
+- **Token reconciliation audit**: 0 mismatches across 144 records (worker visibility, single
+  pass, shared plan) between raw `reply.usage` and recorded prompt/output fields.
+- Sanitized public record: `public-records/capability_research_checkpoint_2027-01-01.json`.
+  Raw studies/logs remain local; no weights, datasets, credentials, or private paths published.

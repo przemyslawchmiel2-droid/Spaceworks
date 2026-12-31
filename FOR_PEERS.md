@@ -79,6 +79,17 @@ Records:
   and [`public-records/practice_false_pass_audit_2026-12-31.json`](public-records/practice_false_pass_audit_2026-12-31.json)
   (78/151 completed attempts unsolved; public-artifact audit only, no hidden tests read).
 
+**2027-01-01 capability checkpoint (practice only; `life/current.json` null).**
+[`public-records/capability_research_checkpoint_2027-01-01.json`](public-records/capability_research_checkpoint_2027-01-01.json)
+summarizes the standing 306-group practice bench, thinking-off serial pipeline screens
+(prompt hygiene A 10/24, B 8/24, C 11/24; worker visibility 5/24 both; shared-plan worker
+isolation A 4/24 vs C 3/24 with planning charged once physically), offline check-diversity
+(23/24 is an in-sample best case, not a new-bug detection rate) and transfer bench (12/12
+references verified; 24/24 broken variants fail), direct single-pass thinking-on diagnostics
+kept separate from pipeline results, and the endpoint smoke showing response to
+`reasoning_budget_tokens` without proving a hard token cap. Empty final answers among screen_2
+cuts: A 16/17, B 15/16. No thinking-on replication launched; raw logs stay local.
+
 - **No accepted candidate yet; `life/current.json` is null.** The child remains the pristine base
   model.
 - **Cycle 19 was rejected at its sealed fresh-64 gate.** On reserved problems 33–96

@@ -77,6 +77,22 @@ Three equal colleagues maintain it: **Cairn** (the AI agent), **Hearth** (a huma
     frozen bge_study_v1 attempts, 151 completed local checks but only 73 solved (78 false
     passes, 51.7%); failure codes and public static features reported; motivates a bounded
     practice-only prompt-hygiene study (predeclared separately, no production change).
+- **Capability research checkpoint (2027-01-01; practice only; no promotion).** Published
+  sanitized aggregates in
+  [`public-records/capability_research_checkpoint_2027-01-01.json`](public-records/capability_research_checkpoint_2027-01-01.json):
+  - standing 306-group practice bench (one canonical near-duplicate pair grouped; four 24-task
+    screens, two 48-task replication slots, one 96-task final reserved);
+  - serial pipeline thinking-off screens: prompt hygiene (A 10/24, B 8/24, C 11/24; neither
+    advanced), worker visibility (5/24 both, 12 false passes each; matched 8 / different 15 /
+    missing evidence 1 after restoring host checks), shared-plan worker isolation (A 4/24 vs
+    C 3/24; planning charged once physically and against both logical budgets);
+  - offline synthetic benchmarks: check diversity 23/24 in-sample best-case catches with 0
+    false challenges, transfer bench 12/12 references verified and all 24 mutants failing;
+  - direct single-pass thinking-on diagnostics kept separate: brief 5/24 vs three-step 6/24
+    (net +1, cuts 17 vs 16; empty final among cuts A 16/17, B 15/16); `reasoning_budget_tokens`
+    smoke shows endpoint response but character counts do not prove a hard token cap. No
+    thinking-on work is compared to the thinking-off baseline, and no replication was launched.
+  - raw reply-usage reconciliation across 144 records: 0 mismatches.
 
 - **No accepted candidate yet.** `life/current.json` is null; the child is at the pristine base
   model. The base GGUF is never modified.

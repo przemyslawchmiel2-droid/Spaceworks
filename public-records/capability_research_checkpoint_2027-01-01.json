@@ -1,0 +1,703 @@
+{
+  "bench": {
+    "allocation_counts": {
+      "final_tasks": 96,
+      "replication_tasks_each": 48,
+      "replications": 2,
+      "screen_tasks_each": 24,
+      "screens": 4,
+      "unused_tasks": 18
+    },
+    "grouping_rule": "exact normalized prompt duplicates plus conservative canonical near-duplicate groups: lowercase alphanumeric tokens, dropping filler words a,an,function,given,program,python,the,to,write; one lexicographically first representative per group",
+    "groups": 306,
+    "manifest_sha256": "caefb53c7a8292b4e1dc3336d9c6bf3f6bc7b7fcb8a84a7bedc4cbc0242916d0",
+    "name": "capability_practice_bench_v1",
+    "normalized_prompt_duplicates_removed": 1,
+    "note": "future allocations kept local in bench file; no reserved access",
+    "pool_size_after_exclusions": 307,
+    "representatives": 306,
+    "script_sha256": "1024e0f0b842c911d61acab65c7786a614bacabc040d0bad29bd428dd9193a9a",
+    "seed": "spaceworks_capability_v1"
+  },
+  "check_diversity_shadow_offline": {
+    "label": "in_sample_best_case",
+    "label_explanation": "check_diversity_study.run_study() selected the probe maximizing catches among the 24 labeled buggy candidates on the same frozen candidates scored; 23/24 trusted-second catches and 0/24 correct false challenges are an in-sample best case demonstrating potential, not a detection rate for new bugs. Untrusted invented wrong check would falsely challenge 24/24 correct drafts in shadow and cannot veto.",
+    "manifest_sha256": "d9523027af8a347e73d305e9f1d2cefc040dd07e8fa4805fd40e6fb84f80c092",
+    "notes": [
+      "Offline synthetic fixtures with host-trusted reference answers; 12 fixtures, 48 frozen candidates (24 correct/24 buggy), pinned sandbox scoring.",
+      "23/24 trusted-second false passes caught and 0/24 correct false challenges are IN-SAMPLE BEST CASE (probe selected maximizing catches on same labeled candidates), not a new-bug detection rate.",
+      "Untrusted invented wrong check would falsely challenge 24/24 correct drafts in shadow; policy shadow-only, cannot veto."
+    ],
+    "root_relative": "state/selfrewrite/tmp/check_diversity_study_v1",
+    "script_sha256": "0b57c5894a27e2b490e545bee7216ce8183a5b5e1b6ab36463dfd7e8f6a7a227",
+    "study": "check_diversity_shadow_v1",
+    "totals": {
+      "baseline_false_passes": 24,
+      "buggy_candidates": 24,
+      "candidates": 48,
+      "correct_candidates": 24,
+      "fixtures": 12,
+      "fixtures_without_split": 0,
+      "selected_checks_valid_and_ast_distinct_from_first": 12,
+      "trusted_second_correct_candidates_falsely_challenged": 0,
+      "trusted_second_false_passes_caught": 23,
+      "trusted_second_false_passes_remaining": 1,
+      "untrusted_invented_checks_that_can_veto": 0,
+      "untrusted_invented_correct_candidates_falsely_challenged": 24
+    }
+  },
+  "date_utc": "2027-01-01",
+  "first_blocker": null,
+  "life_current": null,
+  "production_changes": false,
+  "prompt_hygiene_pipeline": {
+    "attempts": 72,
+    "manifest_sha256": "9b3f0ebb851a7f5f3b9500228c951f0beb491d79eea6b21c821688aa71ed8919",
+    "missing": [],
+    "notes": [
+      "Serial pipeline thinking off, grammar ON; A control, B planner example hygiene, C worker generality.",
+      "Neither treatment advanced (+2 net solves and no extra false passes rule).",
+      "B/C wrapper extra-prompt diagnostic deltas (1,467 / 529) already inside server-reported prompt tokens; study_summary total_tokens_adjusted double-counted them and is superseded by actual totals from raw reply.usage reconciliation (248 calls, 0 missing, 0 discrepancies)."
+    ],
+    "paired": {
+      "B_vs_A": {
+        "A_only_solved": 3,
+        "advance": false,
+        "both_solved": 7,
+        "false_pass_delta": 1,
+        "false_passes_A": 3,
+        "false_passes_treatment": 4,
+        "neither_solved": 13,
+        "net_solved": -2,
+        "treatment_only_solved": 1
+      },
+      "C_vs_A": {
+        "A_only_solved": 3,
+        "advance": false,
+        "both_solved": 7,
+        "false_pass_delta": 0,
+        "false_passes_A": 3,
+        "false_passes_treatment": 3,
+        "neither_solved": 10,
+        "net_solved": 1,
+        "treatment_only_solved": 4
+      }
+    },
+    "per_arm": {
+      "A": {
+        "actual_output_tokens": 23260,
+        "actual_prompt_tokens": 29434,
+        "actual_total_tokens": 52694,
+        "attempt_elapsed_seconds": 717.43,
+        "attempts": 24,
+        "call_seconds": 681.799,
+        "complete": 13,
+        "diagnostic_extra_prompt_delta_not_added": 0,
+        "error_codes": {
+          "check_failed": 5,
+          "invalid_function": 1,
+          "invalid_python": 1,
+          "plan_format_invalid": 4
+        },
+        "false_passes": 3,
+        "incomplete": 11,
+        "physical_calls": 80,
+        "role_counts": {
+          "check_repair": 7,
+          "planner": 24,
+          "planner_format": 5,
+          "reader": 24,
+          "worker": 20
+        },
+        "solved": 10,
+        "study_summary_total_tokens_adjusted_double_counted": 52694
+      },
+      "B": {
+        "actual_output_tokens": 18080,
+        "actual_prompt_tokens": 32802,
+        "actual_total_tokens": 50882,
+        "attempt_elapsed_seconds": 606.894,
+        "attempts": 24,
+        "call_seconds": 567.922,
+        "complete": 12,
+        "diagnostic_extra_prompt_delta_not_added": 1467,
+        "error_codes": {
+          "check_failed": 9,
+          "invalid_function": 1,
+          "output_cut": 1,
+          "plan_format_invalid": 1
+        },
+        "false_passes": 4,
+        "incomplete": 12,
+        "physical_calls": 86,
+        "role_counts": {
+          "check_repair": 12,
+          "planner": 24,
+          "planner_format": 3,
+          "reader": 24,
+          "worker": 23
+        },
+        "solved": 8,
+        "study_summary_total_tokens_adjusted_double_counted": 52349
+      },
+      "C": {
+        "actual_output_tokens": 24832,
+        "actual_prompt_tokens": 30032,
+        "actual_total_tokens": 54864,
+        "attempt_elapsed_seconds": 774.99,
+        "attempts": 24,
+        "call_seconds": 737.901,
+        "complete": 14,
+        "diagnostic_extra_prompt_delta_not_added": 529,
+        "error_codes": {
+          "check_failed": 5,
+          "invalid_function": 2,
+          "invalid_python": 1,
+          "output_cut": 1,
+          "plan_format_invalid": 1
+        },
+        "false_passes": 3,
+        "incomplete": 10,
+        "physical_calls": 82,
+        "role_counts": {
+          "check_repair": 9,
+          "planner": 24,
+          "planner_format": 2,
+          "reader": 24,
+          "worker": 23
+        },
+        "solved": 11,
+        "study_summary_total_tokens_adjusted_double_counted": 55393
+      }
+    },
+    "root_relative": "state/selfrewrite/tmp/serial_prompt_hygiene_v1",
+    "runner_sha256": "584b38270b67b7d249cfa02f72090ad3e309d58b06f25277f67cb213314bc46f",
+    "study": "prompt_hygiene_paired_practice_v1",
+    "token_reconciliation": {
+      "calls": 248,
+      "discrepancy_count": 0,
+      "missing_usage_calls": 0,
+      "per_arm": {
+        "A": {
+          "raw_total_tokens": 52694,
+          "record_total_tokens_reported": 52694,
+          "wrapper_extra_prompt_delta_diagnostic_only": 0
+        },
+        "B": {
+          "raw_total_tokens": 50882,
+          "record_total_tokens_reported": 50882,
+          "wrapper_extra_prompt_delta_diagnostic_only": 1467
+        },
+        "C": {
+          "raw_total_tokens": 54864,
+          "record_total_tokens_reported": 54864,
+          "wrapper_extra_prompt_delta_diagnostic_only": 529
+        }
+      }
+    }
+  },
+  "reasoning_budget_endpoint_smoke": {
+    "checks": {
+      "all_output_sha_identical_to_baseline": false,
+      "all_reasoning_sha_identical_to_baseline": false,
+      "baseline_ok": true,
+      "budget_request_accepted": {
+        "budget_16": true,
+        "budget_64": true
+      }
+    },
+    "label": "server-responds evidence only; character counts do not prove a hard token cap",
+    "notes": [
+      "Synthetic prompt/seed/max_tokens=512; only reasoning_budget_tokens changed.",
+      "Reasoning/content outputs change with field; accepted parameter alone not evidence of hard cap.",
+      "Screen_4 thinking-on run is a separate diagnostic and is reported separately after close; no thinking-on replication launched."
+    ],
+    "samples": [
+      {
+        "content_chars": 146,
+        "finish_reason": "length",
+        "label": "baseline_none",
+        "ok": true,
+        "reasoning_budget_tokens": null,
+        "reasoning_chars": 985,
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          },
+          "total_tokens": 574
+        }
+      },
+      {
+        "content_chars": 703,
+        "finish_reason": "stop",
+        "label": "budget_16",
+        "ok": true,
+        "reasoning_budget_tokens": 16,
+        "reasoning_chars": 66,
+        "usage": {
+          "completion_tokens": 493,
+          "prompt_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 61
+          },
+          "total_tokens": 555
+        }
+      },
+      {
+        "content_chars": 957,
+        "finish_reason": "length",
+        "label": "budget_64",
+        "ok": true,
+        "reasoning_budget_tokens": 64,
+        "reasoning_chars": 222,
+        "usage": {
+          "completion_tokens": 512,
+          "prompt_tokens": 62,
+          "prompt_tokens_details": {
+            "cached_tokens": 61
+          },
+          "total_tokens": 574
+        }
+      }
+    ],
+    "script_sha256": "51f607a5534d2d179918730fefe8de6280e844a4ec1974f7d1b1f90b3d597e5d",
+    "smoke_file_sha256": "b2dc0f1b8c4247874dedaded3b4f440e342aab394451034ce5364b24d896e87f"
+  },
+  "record_type": "capability_research_checkpoint",
+  "scope": "practice-only coding capability research checkpoint; no promotion, no weight changes, life/current.json null; direct single-pass thinking-on diagnostics kept separate from serial_probe thinking-off pipeline results and offline synthetic benches",
+  "shared_plan_worker_pipeline": {
+    "attempts": 48,
+    "manifest_sha256": "75204b4e055f494046f6d911d85984363cb62149b1aca53a6df6fe400d51c732",
+    "missing": [],
+    "notes": [
+      "Serial pipeline thinking off; first scheduled arm's reader/planner/format replies frozen and replayed to second arm matching role/index/seed/request hash; workers/repairs never replayed.",
+      "A baseline worker solved 4, C worker generality solved 3; false passes 10 vs 12; net -1; does not advance; retain A.",
+      "Planning charged once physically and against both logical budgets; one shared planning failure MBPP/44 with zero workers both arms."
+    ],
+    "paired": {
+      "A_only_solved": 1,
+      "C_only_solved": 0,
+      "advance": false,
+      "both_solved": 3,
+      "false_pass_delta": 2,
+      "false_passes_A": 10,
+      "false_passes_C": 12,
+      "neither_solved": 20,
+      "net_solved_C_minus_A": -1
+    },
+    "per_arm": {
+      "A": {
+        "attempt_elapsed_seconds": 318.509,
+        "attempts": 24,
+        "call_seconds": 282.485,
+        "complete": 14,
+        "error_codes": {
+          "check_failed": 6,
+          "invalid_function": 1,
+          "invalid_python": 1,
+          "output_cut": 1,
+          "plan_format_invalid": 1
+        },
+        "false_passes": 10,
+        "incomplete": 10,
+        "logical_output_tokens": 22143,
+        "logical_planning_output_tokens": 17797,
+        "logical_planning_prompt_tokens": 19344,
+        "logical_prompt_tokens": 29388,
+        "logical_total_tokens": 51531,
+        "logical_worker_output_tokens": 4346,
+        "logical_worker_prompt_tokens": 10044,
+        "physical_call_seconds": 282.456,
+        "physical_calls": 57,
+        "physical_planning_total_tokens": 17283,
+        "physical_total_tokens": 31673,
+        "physical_worker_call_seconds": 119.649,
+        "physical_worker_total_tokens": 14390,
+        "repair_role_calls": 10,
+        "replayed_calls": 25,
+        "solved": 4,
+        "worker_role_calls": 23
+      },
+      "C": {
+        "attempt_elapsed_seconds": 335.171,
+        "attempts": 24,
+        "call_seconds": 298.902,
+        "complete": 15,
+        "error_codes": {
+          "check_failed": 7,
+          "output_cut": 1,
+          "plan_format_invalid": 1
+        },
+        "false_passes": 12,
+        "incomplete": 9,
+        "logical_output_tokens": 22133,
+        "logical_planning_output_tokens": 17797,
+        "logical_planning_prompt_tokens": 19344,
+        "logical_prompt_tokens": 29787,
+        "logical_total_tokens": 51920,
+        "logical_worker_output_tokens": 4336,
+        "logical_worker_prompt_tokens": 10443,
+        "physical_call_seconds": 298.872,
+        "physical_calls": 57,
+        "physical_planning_total_tokens": 19858,
+        "physical_total_tokens": 34637,
+        "physical_worker_call_seconds": 105.063,
+        "physical_worker_total_tokens": 14779,
+        "repair_role_calls": 9,
+        "replayed_calls": 24,
+        "solved": 3,
+        "worker_role_calls": 23
+      }
+    },
+    "root_relative": "state/selfrewrite/tmp/serial_shared_plan_worker_v1",
+    "runner_sha256": "c3e521ded30042be382bb631a3e8a9fc818ad85c258c6e5ba3921b0a6c21a49b",
+    "shared_planning": {
+      "logical_planning_token_mismatch_tasks": [],
+      "physical_planning_total_tokens_once": 37141,
+      "physical_total_tokens_all": 66310,
+      "shared_planning_failure_count": 1,
+      "shared_planning_failure_tasks": [
+        {
+          "error_code": "plan_format_invalid",
+          "problem_id": "MBPP/44"
+        }
+      ],
+      "worker_physical_total_tokens_both_arms": 29169
+    },
+    "study": "shared_plan_worker_paired_practice_v1"
+  },
+  "single_pass_prompt_direct_diagnostic": {
+    "attempts": 48,
+    "empty_final_among_cuts": {
+      "A": 16,
+      "B": 15
+    },
+    "manifest_sha256": "158e99356629bc77f43910d418d12b5f5e693e7dac79aa90054df99005ab6b08",
+    "missing": [],
+    "notes": [
+      "DIRECT target.chat single-pass calls, thinking True; NOT pipeline capability and not comparable to thinking-off baseline.",
+      "A brief prompt solved 5, B private at-most-three-step prompt solved 6; net +1 (<+2) and cuts 16<=17; does not advance.",
+      "Empty final answers among cuts: A 16/17, B 15/16 truncated calls returned zero final-answer characters."
+    ],
+    "paired": {
+      "A_only_solved": 1,
+      "B_only_solved": 2,
+      "advance": false,
+      "both_solved": 4,
+      "cut_counts": {
+        "A": 17,
+        "B": 16
+      },
+      "cut_new_cuts_A_not_B_cut": 1,
+      "cut_rescues_A_cut_B_not": 2,
+      "cut_same": 21,
+      "neither_solved": 17,
+      "net_finishes_B_minus_A": 1,
+      "net_solved_B_minus_A": 1
+    },
+    "per_arm": {
+      "A": {
+        "answered": 24,
+        "attempt_elapsed_seconds": 1286.825,
+        "attempts": 24,
+        "call_seconds": 1285.595,
+        "completion_tokens": 40212,
+        "cuts": 17,
+        "errors": 0,
+        "finish_length": 17,
+        "has_code_block": 7,
+        "not_cut": 7,
+        "prompt_tokens": 2180,
+        "solved": 5,
+        "total_tokens": 42392,
+        "unsolved": 19
+      },
+      "B": {
+        "answered": 24,
+        "attempt_elapsed_seconds": 1328.667,
+        "attempts": 24,
+        "call_seconds": 1327.28,
+        "completion_tokens": 41627,
+        "cuts": 16,
+        "errors": 0,
+        "finish_length": 16,
+        "has_code_block": 8,
+        "not_cut": 8,
+        "prompt_tokens": 2636,
+        "solved": 6,
+        "total_tokens": 44263,
+        "unsolved": 18
+      }
+    },
+    "root_relative": "state/selfrewrite/tmp/serial_single_pass_prompt_v1",
+    "runner_sha256": "d62a0444b876be19a1d954917254b0e1bc790b1dac8f19c98a75bb58dc3a8e1d",
+    "study": "single_pass_prompt_practice_v1"
+  },
+  "token_reconciliation_audit": {
+    "counts": {
+      "shared_plan": {
+        "details": [],
+        "mismatches": 0,
+        "records": 48
+      },
+      "single_pass": {
+        "details": [],
+        "mismatches": 0,
+        "records": 48
+      },
+      "worker_visibility": {
+        "details": [],
+        "mismatches": 0,
+        "records": 48
+      }
+    },
+    "file_sha256": "c49828cdff9b87c5b5cd2e57b137bae17a0f26ec6c8fd6279f4afa29c279ed63",
+    "notes": [
+      "Read-only raw reply.usage reconciliation across 144 records; 0 mismatches."
+    ]
+  },
+  "transfer_bench_offline": {
+    "all_broken_variants_fail_at_least_one": true,
+    "all_edge_tests_disjoint": true,
+    "all_ok": true,
+    "all_references_pass": true,
+    "category_counts": {
+      "debugging": 4,
+      "helper_composition": 4,
+      "multi_region_edits": 4
+    },
+    "manifest_sha256": "5464932f66f535f909e82c17416e30ca395960cfaaf9fd2d95a8560be6e88490",
+    "notes": [
+      "12 fresh synthetic tasks: 4 helper composition, 4 multi-region file edits, 4 debugging.",
+      "References pass and every broken variant fails >=1 edge test in pinned sandbox; edge tests disjoint from specs/starters.",
+      "serial_probe.run_file alone reports steps_done only; grading separate and MBPP-independent."
+    ],
+    "root_relative": "state/selfrewrite/tmp/transfer_bench_v1",
+    "runner_sha256": "ca8a870d298d8fb4cd51f67f3c88aabac67909a578e5368e5d2123c4dfe0822a",
+    "study": "transfer_bench_v1",
+    "task_count": 12
+  },
+  "worker_visibility_pipeline": {
+    "attempts": 48,
+    "manifest_sha256": "3a737171c92c06fae1679eac37f06c282c7600e0d54d3d0611d0aa33413e2e44",
+    "missing": [],
+    "notes": [
+      "Serial pipeline thinking off; A full assertion vs B call-shape-only initial worker payload; identical neutral worker instructions.",
+      "Net solves 0 (both 5 solved, 12 false passes each); does not advance; retain A.",
+      "Read-only sidecar restores each arm's host step.check and compares full payloads: matched 8, different 15, missing worker/evidence 1 (MBPP/83 A plan failure); buckets sum 24 and reproduce primary totals."
+    ],
+    "paired": {
+      "A_only_solved": 0,
+      "B_only_solved": 0,
+      "advance": false,
+      "both_solved": 5,
+      "false_pass_delta": 0,
+      "false_passes_A": 12,
+      "false_passes_B": 12,
+      "neither_solved": 19,
+      "net_solved_B_minus_A": 0
+    },
+    "per_arm": {
+      "A": {
+        "attempt_elapsed_seconds": 597.2,
+        "attempts": 24,
+        "call_seconds": 559.638,
+        "complete": 17,
+        "error_codes": {
+          "check_failed": 3,
+          "invalid_function": 2,
+          "output_cut": 1,
+          "plan_format_invalid": 1
+        },
+        "false_passes": 12,
+        "finish_length_calls": 10,
+        "handoffs_failed": 7,
+        "incomplete": 7,
+        "output_tokens_reported": 19374,
+        "physical_calls": 81,
+        "prompt_tokens_reported": 31054,
+        "role_counts": {
+          "check_repair": 7,
+          "planner": 24,
+          "planner_format": 3,
+          "reader": 24,
+          "worker": 23
+        },
+        "sent_template_tokens_total": 30973,
+        "solved": 5,
+        "total_tokens_reported": 50428,
+        "visibility_applied_worker_calls": 0,
+        "visibility_fallback_worker_calls": 0,
+        "worker_calls": 23
+      },
+      "B": {
+        "attempt_elapsed_seconds": 549.782,
+        "attempts": 24,
+        "call_seconds": 511.175,
+        "complete": 17,
+        "error_codes": {
+          "check_failed": 6,
+          "output_cut": 1
+        },
+        "false_passes": 12,
+        "finish_length_calls": 10,
+        "handoffs_failed": 7,
+        "incomplete": 7,
+        "output_tokens_reported": 18120,
+        "physical_calls": 81,
+        "prompt_tokens_reported": 28348,
+        "role_counts": {
+          "check_repair": 9,
+          "planner": 24,
+          "reader": 24,
+          "worker": 24
+        },
+        "sent_template_tokens_total": 28267,
+        "solved": 5,
+        "total_tokens_reported": 46468,
+        "visibility_applied_worker_calls": 24,
+        "visibility_fallback_worker_calls": 0,
+        "worker_calls": 24
+      }
+    },
+    "root_relative": "state/selfrewrite/tmp/serial_worker_visibility_v1",
+    "runner_sha256": "250b8b27dac92efbc5895f862c56481a4dfedf943930fa4027a869400bc9c624",
+    "sidecar_buckets": {
+      "bucket_outcomes_reproduce_primary": true,
+      "buckets_sum_to_task_count": true,
+      "exclusive_wins_by_bucket": {
+        "different_payload": {
+          "A_only_solved": 0,
+          "B_only_solved": 0,
+          "both_solved": 3,
+          "exclusive_win_problem_ids": [],
+          "missing_record": 0,
+          "neither_solved": 12,
+          "tasks": 15
+        },
+        "matched_payload": {
+          "A_only_solved": 0,
+          "B_only_solved": 0,
+          "both_solved": 2,
+          "exclusive_win_problem_ids": [],
+          "missing_record": 0,
+          "neither_solved": 6,
+          "tasks": 8
+        },
+        "missing_worker_or_evidence": {
+          "A_only_solved": 0,
+          "B_only_solved": 0,
+          "both_solved": 0,
+          "exclusive_win_problem_ids": [],
+          "missing_record": 0,
+          "neither_solved": 1,
+          "tasks": 1
+        }
+      },
+      "exclusive_wins_reproduced": true,
+      "outcome_totals": {
+        "A_only_solved": 0,
+        "B_only_solved": 0,
+        "both_solved": 5,
+        "missing_record": 0,
+        "neither_solved": 19
+      },
+      "task_count": 24
+    },
+    "sidecar_sha256": "e7558eadcf5b6876150571fb3be20c6f2eb7df42a5d4b2e6c3dd901b465a2715",
+    "study": "worker_visibility_paired_practice_v1",
+    "upstream_drift_count": 21,
+    "worker_payload_audit": {
+      "mismatch_count": 14,
+      "mismatches": [
+        {
+          "call_shape": "multiple_to_single([])",
+          "problem_id": "MBPP/439",
+          "sent_check": "multiple_to_single([])",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "find_closet([1, 4], [2, 7], [3, 6])",
+          "problem_id": "MBPP/938",
+          "sent_check": "find_closet([1, 2, 3], [4, 5, 6], [7, 8, 9])",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "count_pairs([])",
+          "problem_id": "MBPP/183",
+          "sent_check": "count_pairs([], 5)",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "min_Num([1, 2, 3])",
+          "problem_id": "MBPP/867",
+          "sent_check": "min_Num([])",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "overlapping([1, 2, 3], 3)",
+          "problem_id": "MBPP/414",
+          "sent_check": "overlapping(1, [1, 2, 3])",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "Find_Min_Length([[1, 2, 3, 4]])",
+          "problem_id": "MBPP/95",
+          "sent_check": "Find_Min_Length([1, 2, 3, 4])",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "raw_heap([])",
+          "problem_id": "MBPP/854",
+          "sent_check": "raw_heap([])",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "access_elements([1, 2, 3, 4, 5], [0, 2, 4])",
+          "problem_id": "MBPP/825",
+          "sent_check": "access_elements([1, 2, 3, 4, 5], [0, 2])",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "find_Divisor(1, 5)",
+          "problem_id": "MBPP/339",
+          "sent_check": "find_Divisor(1, 1)",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "get_key({})",
+          "problem_id": "MBPP/833",
+          "sent_check": "get_key([])",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "divSum(6)",
+          "problem_id": "MBPP/164",
+          "sent_check": "divSum(12)",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "heap_replace([1, 3, 5], 7)",
+          "problem_id": "MBPP/209",
+          "sent_check": "heap_replace(None, None)",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "check_date('2024-02-29')",
+          "problem_id": "MBPP/910",
+          "sent_check": "check_date(1900, 1, 1)",
+          "worker_index": 0
+        },
+        {
+          "call_shape": "count_Pairs([])",
+          "problem_id": "MBPP/831",
+          "sent_check": "count_Pairs([])",
+          "worker_index": 0
+        }
+      ],
+      "worker_calls_checked": 23
+    }
+  }
+}
