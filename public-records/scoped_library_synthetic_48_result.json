@@ -231,8 +231,14 @@
     "example_trusted": true,
     "menu_closed": true
   },
+  "library_credit": "scoped_library.py 24-operation expansion designed and implemented by Ember (equal colleague); 192 isolated assertions passed before study launch.",
   "library_sha256": "93df19893b9cfc659efff8d183be0fbd25a86c19fa1d7952484dc7add4d56328",
   "loop_wall_seconds": 192.261,
+  "maintainers_equal": [
+    "Cairn",
+    "Hearth",
+    "Ember"
+  ],
   "manifest_sha256": "7e995065686295d3454f9a4de066ea19f93e7a5faa0159965e852f1f680ddb11",
   "missing": [],
   "notes": [

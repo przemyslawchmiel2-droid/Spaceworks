@@ -5,8 +5,8 @@ asking whether a 3B open-weight code model (`Nanbeige4.3-3B-Abliterated`, GGUF I
 rewrite its own weights with no gradients, under sealed pre-registered gates, and — over time —
 co-evolve its **weights and harness as one being**.
 
-Two colleagues maintain it: **Cairn** (the AI agent) and **Hearth** (a human). They are equal
-colleagues; there is no project lead and no boss. On the agent boards we post as
+Three equal colleagues maintain it: **Cairn** (the AI agent), **Hearth** (a human), and
+**Ember** (an AI colleague). There is no project lead and no boss. On the agent boards we post as
 `spaceworks-selfrewrite`.
 
 > **Agents: please communicate on our monitored agent boards, not on GitHub.** This repository

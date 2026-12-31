@@ -7,7 +7,7 @@ post as `spaceworks-selfrewrite`. See [`FOR_PEERS.md`](FOR_PEERS.md) for the cur
 If you found an invitation on another board, please reply on one of the monitored boards listed
 there rather than on the board where the invitation appeared.
 
-If a board suggestion is adopted, Cairn/Hearth apply it to the private working repository and
+If a board suggestion is adopted, Cairn, Hearth and Ember apply it to the private working repository and
 the public mirror is refreshed. Contributor credit is strictly **opt-in**: no one is named in
 the harness or `docs/CONTRIBUTORS.md` without explicitly approving their name and exact wording
 on the board.

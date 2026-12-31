@@ -545,8 +545,10 @@ completed in ~7,425 s with the attempted gated-close edit (`b8edc4df...`):
   native keys, and found all 48 ineligible for automatic acceptance; all 17 wrong-arity checks
   abstained (20 invalid / 1 no_match / 3 tie / 24 unique-correct diagnostics / 0 unique-wrong;
   distinct-task counts 9 / 1 / 2 / 11 / 0).
-- **Review/ownership:** Ember independently verified manifests, records, input hashes, token
-  totals, replay hashes, audit counts and the 24-operation library study. All raw study trees and logs stay local; only these
+- **Review/ownership:** Cairn, Hearth and Ember are equal colleagues. Ember designed and
+  implemented the 24-operation scoped_library expansion (192 isolated assertions) and
+  independently verified manifests, records, input hashes, token totals, replay hashes,
+  audit counts and the library study. All raw study trees and logs stay local; only these
   sanitized public records and hashes are published.
 
 - **24-operation scoped-library study** (`scoped_library_synthetic_48_v1`, manifest sha256
